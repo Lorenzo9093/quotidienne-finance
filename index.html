@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quotidienne">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Ma quotidienne finance</title>
+<meta name="claude:search" content="Une appli de presse économique quotidienne en français, pensée pour le téléphone : une page de une, des rubriques Marchés, Monde, Entreprises, Culture et Apprendre, un lecteur d'article plein écran, les indices S&P 500, CAC 40 et Nikkei 225, un quiz et une série de lecture. Elle ressemble à l'appli d'un quotidien économique ou à un portail boursier comme Yahoo Finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081127);--bg2:light-dark(#f2f3f7,#0f1a3a);--ink:light-dark(#0e1430,#e9edf8);
+--soft:light-dark(#555d78,#a5aecb);--line:light-dark(#e3e6ee,#1f2b52);--band:#0b1f4b;--acc:#e0115f;
+--up:light-dark(#0a7a45,#3ad38a);--down:light-dark(#c4122f,#ff6b85);--chipbg:light-dark(#eef0f6,#16224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.12;margin:0}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.app{max-width:760px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.pad{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* app bar */
+.appbar{position:sticky;top:0;z-index:20;background:var(--band);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.ab{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font:900 21px "Red Hat Display",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.brand b{color:var(--acc)}
+.ab .d{font-size:14px;color:#b8c4ea;white-space:nowrap}
+.back{display:none;align-items:center;gap:6px;min-height:44px;font-weight:700;color:#fff}
+.back svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2}
+.reading .back{display:flex}.reading .brand,.reading .ab .d{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:7px 15px;border-radius:999px;background:#ffffff14;color:#cfd8f5;font-weight:500;font-size:15px}
+.chip.on{background:#fff;color:var(--band);font-weight:700}
+.reading .chips{display:none}
+.prog{height:3px;background:transparent}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+
+main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.view{display:none}.view.on{display:block}
+
+/* une */
+.lead{display:block;width:100%;text-align:left;padding-top:18px}
+.lead .th{border-radius:16px;overflow:hidden;aspect-ratio:16/9}
+.lead h1{font-size:clamp(27px,5.4vw,38px);letter-spacing:-.02em;margin:14px 0 8px}
+.lead p{margin:0;color:var(--soft);font-size:16.5px}
+.rub{font-size:13px;font-weight:700;color:var(--acc)}
+.meta{font-size:13px;color:var(--soft);margin-top:8px}
+.th svg{display:block;width:100%;height:100%}
+.ticker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 6px}
+.tk{display:block;text-align:left;background:var(--bg2);border-radius:12px;padding:10px 12px}
+.tk .n{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .v{font:700 18px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.tk .c{font-size:14px;font-weight:700}
+.u{color:var(--up)}.dn{color:var(--down)}
+.sec{font:700 21px "Red Hat Display",sans-serif;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.9}
+.list{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.it h3{font-size:18px;margin:4px 0 0;letter-spacing:-.005em}
+.it .th{border-radius:10px;overflow:hidden;aspect-ratio:1}
+.essen{background:var(--band);color:#fff;border-radius:16px;padding:18px 20px;margin-top:24px}
+.essen h2{font-size:19px;margin-bottom:8px}
+.essen ol{margin:0;padding-left:20px}
+.essen li{margin:6px 0;color:#dfe5f8}
+.figday{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--acc);color:#fff;border-radius:16px;padding:18px 20px;margin-top:14px}
+.figday strong{font:900 44px/1 "Red Hat Display",sans-serif}
+.figday span{font-size:15.5px}
+
+/* article reader */
+.art{padding-top:18px}
+.art h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.02em;margin:8px 0 12px}
+.art .chapo{font:600 19px/1.5 "Source Serif 4",Georgia,serif;margin:0 0 16px}
+.art .th{border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin:6px 0 18px}
+.art .body p{font:400 18.5px/1.7 "Source Serif 4",Georgia,serif;margin:0 0 16px}
+.bigfig{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:6px 0 18px}
+.bigfig strong{font:900 40px "Red Hat Display",sans-serif;white-space:nowrap}
+.bigfig span{color:var(--soft);line-height:1.4}
+.box{background:var(--bg2);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.box b{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}
+.box p{margin:0}
+.nextbtn{display:block;width:100%;text-align:left;background:var(--band);color:#fff;border-radius:16px;padding:16px 18px;margin:22px 0 8px}
+.nextbtn small{display:block;color:#b8c4ea;font-size:13px}
+.nextbtn strong{font:700 18px "Red Hat Display",sans-serif}
+.tl{margin:4px 0 18px}
+.tr{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.tr .y{font-weight:700}
+.tr .t{background:var(--bg2);border-radius:6px;height:24px}
+.tr .t i{display:block;height:100%;border-radius:6px;background:var(--soft)}
+.tr .t i.hot{background:var(--acc)}
+.tr .n{text-align:right;font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--soft);margin:18px 0 0}
+.src a{color:var(--soft)}
+
+/* markets */
+.idx{display:grid;gap:10px;padding-top:18px}
+.ix{background:var(--band);color:#fff;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end}
+.ix .f{font-size:13px;color:#b8c4ea;grid-column:1/-1}
+.ix .nm{font:700 18px "Red Hat Display",sans-serif;grid-column:1/-1}
+.ix .v{font:900 34px/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}
+.ix .c{font-weight:700;padding:4px 10px;border-radius:999px;background:#ffffff1c;white-space:nowrap}
+.ix .w{grid-column:1/-1;font-size:14.5px;color:#d9e0f7;margin-top:8px}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:700}.row .n span{display:block;font-weight:400;font-size:13.5px;color:var(--soft)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.row .c{font-weight:700;font-size:14px;padding:4px 8px;border-radius:8px;min-width:5.6em;text-align:center;white-space:nowrap}
+.row .c.u{background:color-mix(in srgb,var(--up) 14%,transparent)}
+.row .c.dn{background:color-mix(in srgb,var(--down) 14%,transparent)}
+.ag{list-style:none;padding:0;margin:0}
+.ag li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ag time{font-weight:700;color:var(--acc)}
+.ag span{color:var(--soft);font-size:15px;display:block}
+
+/* learn */
+.lesson{background:var(--band);color:#fff;border-radius:16px;padding:18px;margin-top:18px}
+.lesson h2{font-size:22px;margin-bottom:12px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px}
+.step .k{color:var(--acc);font:900 22px "Red Hat Display",sans-serif}
+.step h3{font-size:17px;margin-bottom:2px}
+.step p{margin:0;color:#d9e0f7;font-size:15.5px}
+.chart{background:#fff;color:#0e1430;border-radius:12px;padding:14px;margin-top:14px}
+.chart h3{font-size:16px;margin-bottom:6px}
+.rb{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:center;gap:10px;margin:8px 0}
+.rb .l{font-weight:700;font-size:14.5px;line-height:1.2}.rb .l small{display:block;font-weight:400;color:#555d78;font-size:13px}
+.trk{background:#eef0f6;border-radius:8px;height:32px}
+.fill{background:#0b1f4b;height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+.fill.hot{background:var(--acc)}
+.chart .note{font-size:13px;color:#555d78;margin:6px 0 0}
+details.g{border-bottom:1px solid var(--line)}
+details.g summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font:700 17px "Red Hat Display",sans-serif}
+details.g summary::-webkit-details-marker{display:none}
+details.g summary::after{content:"+";color:var(--acc);font-size:24px;font-weight:500}
+details.g[open] summary::after{content:"−"}
+details.g p{margin:0 0 14px;color:var(--soft)}
+.qq{background:var(--bg2);border-radius:16px;padding:16px;margin-top:12px}
+.qq h3{font-size:17px;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.opt.ok{border-color:var(--up);background:color-mix(in srgb,var(--up) 14%,var(--bg))}
+.opt.ko{border-color:var(--down);background:color-mix(in srgb,var(--down) 12%,var(--bg))}
+.fb{margin:10px 0 0;color:var(--soft);font-size:15px}
+.score{display:inline-block;font:700 16px "Red Hat Display",sans-serif;background:var(--acc);color:#fff;padding:3px 12px;border-radius:999px;margin-left:auto}
+
+/* streak */
+.streak{background:var(--acc);color:#fff;border-radius:16px;padding:20px;margin-top:18px}
+.streak .big{font:900 56px/1 "Red Hat Display",sans-serif}
+.streak p{margin:6px 0 14px}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #fff;background:#fff;color:var(--acc);font-weight:700;width:100%}
+.btn[aria-pressed=true]{background:transparent;color:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.cal div{aspect-ratio:1;border-radius:8px;background:#ffffff26;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cal div.on{background:#fff;color:var(--acc)}
+.arch{list-style:none;padding:0;margin:0}
+.arch li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.arch time{font-weight:700}
+.howto{background:var(--bg2);border-radius:14px;padding:16px 18px;margin-top:22px;font-size:15.5px}
+.howto h3{font-size:17px;margin-bottom:6px}
+.howto p{margin:4px 0}
+.foot{font-size:13px;color:var(--soft);margin:26px 0 0}
+
+/* bottom tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;font-size:13px;font-weight:500;color:var(--soft)}
+nav.tabs button.on{color:var(--acc);font-weight:700}
+nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:f .22s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="appbar">
+    <div class="pad ab">
+      <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
+      <div class="brand">Ma quotidienne <b>finance</b></div>
+      <div class="d" id="dt">Ven. 18 déc.</div>
+    </div>
+    <div class="pad chips" id="chips"></div>
+    <div class="prog"><i id="prog"></i></div>
+  </header>
+
+  <main>
+    <section class="view pad" id="v-une"></section>
+    <section class="view pad" id="v-rub"></section>
+    <section class="view pad" id="v-art"></section>
+    <section class="view pad" id="v-marches"></section>
+    <section class="view pad" id="v-apprendre"></section>
+    <section class="view pad" id="v-serie"></section>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Navigation">
+  <div class="in">
+    <button data-go="une"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>La une</button>
+    <button data-go="marches"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 7-9"/><path d="M15 5h4v4"/></svg>Marchés</button>
+    <button data-go="apprendre"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/></svg>Apprendre</button>
+    <button data-go="serie"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-3 2-4 2-7 1.5 1 2.5 2 3 3 .5-2 0-4 0-6z"/></svg>Ma série</button>
+  </div>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EDITION='2026-12-18';
+const EDITION_LABEL='Vendredi 18 décembre 2026';
+
+/* ---------- edition content ---------- */
+const IDX=[
+  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 199',c:'+3,23 %',u:1,w:'Forte hausse portée par Nvidia (+10 %) et le rebond des valeurs de l\'IA.'},
+  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 074',c:'+0,77 %',u:1,w:'Ouverture stable vendredi, Stellantis toujours sous pression.'},
+  {f:'Japon · clôture vendredi',nm:'Nikkei 225',v:'60 482',c:'+1,20 %',u:1,w:'Repasse au-dessus de 60 000 malgré la hausse de taux. Nintendo +5 %.'}
+];
+const MK=[
+  {n:'Nasdaq 100',s:'Tech américaine',v:'27 406',c:'+4,39 %',u:1},
+  {n:'Dow Jones',s:'30 grandes valeurs US',v:'48 975',c:'+2,21 %',u:1},
+  {n:'Euro / dollar',s:'Près d\'un plus bas en 21 mois',v:'1,0736',c:'+0,1 %',u:1},
+  {n:'Dollar / yen',s:'Yen toujours très faible',v:'160,90',c:'−0,4 %',u:0},
+  {n:'Taux US 10 ans',s:'Coût de la dette américaine',v:'4,97 %',c:'+0,07 pt',u:1},
+  {n:'Pétrole Brent',s:'Sur une semaine',v:'89,5 $',c:'+5 %',u:1},
+  {n:'Or',s:'Par once',v:'≈ 3 700 $',c:'−0,6 %',u:0},
+  {n:'Bitcoin',s:'Repasse sous 45 000 $',v:'≈ 44 500 $',c:'−0,8 %',u:0}
+];
+const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
+const ARTS=[
+  {id:'tech',rub:'marches-r',r:'Marchés',th:'up',h:'La tech relance les Bourses, pendant que les banques centrales serrent la vis',
+   ch:'Wall Street a bondi de plus de 3 % jeudi et Tokyo a suivi vendredi, malgré une hausse de taux historique au Japon.',
+   fig:['+4,4 %','pour le Nasdaq 100 jeudi, porté par les valeurs de l\'IA'],
+   b:['Après plusieurs semaines de correction, les valeurs liées à l\'intelligence artificielle ont fortement rebondi jeudi à Wall Street. Nvidia a gagné plus de 10 % et l\'indice des semi-conducteurs environ 8,6 %. Le S&P 500 a terminé à 7 199 points (+3,23 %).',
+      'Vendredi, la Bourse de Tokyo a prolongé le mouvement : le Nikkei 225 a gagné 1,2 % à 60 482 points, porté par Advantest et Nintendo (+5 %), alors même que la Banque du Japon relevait ses taux. À Paris, le CAC 40 avait fini jeudi à 8 074 points (+0,77 %) et ouvrait stable vendredi.',
+      'Vendredi matin, les contrats à terme américains reculaient légèrement : les investisseurs prenaient une partie de leurs bénéfices.'],
+   y:'Une hausse de 4 % en un jour est rare pour un grand indice : c\'est le signe d\'un marché nerveux, qui oscille entre peur d\'une bulle IA et envie de ne pas rater la suite.',
+   w:['Prise de bénéfices','vendre après une hausse pour encaisser le gain, ce qui fait souvent baisser le cours le lendemain.']},
+  {id:'bce',rub:'marches-r',r:'Banques centrales',th:'bank',h:'La BCE relève son taux de dépôt à 2,75 %, troisième hausse en six mois',
+   ch:'L\'énergie chère pousse Francfort à resserrer encore. Un retour de l\'inflation à 2 % n\'est pas attendu avant 2029.',
+   fig:['2,75 %','taux de dépôt de la BCE à partir du 23 décembre'],
+   b:['Jeudi, la Banque centrale européenne a monté ses trois taux directeurs de 0,25 point. Le taux de dépôt passe de 2,50 % à 2,75 %. La décision était attendue par tous les économistes interrogés par Reuters.',
+      'La BCE prévoit désormais une inflation de 3,1 % en 2026 et en 2027, contre 2,5 % prévus en septembre pour 2027. Elle ne voit un retour à sa cible de 2 % qu\'en 2029. En cause : le choc énergétique lié à la guerre au Moyen-Orient, plus durable que prévu.',
+      'Elle ne s\'engage sur aucune trajectoire. Une dernière hausse en mars 2027 reste en débat.'],
+   y:'Ton crédit, ton livret et ton épargne dépendent de ces taux. Des taux plus hauts rendent l\'emprunt plus cher mais l\'épargne mieux rémunérée.',
+   w:['Taux de dépôt','ce que la BCE verse aux banques qui lui confient leur argent pour une nuit. C\'est lui qui pilote les autres taux en zone euro.']},
+  {id:'boj',rub:'marches-r',r:'Banques centrales',th:'bank',h:'La Banque du Japon monte à 1,5 %, du jamais vu depuis 1995',
+   ch:'Troisième hausse de l\'année à Tokyo, qui annonce que ce n\'est pas fini.',
+   fig:['1,50 %','taux directeur japonais, plus haut depuis 1995'],
+   b:['Vendredi, la BoJ a relevé son taux de 0,25 point à 1,50 %, par 7 voix contre 2. Deux membres du comité préféraient attendre. La banque prévoit de continuer à monter ses taux.',
+      'Le marché s\'y attendait : le Nikkei a quand même gagné 1,2 % et le yen s\'est à peine raffermi, autour de 161 pour un dollar.'],
+   y:'Beaucoup d\'investisseurs empruntaient des yens pas chers pour placer ailleurs. Si emprunter en yens coûte plus, ils peuvent vendre d\'autres actifs, ce qui secoue les marchés mondiaux.',
+   w:['Carry trade','emprunter dans une monnaie à taux bas pour placer dans une monnaie à taux élevé et empocher la différence.']},
+  {id:'iran',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'L\'Iran frappe huit pétroliers en une journée, le baril repart',
+   ch:'Un record depuis le début de la guerre. Le pétrole se dirige vers une hausse de plus de 5 % sur la semaine.',
+   fig:['8','pétroliers touchés jeudi, dont 6 chargés de brut'],
+   b:['Des drones ont notamment touché deux tankers qui chargeaient du carburant près du port de Basra, en Irak. L\'un a pris feu, les équipages ont été évacués.',
+      'Le détroit d\'Ormuz, par où passent environ 14 millions de barils par jour, reste ouvert sous protection américaine. Selon un analyste cité par Reuters, ces attaques ajoutent une « prime de risque géopolitique » sans perturber pour l\'instant les flux.',
+      'Le Brent se traitait vendredi matin vers 89,5 $, après des bonds de 3 % mercredi et 4 % jeudi.'],
+   y:'Pétrole cher signifie plus d\'inflation, donc des banques centrales qui gardent des taux élevés. C\'est le lien direct entre cette guerre et ton épargne.',
+   w:['Prime de risque géopolitique','le supplément de prix que les marchés ajoutent par peur qu\'un conflit perturbe l\'offre.']},
+  {id:'chine',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces et trêve commerciale : le compte à rebours jusqu\'au 10 janvier',
+   ch:'Nvidia suspend des livraisons vers la Chine, et la trêve commerciale n\'a pas été prolongée.',
+   fig:['10 janv.','fin de la trêve commerciale sino-américaine'],
+   b:['Nvidia a suspendu ses livraisons de quatre modèles de puces IA vers la Chine. À Washington, un désaccord est apparu entre le secrétaire au Commerce et celui au Trésor sur les exportations de puces.',
+      'Le dîner Trump–Xi en marge du G20 n\'a pas prolongé officiellement la trêve, qui expire le 10 janvier 2027.'],
+   y:'Les valeurs de semi-conducteurs restent sensibles à chaque annonce. Sans prolongation, des droits de douane pourraient revenir début 2027.',
+   w:['Droits de douane','une taxe sur les produits importés. Elle renchérit les biens et peut déclencher des représailles.']},
+  {id:'russie',rub:'monde',r:'Russie · Ukraine',th:'globe',h:'Les raffineries russes tournent à moitié après les drones ukrainiens',
+   ch:'Le raffinage russe tombe à son plus bas depuis la fin de l\'URSS.',
+   fig:['−9 %','production de pétrole russe entre octobre et novembre (AIE)'],
+   b:['En décembre, les raffineries russes traitent environ 450 000 tonnes par jour, soit la moitié de leur capacité, selon Reuters. Les frappes russes continuent de leur côté sur Zaporijia et Kharkiv.'],
+   y:'Moins de carburant russe sur le marché soutient le prix du diesel en Europe et pèse sur les recettes de Moscou, qui financent la guerre.',
+   w:['Raffinage','transformer le pétrole brut en produits utilisables : essence, diesel, kérosène.']},
+  {id:'defense',rub:'monde',r:'Asie · Défense',th:'globe',h:'Japon et Taïwan accélèrent leurs dépenses militaires',
+   ch:'Tokyo prévoit un budget de défense en hausse d\'environ 50 % sur cinq ans.',
+   fig:['+50 %','budget de défense japonais prévu sur cinq ans'],
+   b:['Le Japon prévoit environ 66 300 milliards de yens (environ 411 milliards de dollars) sur cinq ans. Taïwan veut acheter près de 2 300 drones en 2027. Ailleurs, les États-Unis et l\'Inde ont signé le 14 décembre un accord commercial présenté comme valant 500 milliards de dollars.'],
+   y:'Les industriels de la défense en profitent, mais ces dépenses alourdissent des dettes publiques déjà élevées. Et l\'Inde se pose en alternative à la Chine pour les usines.',
+   w:['Friend-shoring','déplacer la production vers des pays alliés pour réduire la dépendance à un rival.']},
+  {id:'micron',rub:'entreprises',r:'Résultats · Semi-conducteurs',th:'bars',h:'Micron pulvérise les attentes… et chute quand même',
+   ch:'Le chiffre d\'affaires a plus que quadruplé, mais les prévisions déçoivent.',
+   fig:['63,6 Md$','de chiffre d\'affaires trimestriel, plus de 4 fois celui de l\'an dernier'],
+   b:['Le fabricant de puces mémoire prévoit 68 milliards de dollars pour le trimestre en cours, quand certains analystes espéraient 70 milliards. Il anticipe aussi une demande plus faible pour les PC et les téléphones jusqu\'en 2027.',
+      'L\'action perdait environ 5 % après la clôture.'],
+   y:'La Bourse réagit à l\'écart avec ce qui était attendu, pas aux chiffres eux-mêmes. Un excellent résultat déjà « dans les prix » peut faire baisser l\'action.',
+   w:['Guidance','les prévisions qu\'une entreprise donne pour les mois à venir. Elles comptent souvent plus que les résultats passés.']},
+  {id:'stellantis',rub:'entreprises',r:'Actions · France',th:'bars',h:'Stellantis dégradé par JPMorgan, déjà −15 % cette semaine',
+   ch:'La banque américaine passe à « sous-pondérer » sur le constructeur.',
+   fig:['−15 %','pour Stellantis depuis lundi'],
+   b:['JPMorgan a abaissé sa recommandation de « neutre » à « sous-pondérer ». Le titre avait déjà chuté après l\'annonce d\'un ralentissement de la production dans ses usines.'],
+   y:'Quand une grande banque change d\'avis, les fonds qui la suivent ajustent leurs positions. Une dégradation après une forte baisse montre que les analystes ne voient pas encore le point bas.',
+   w:['Sous-pondérer','conseiller de détenir moins de cette action que son poids dans l\'indice. En pratique, un conseil de vente.']},
+  {id:'sorcieres',rub:'marches-r',r:'Marchés · Aujourd\'hui',th:'up',h:'Les « quatre sorcières » : pourquoi ce vendredi peut être agité',
+   ch:'Options et contrats à terme expirent tous ensemble à Wall Street.',
+   fig:['4×','par an : le troisième vendredi de mars, juin, septembre et décembre'],
+   b:['Ce 18 décembre, plusieurs familles de contrats arrivent à échéance en même temps : options et contrats à terme sur indices et sur actions. Les volumes explosent et les cours peuvent bouger brusquement en fin de séance.',
+      'Le même jour, l\'Insee publie la dette publique française, qui avait atteint un record de 119 % du PIB fin juin.'],
+   y:'Un mouvement brutal un jour de quatre sorcières est souvent technique, pas une vraie information sur l\'économie. Ne tire pas de conclusion d\'une seule séance.',
+   w:['Échéance','la date à laquelle un contrat dérivé (option, future) expire.']},
+  {id:'bulle89',rub:'culture',r:'Culture et histoire',th:'book',h:'1989 : la bulle dont le Nikkei a mis 34 ans à se remettre',
+   ch:'Pourquoi la hausse de taux japonaise de ce vendredi est historique.',
+   tl:[['1985',13100],['1989',38915,1],['2003',7600],['2012',10400],['2024',40000],['2026',60482,1]],
+   b:['Le 29 décembre 1989, le Nikkei 225 termine l\'année à 38 915 points. Le Japon est en pleine euphorie : on raconte alors que le terrain du palais impérial de Tokyo vaut plus que toute la Californie.',
+      'Puis la Banque du Japon relève fortement ses taux pour calmer la spéculation, et la bulle éclate. En 2003, l\'indice tombe sous 8 000 points. Le pays entre dans des « décennies perdues » de croissance faible et de prix qui baissent, et la BoJ finit par fixer des taux nuls, puis négatifs.',
+      'Il faut attendre février 2024 pour que le Nikkei dépasse enfin son record de 1989. La hausse à 1,5 % de ce vendredi marque la sortie de trente ans d\'argent presque gratuit.'],
+   y:'Un indice peut mettre une génération à retrouver son sommet. C\'est l\'argument principal pour diversifier ses placements entre pays et dans le temps.',
+   w:['Bulle spéculative','des prix qui montent bien au-delà de la valeur réelle, portés par l\'espoir de revendre plus cher.']}
+];
+const UNE=['tech','iran','bce','boj','micron','chine','bulle89','sorcieres','russie','stellantis','defense'];
+const ESSENTIEL=['Les Bourses rebondissent grâce à la tech : S&P 500 +3,2 %, Nikkei +1,2 %.','La BCE (2,75 %) et la Banque du Japon (1,5 %) montent encore leurs taux.','L\'Iran attaque huit pétroliers : le baril gagne plus de 5 % sur la semaine.'];
+const FIGDAY=['1995','La dernière fois que les taux japonais étaient aussi hauts qu\'aujourd\'hui.'];
+const AGENDA=[
+  ['8 h','Confiance des consommateurs allemands (GfK)','Indique si les ménages allemands vont dépenser'],
+  ['8 h','Ventes au détail au Royaume-Uni','La santé du commerce britannique en novembre'],
+  ['8 h 45','Dette publique française (Insee)','Record précédent : 119 % du PIB fin juin'],
+  ['16 h','Moral des consommateurs US (Michigan)','Précédent : 55,7'],
+  ['Soirée','Quatre sorcières à Wall Street','Échéance trimestrielle des dérivés']
+];
+const LESSON={t:'Pourquoi une hausse de taux fait bouger tous les marchés',steps:[
+  ['La banque centrale monte son taux','Emprunter auprès d\'elle coûte plus cher aux banques, qui le répercutent sur les crédits.'],
+  ['Les obligations rapportent plus','Les nouveaux emprunts d\'État offrent de meilleurs rendements : le 10 ans américain frôle 5 %.'],
+  ['Les actions deviennent moins attractives','Si une obligation sans risque rapporte 5 %, une action doit promettre davantage. La tech est la plus sensible.'],
+  ['La monnaie bouge','Les capitaux vont vers la monnaie qui rapporte le plus. La Fed étant plus haut que la BCE, le dollar reste fort.']],
+  chart:{t:'Taux directeurs après décembre',max:4.5,rows:[['Fed','9 déc.',4.25,'4,25 %'],['Angleterre','maintien',4,'4,00 %'],['BCE','17 déc.',2.75,'2,75 %',1],['Japon','18 déc.',1.5,'1,50 %',1]],note:'Fed : fourchette 4,00 à 4,25 % (borne haute). En rose, les hausses de cette semaine.'}};
+const GLOSS=[
+  ['Taux directeur','Le taux fixé par une banque centrale pour piloter le coût du crédit dans toute l\'économie.'],
+  ['Inflation sous-jacente','L\'inflation sans l\'énergie ni l\'alimentation, trop volatiles. Elle montre la tendance de fond.'],
+  ['Rendement obligataire','Ce que rapporte chaque année une obligation achetée aujourd\'hui. Quand son prix baisse, son rendement monte.'],
+  ['Indice boursier','Un panier d\'actions qui résume un marché : 500 entreprises américaines pour le S&P 500, 40 françaises pour le CAC 40, 225 japonaises pour le Nikkei.'],
+  ['Valeur refuge','Un placement vers lequel on se tourne en cas de crise, comme l\'or ou certaines devises.']
+];
+const QUIZ=[
+  {q:'Combien d\'entreprises compte le Nikkei 225 ?',o:['40','225','500'],a:1,e:'Comme son nom l\'indique : 225 grandes entreprises japonaises.'},
+  {q:'Pourquoi le pétrole a-t-il gagné plus de 5 % cette semaine ?',o:['L\'OPEP a augmenté sa production','L\'Iran a multiplié les attaques de pétroliers','La BCE a monté ses taux'],a:1,e:'Huit tankers touchés jeudi : les marchés ajoutent une prime de risque géopolitique.'},
+  {q:'Micron a publié des résultats records. Pourquoi l\'action a-t-elle baissé ?',o:['Ses ventes ont chuté','Ses prévisions étaient sous les attentes','Elle a été exclue du Nasdaq'],a:1,e:'Le marché réagit à l\'écart avec les attentes : 68 milliards prévus contre 70 espérés.'},
+  {q:'Quand les taux montent, que fait en général le prix d\'une obligation existante ?',o:['Il monte','Il baisse','Il ne bouge pas'],a:1,e:'Les nouvelles obligations rapportent plus, donc les anciennes valent moins.'},
+  {q:'En quelle année le Nikkei a-t-il enfin dépassé son record de 1989 ?',o:['2003','2012','2024'],a:2,e:'En février 2024, soit 34 ans après le sommet de la bulle.'}
+];
+const ARCHIVES=[
+  ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
+];
+const SOURCES=[
+  ['Newsquawk, ouverture européenne du 18/12','https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---18th-december-2026'],
+  ['Yahoo Finance, marchés en direct du 18/12','https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-091524896.html'],
+  ['IBTimes, le Nikkei repasse 60 000','https://www.ibtimes.com.au/japan-nikkei-rebounds-above-60000-boj-rate-rise-1880898'],
+  ['Reuters via AsiaOne, pétrole et attaques de tankers','https://www.asiaone.com/money/oil-heads-5-weekly-gain-middle-east-tanker-attacks-reboot-risk-premium'],
+  ['Au79 Macro, point géopolitique du 17/12','https://martyau79.substack.com/p/17dec2026-geopolitical-intelligence'],
+  ['XTB, décision de la BCE du 17/12','https://www.xtb.com/fr/analyses-marches/bce-decision-taux-17-12-2026'],
+  ['BCE, décisions de politique monétaire','https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.fr.html'],
+  ['MoneyVox, ouverture du CAC 40','https://www.moneyvox.fr/bourse/actualites/111786/le-cac-40-a-arret-ce-vendredi-18-decembre-a-ouverture'],
+  ['Réserve fédérale, communiqué du 9/12','https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm']
+];
+
+/* ---------- illustrations by theme ---------- */
+const TH={
+  up:{bg:'#0b1f4b',fg:'#e0115f',d:'<path d="M0 150 L60 120 L110 135 L170 80 L230 95 L300 30 L320 30 L320 180 L0 180Z" fill="#ffffff14"/><path d="M0 150 L60 120 L110 135 L170 80 L230 95 L300 30" stroke="#e0115f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="30" r="9" fill="#fff"/>'},
+  bank:{bg:'#132c66',fg:'#fff',d:'<path d="M160 22 L270 70 L50 70Z" fill="#fff"/><rect x="62" y="76" width="196" height="10" fill="#ffffffcc"/>'+[80,125,170,215].map(x=>`<rect x="${x}" y="92" width="22" height="56" rx="3" fill="#ffffff${x===170?'':'aa'}"/>`).join('')+'<rect x="50" y="150" width="220" height="14" rx="2" fill="#e0115f"/>'},
+  globe:{bg:'#0e2a5c',fg:'#fff',d:'<circle cx="160" cy="92" r="70" fill="#ffffff12" stroke="#ffffffaa" stroke-width="3"/><ellipse cx="160" cy="92" rx="30" ry="70" fill="none" stroke="#ffffff77" stroke-width="3"/><path d="M90 92h140M100 58h120M100 126h120" stroke="#ffffff77" stroke-width="3"/><circle cx="200" cy="70" r="10" fill="#e0115f"/><circle cx="200" cy="70" r="20" fill="none" stroke="#e0115f" stroke-width="3" opacity=".6"/>'},
+  bars:{bg:'#e0115f',fg:'#fff',d:[[50,110],[95,80],[140,95],[185,55],[230,30]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="32" height="${160-y}" rx="4" fill="${i===4?'#0b1f4b':'#ffffffcc'}"/>`).join('')+'<path d="M40 160h250" stroke="#fff" stroke-width="3"/>'},
+  book:{bg:'#1b1f3a',fg:'#fff',d:'<path d="M60 40 h80 a20 20 0 0 1 20 20 v100 a20 20 0 0 0 -20 -20 h-80Z" fill="#ffffffdd"/><path d="M260 40 h-80 a20 20 0 0 0 -20 20 v100 a20 20 0 0 1 20 -20 h80Z" fill="#ffffffaa"/><path d="M180 70h60M180 90h60M180 110h40" stroke="#1b1f3a" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="85" r="22" fill="#e0115f"/>'}
+};
+const thumb=k=>{const t=TH[k]||TH.up;return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="${t.bg}"/>${t.d}</svg>`};
+const thumbSq=k=>{const t=TH[k]||TH.up;return `<svg viewBox="70 0 180 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="0" width="320" height="180" fill="${t.bg}"/>${t.d}</svg>`};
+const A=Object.fromEntries(ARTS.map(a=>[a.id,a]));
+const mins=a=>Math.max(1,Math.round((a.ch+' '+a.b.join(' ')+' '+a.y).split(/\s+/).length/200));
+
+/* ---------- views ---------- */
+const chg=(c,u)=>`<span class="${u?'u':'dn'}">${c}</span>`;
+function item(a){return `<li><button class="it" data-art="${a.id}"><div><div class="rub">${a.r}</div><h3>${a.h}</h3><div class="meta">${mins(a)} min de lecture</div></div><div class="th">${thumbSq(a.th)}</div></button></li>`}
+
+function viewUne(){
+  const lead=A[UNE[0]];
+  $('v-une').innerHTML=`
+  <button class="lead" data-art="${lead.id}"><div class="th">${thumb(lead.th)}</div><div class="rub" style="margin-top:14px">${lead.r}</div><h1>${lead.h}</h1><p>${lead.ch}</p><div class="meta">${EDITION_LABEL} · ${mins(lead)} min</div></button>
+  <div class="ticker">${IDX.map(i=>`<button class="tk" data-go="marches"><div class="n">${i.nm}</div><div class="v">${i.v}</div><div class="c">${chg(i.c,i.u)}</div></button>`).join('')}</div>
+  <div class="essen"><h2>L'essentiel en 3 points</h2><ol>${ESSENTIEL.map(e=>`<li>${e}</li>`).join('')}</ol></div>
+  <div class="figday"><strong>${FIGDAY[0]}</strong><span>${FIGDAY[1]}</span></div>
+  <h2 class="sec">Les articles du jour</h2>
+  <ul class="list">${UNE.slice(1).map(id=>item(A[id])).join('')}</ul>
+  <p class="foot">Revue rédigée chaque matin à partir de sources publiques. Contenu éducatif, pas un conseil en investissement.</p>`;
+}
+function viewRub(r){
+  const name=RUBS.find(x=>x[0]===r)[1];
+  const list=ARTS.filter(a=>a.rub===r);
+  const first=list[0];
+  $('v-rub').innerHTML=`<button class="lead" data-art="${first.id}"><div class="th">${thumb(first.th)}</div><div class="rub" style="margin-top:14px">${first.r}</div><h1>${first.h}</h1><p>${first.ch}</p></button>
+  <h2 class="sec">${name}</h2><ul class="list">${list.slice(1).map(item).join('')}</ul>`;
+}
+function viewArt(id){
+  const a=A[id]; if(!a)return false;
+  const order=UNE.indexOf(id), nx=A[UNE[(order+1)%UNE.length]];
+  $('v-art').innerHTML=`<article class="art">
+  <div class="rub">${a.r}</div><h1>${a.h}</h1><p class="chapo">${a.ch}</p>
+  <div class="meta" style="margin:-6px 0 12px">${EDITION_LABEL} · ${mins(a)} min de lecture</div>
+  <div class="th">${thumb(a.th)}</div>
+  ${a.fig?`<div class="bigfig"><strong>${a.fig[0]}</strong><span>${a.fig[1]}</span></div>`:''}
+  ${a.tl?`<div class="tl"><div class="meta" style="margin:0 0 6px">Le Nikkei 225 à quelques dates clés (points, environ)</div>${a.tl.map(r=>`<div class="tr"><span class="y">${r[0]}</span><span class="t"><i class="${r[2]?'hot':''}" style="width:${r[1]/60482*100}%"></i></span><span class="n">${r[1].toLocaleString('fr-FR')}</span></div>`).join('')}</div>`:''}
+  <div class="body">${a.b.map(p=>`<p>${p}</p>`).join('')}</div>
+  <div class="box"><b>Pourquoi c'est important</b><p>${a.y}</p></div>
+  <div class="box"><b>Le mot à retenir · ${a.w[0]}</b><p>${a.w[1]}</p></div>
+  <button class="nextbtn" data-art="${nx.id}"><small>Article suivant</small><strong>${nx.h}</strong></button>
+  </article>`;
+  return true;
+}
+function viewMarches(){
+  $('v-marches').innerHTML=`<div class="idx">${IDX.map(i=>`<div class="ix"><div class="f">${i.f}</div><div class="nm">${i.nm}</div><div class="v">${i.v}</div><div class="c">${i.c}</div><div class="w">${i.w}</div></div>`).join('')}</div>
+  <h2 class="sec">Le reste des marchés</h2>
+  <ul class="rows">${MK.map(m=>`<li class="row"><div class="n">${m.n}<span>${m.s}</span></div><div class="v">${m.v}</div><div class="c ${m.u?'u':'dn'}">${m.c}</div></li>`).join('')}</ul>
+  <h2 class="sec">À surveiller aujourd'hui</h2>
+  <ul class="ag">${AGENDA.map(a=>`<li><time>${a[0]}</time><div><strong>${a[1]}</strong><span>${a[2]}</span></div></li>`).join('')}</ul>
+  <p class="src">Valeurs arrondies, à titre éducatif. Heures de Paris, environ.</p>`;
+}
+let good=0;
+function viewApprendre(){
+  const c=LESSON.chart;
+  $('v-apprendre').innerHTML=`<div class="lesson"><div class="rub" style="color:#ff7aa8">La leçon du jour</div><h2>${LESSON.t}</h2>
+  <div class="steps">${LESSON.steps.map((s,i)=>`<div class="step"><div class="k">${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join('')}</div>
+  <div class="chart"><h3>${c.t}</h3>${c.rows.map(r=>`<div class="rb"><div class="l">${r[0]}<small>${r[1]}</small></div><div class="trk"><div class="fill${r[4]?' hot':''}" style="width:${r[2]/c.max*100}%">${r[3]}</div></div></div>`).join('')}<p class="note">${c.note}</p></div></div>
+  <h2 class="sec">Quiz du jour <span class="score" id="score">0 / ${QUIZ.length}</span></h2>
+  <div id="qz">${QUIZ.map((x,i)=>`<div class="qq"><h3>${i+1}. ${x.q}</h3><div class="opts">${x.o.map((o,j)=>`<button class="opt" id="q${i}o${j}" data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div><p class="fb" id="fb${i}" hidden></p></div>`).join('')}</div>
+  <h2 class="sec">Glossaire</h2>
+  ${GLOSS.map((g,i)=>`<details class="g" id="g${i}"><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('')}`;
+  good=0;
+}
+function viewSerie(){
+  $('v-serie').innerHTML=`<div class="streak"><div class="big" id="sN">0</div><p id="sT">jour de lecture d'affilée</p><button class="btn" id="readBtn" aria-pressed="false">J'ai lu la revue du jour</button><div class="cal" id="cal"></div></div>
+  <div class="howto"><h3>Installer l'appli sur ton téléphone</h3><p><strong>iPhone</strong> : ouvre ce lien dans Safari, touche le bouton Partager puis « Sur l'écran d'accueil ».</p><p><strong>Android</strong> : ouvre ce lien dans Chrome, touche le menu ⋮ puis « Ajouter à l'écran d'accueil ».</p></div>
+  <h2 class="sec">Archives</h2>
+  <ul class="arch">${ARCHIVES.map(a=>`<li><time>${a[0]}</time><span>${a[1]}</span></li>`).join('')}</ul>
+  <h2 class="sec">Sources de l'édition</h2>
+  <ul class="src" style="padding-left:18px">${SOURCES.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>`;
+  drawStreak();
+}
+
+/* ---------- streak (kept in this browser) ---------- */
+const KEY='quotidienne-lectures';
+let days=[];
+try{days=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){days=[]}
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const shift=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return ymd(t)};
+function drawStreak(){
+  if(!$('readBtn'))return;
+  const done=days.includes(EDITION);
+  let n=0,d=done?EDITION:shift(EDITION,-1);
+  while(days.includes(d)){n++;d=shift(d,-1)}
+  $('sN').textContent=n;
+  $('sT').textContent=(n>1?'jours':'jour')+' de lecture d\'affilée · '+days.length+' revue'+(days.length>1?'s':'')+' lue'+(days.length>1?'s':'')+' au total';
+  $('readBtn').setAttribute('aria-pressed',done);
+  $('readBtn').textContent=done?'Lu aujourd\'hui, bravo':'J\'ai lu la revue du jour';
+  const cells=[];for(let i=13;i>=0;i--){const k=shift(EDITION,-i);cells.push(`<div class="${days.includes(k)?'on':''}" title="${k}">${+k.slice(8)}</div>`)}
+  $('cal').innerHTML=cells.join('');
+}
+
+/* ---------- router ---------- */
+const chipsEl=$('chips');
+chipsEl.innerHTML=RUBS.map(r=>`<button class="chip" data-go="${r[0]}">${r[1]}</button>`).join('');
+const app=$('app');
+function show(h){
+  let v='une',arg=null;
+  if(h.startsWith('a-')&&A[h.slice(2)]){v='art';arg=h.slice(2)}
+  else if(['marches','apprendre','serie'].includes(h))v=h;
+  else if(RUBS.some(r=>r[0]===h)&&h!=='une'){v='rub';arg=h}
+  if(v==='art')viewArt(arg);
+  if(v==='rub')viewRub(arg);
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  app.classList.toggle('reading',v==='art');
+  const chipKey=v==='rub'?arg:(v==='une'?'une':'');
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.go===chipKey));
+  const tabKey=v==='rub'||v==='art'?'une':v;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===tabKey));
+  if(v==='serie')drawStreak();
+  window.scrollTo(0,0);onScroll();
+}
+let last='une';
+function go(h){ if(location.hash.slice(1)===h){show(h)} else location.hash=h }
+addEventListener('hashchange',()=>{const h=location.hash.slice(1)||'une';if(!h.startsWith('a-'))last=h;show(h)});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
+  const a=e.target.closest('[data-art]'); if(a){go('a-'+a.dataset.art);return}
+  if(e.target.closest('#back')){go(last);return}
+  if(e.target.closest('#readBtn')){
+    days=days.includes(EDITION)?days.filter(d=>d!==EDITION):[...days,EDITION];
+    try{localStorage.setItem(KEY,JSON.stringify(days))}catch(err){}
+    drawStreak();return}
+  const b=e.target.closest('.opt');
+  if(b){
+    const i=+b.dataset.q,j=+b.dataset.o,x=QUIZ[i],box=b.parentNode;
+    if(box.dataset.done)return; box.dataset.done=1;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===x.a)o.classList.add('ok')});
+    if(j===x.a)good++; else b.classList.add('ko');
+    const f=$('fb'+i); f.hidden=false; f.textContent=(j===x.a?'Bonne réponse. ':'Pas tout à fait. ')+x.e;
+    $('score').textContent=good+' / '+QUIZ.length;
+  }
+});
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $('prog').style.width=(app.classList.contains('reading')&&max>0?h.scrollTop/max*100:0)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* export: every article as a row */
+addEventListener('claude:export',e=>e.detail.setRows('#v-une',ARTS.map(a=>({Rubrique:a.r,Titre:a.h,Chapô:a.ch,Texte:a.b.join(' '),'Pourquoi c\'est important':a.y}))));
+
+/* offline support when served as its own site */
+if(location.hostname.endsWith('github.io')&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+viewUne();viewMarches();viewApprendre();viewSerie();
+const h0=location.hash.slice(1)||'une'; if(!h0.startsWith('a-'))last=h0; show(h0);
+}
+</script>
+</body>
+</html>
