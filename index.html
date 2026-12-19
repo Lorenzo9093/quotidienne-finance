@@ -83,7 +83,7 @@ main{flex:1;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .art .th{border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin:6px 0 18px}
 .art .body p{font:400 18.5px/1.7 "Source Serif 4",Georgia,serif;margin:0 0 16px}
 .bigfig{display:flex;align-items:baseline;gap:12px;border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:6px 0 18px}
-.bigfig strong{font:900 40px "Red Hat Display",sans-serif;white-space:nowrap}
+.bigfig strong{font:900 40px "Red Hat Display",sans-serif;white-space:nowrap;flex:none}
 .bigfig span{color:var(--soft);line-height:1.4}
 .box{background:var(--bg2);border-radius:14px;padding:16px 18px;margin:0 0 12px}
 .box b{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}
@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Ven. 18 déc.</div>
+      <div class="d" id="dt">Sam. 19 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,149 +213,147 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-18';
-const EDITION_LABEL='Vendredi 18 décembre 2026';
+const EDITION='2026-12-19';
+const EDITION_LABEL='Samedi 19 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 199',c:'+3,23 %',u:1,w:'Forte hausse portée par Nvidia (+10 %) et le rebond des valeurs de l\'IA.'},
-  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 074',c:'+0,77 %',u:1,w:'Ouverture stable vendredi, Stellantis toujours sous pression.'},
-  {f:'Japon · clôture vendredi',nm:'Nikkei 225',v:'60 482',c:'+1,20 %',u:1,w:'Repasse au-dessus de 60 000 malgré la hausse de taux. Nintendo +5 %.'}
+  {f:'États-Unis · clôture vendredi',nm:'S&P 500',v:'7 301',c:'+1,46 %',u:1,w:'Plus de +3 % sur la semaine. Sa plus forte hausse sur deux jours depuis avril 2025.'},
+  {f:'France · clôture vendredi',nm:'CAC 40',v:'8 154',c:'+0,99 %',u:1,w:'Repasse 8 100 points, mais finit la semaine en léger repli (−0,9 % selon MoneyVox).'},
+  {f:'Japon · clôture vendredi',nm:'Nikkei 225',v:'60 482',c:'+1,20 %',u:1,w:'Au-dessus de 60 000 malgré la hausse de taux de la Banque du Japon.'}
 ];
 const MK=[
-  {n:'Nasdaq 100',s:'Tech américaine',v:'27 406',c:'+4,39 %',u:1},
-  {n:'Dow Jones',s:'30 grandes valeurs US',v:'48 975',c:'+2,21 %',u:1},
-  {n:'Euro / dollar',s:'Près d\'un plus bas en 21 mois',v:'1,0736',c:'+0,1 %',u:1},
-  {n:'Dollar / yen',s:'Yen toujours très faible',v:'160,90',c:'−0,4 %',u:0},
-  {n:'Taux US 10 ans',s:'Coût de la dette américaine',v:'4,97 %',c:'+0,07 pt',u:1},
-  {n:'Pétrole Brent',s:'Sur une semaine',v:'89,5 $',c:'+5 %',u:1},
-  {n:'Or',s:'Par once',v:'≈ 3 700 $',c:'−0,6 %',u:0},
-  {n:'Bitcoin',s:'Repasse sous 45 000 $',v:'≈ 44 500 $',c:'−0,8 %',u:0}
+  {n:'Nasdaq',s:'Environ +5,5 % sur la semaine',v:'24 888',c:'+1,92 %',u:1},
+  {n:'Dow Jones',s:'Environ +2 % sur la semaine',v:'49 575',c:'+1,23 %',u:1},
+  {n:'Pétrole Brent',s:'Sur la semaine',v:'90,0 $',c:'+6,2 %',u:1},
+  {n:'Pétrole WTI',s:'Sur la semaine',v:'81,3 $',c:'+5,3 %',u:1},
+  {n:'Or',s:'Vendredi, environ −2 % sur la semaine',v:'≈ 3 653 $',c:'−1,4 %',u:0},
+  {n:'Euro / dollar',s:'Vendredi matin, près d\'un plus bas en 21 mois',v:'1,07',c:'+0,1 %',u:1},
+  {n:'Bitcoin',s:'Rebond vendredi, environ −50 % depuis janvier',v:'≈ 46 000 $',c:'+4,8 %',u:1}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'tech',rub:'marches-r',r:'Marchés',th:'up',h:'La tech relance les Bourses, pendant que les banques centrales serrent la vis',
-   ch:'Wall Street a bondi de plus de 3 % jeudi et Tokyo a suivi vendredi, malgré une hausse de taux historique au Japon.',
-   fig:['+4,4 %','pour le Nasdaq 100 jeudi, porté par les valeurs de l\'IA'],
-   b:['Après plusieurs semaines de correction, les valeurs liées à l\'intelligence artificielle ont fortement rebondi jeudi à Wall Street. Nvidia a gagné plus de 10 % et l\'indice des semi-conducteurs environ 8,6 %. Le S&P 500 a terminé à 7 199 points (+3,23 %).',
-      'Vendredi, la Bourse de Tokyo a prolongé le mouvement : le Nikkei 225 a gagné 1,2 % à 60 482 points, porté par Advantest et Nintendo (+5 %), alors même que la Banque du Japon relevait ses taux. À Paris, le CAC 40 avait fini jeudi à 8 074 points (+0,77 %) et ouvrait stable vendredi.',
-      'Vendredi matin, les contrats à terme américains reculaient légèrement : les investisseurs prenaient une partie de leurs bénéfices.'],
-   y:'Une hausse de 4 % en un jour est rare pour un grand indice : c\'est le signe d\'un marché nerveux, qui oscille entre peur d\'une bulle IA et envie de ne pas rater la suite.',
-   w:['Prise de bénéfices','vendre après une hausse pour encaisser le gain, ce qui fait souvent baisser le cours le lendemain.']},
-  {id:'bce',rub:'marches-r',r:'Banques centrales',th:'bank',h:'La BCE relève son taux de dépôt à 2,75 %, troisième hausse en six mois',
-   ch:'L\'énergie chère pousse Francfort à resserrer encore. Un retour de l\'inflation à 2 % n\'est pas attendu avant 2029.',
-   fig:['2,75 %','taux de dépôt de la BCE à partir du 23 décembre'],
-   b:['Jeudi, la Banque centrale européenne a monté ses trois taux directeurs de 0,25 point. Le taux de dépôt passe de 2,50 % à 2,75 %. La décision était attendue par tous les économistes interrogés par Reuters.',
-      'La BCE prévoit désormais une inflation de 3,1 % en 2026 et en 2027, contre 2,5 % prévus en septembre pour 2027. Elle ne voit un retour à sa cible de 2 % qu\'en 2029. En cause : le choc énergétique lié à la guerre au Moyen-Orient, plus durable que prévu.',
-      'Elle ne s\'engage sur aucune trajectoire. Une dernière hausse en mars 2027 reste en débat.'],
-   y:'Ton crédit, ton livret et ton épargne dépendent de ces taux. Des taux plus hauts rendent l\'emprunt plus cher mais l\'épargne mieux rémunérée.',
-   w:['Taux de dépôt','ce que la BCE verse aux banques qui lui confient leur argent pour une nuit. C\'est lui qui pilote les autres taux en zone euro.']},
-  {id:'boj',rub:'marches-r',r:'Banques centrales',th:'bank',h:'La Banque du Japon monte à 1,5 %, du jamais vu depuis 1995',
-   ch:'Troisième hausse de l\'année à Tokyo, qui annonce que ce n\'est pas fini.',
-   fig:['1,50 %','taux directeur japonais, plus haut depuis 1995'],
-   b:['Vendredi, la BoJ a relevé son taux de 0,25 point à 1,50 %, par 7 voix contre 2. Deux membres du comité préféraient attendre. La banque prévoit de continuer à monter ses taux.',
-      'Le marché s\'y attendait : le Nikkei a quand même gagné 1,2 % et le yen s\'est à peine raffermi, autour de 161 pour un dollar.'],
-   y:'Beaucoup d\'investisseurs empruntaient des yens pas chers pour placer ailleurs. Si emprunter en yens coûte plus, ils peuvent vendre d\'autres actifs, ce qui secoue les marchés mondiaux.',
-   w:['Carry trade','emprunter dans une monnaie à taux bas pour placer dans une monnaie à taux élevé et empocher la différence.']},
-  {id:'iran',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'L\'Iran frappe huit pétroliers en une journée, le baril repart',
-   ch:'Un record depuis le début de la guerre. Le pétrole se dirige vers une hausse de plus de 5 % sur la semaine.',
-   fig:['8','pétroliers touchés jeudi, dont 6 chargés de brut'],
-   b:['Des drones ont notamment touché deux tankers qui chargeaient du carburant près du port de Basra, en Irak. L\'un a pris feu, les équipages ont été évacués.',
-      'Le détroit d\'Ormuz, par où passent environ 14 millions de barils par jour, reste ouvert sous protection américaine. Selon un analyste cité par Reuters, ces attaques ajoutent une « prime de risque géopolitique » sans perturber pour l\'instant les flux.',
-      'Le Brent se traitait vendredi matin vers 89,5 $, après des bonds de 3 % mercredi et 4 % jeudi.'],
-   y:'Pétrole cher signifie plus d\'inflation, donc des banques centrales qui gardent des taux élevés. C\'est le lien direct entre cette guerre et ton épargne.',
-   w:['Prime de risque géopolitique','le supplément de prix que les marchés ajoutent par peur qu\'un conflit perturbe l\'offre.']},
-  {id:'chine',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces et trêve commerciale : le compte à rebours jusqu\'au 10 janvier',
-   ch:'Nvidia suspend des livraisons vers la Chine, et la trêve commerciale n\'a pas été prolongée.',
-   fig:['10 janv.','fin de la trêve commerciale sino-américaine'],
-   b:['Nvidia a suspendu ses livraisons de quatre modèles de puces IA vers la Chine. À Washington, un désaccord est apparu entre le secrétaire au Commerce et celui au Trésor sur les exportations de puces.',
-      'Le dîner Trump–Xi en marge du G20 n\'a pas prolongé officiellement la trêve, qui expire le 10 janvier 2027.'],
-   y:'Les valeurs de semi-conducteurs restent sensibles à chaque annonce. Sans prolongation, des droits de douane pourraient revenir début 2027.',
-   w:['Droits de douane','une taxe sur les produits importés. Elle renchérit les biens et peut déclencher des représailles.']},
-  {id:'russie',rub:'monde',r:'Russie · Ukraine',th:'globe',h:'Les raffineries russes tournent à moitié après les drones ukrainiens',
-   ch:'Le raffinage russe tombe à son plus bas depuis la fin de l\'URSS.',
-   fig:['−9 %','production de pétrole russe entre octobre et novembre (AIE)'],
-   b:['En décembre, les raffineries russes traitent environ 450 000 tonnes par jour, soit la moitié de leur capacité, selon Reuters. Les frappes russes continuent de leur côté sur Zaporijia et Kharkiv.'],
-   y:'Moins de carburant russe sur le marché soutient le prix du diesel en Europe et pèse sur les recettes de Moscou, qui financent la guerre.',
-   w:['Raffinage','transformer le pétrole brut en produits utilisables : essence, diesel, kérosène.']},
-  {id:'defense',rub:'monde',r:'Asie · Défense',th:'globe',h:'Japon et Taïwan accélèrent leurs dépenses militaires',
-   ch:'Tokyo prévoit un budget de défense en hausse d\'environ 50 % sur cinq ans.',
-   fig:['+50 %','budget de défense japonais prévu sur cinq ans'],
-   b:['Le Japon prévoit environ 66 300 milliards de yens (environ 411 milliards de dollars) sur cinq ans. Taïwan veut acheter près de 2 300 drones en 2027. Ailleurs, les États-Unis et l\'Inde ont signé le 14 décembre un accord commercial présenté comme valant 500 milliards de dollars.'],
-   y:'Les industriels de la défense en profitent, mais ces dépenses alourdissent des dettes publiques déjà élevées. Et l\'Inde se pose en alternative à la Chine pour les usines.',
-   w:['Friend-shoring','déplacer la production vers des pays alliés pour réduire la dépendance à un rival.']},
-  {id:'micron',rub:'entreprises',r:'Résultats · Semi-conducteurs',th:'bars',h:'Micron pulvérise les attentes… et chute quand même',
-   ch:'Le chiffre d\'affaires a plus que quadruplé, mais les prévisions déçoivent.',
-   fig:['63,6 Md$','de chiffre d\'affaires trimestriel, plus de 4 fois celui de l\'an dernier'],
-   b:['Le fabricant de puces mémoire prévoit 68 milliards de dollars pour le trimestre en cours, quand certains analystes espéraient 70 milliards. Il anticipe aussi une demande plus faible pour les PC et les téléphones jusqu\'en 2027.',
-      'L\'action perdait environ 5 % après la clôture.'],
-   y:'La Bourse réagit à l\'écart avec ce qui était attendu, pas aux chiffres eux-mêmes. Un excellent résultat déjà « dans les prix » peut faire baisser l\'action.',
-   w:['Guidance','les prévisions qu\'une entreprise donne pour les mois à venir. Elles comptent souvent plus que les résultats passés.']},
-  {id:'stellantis',rub:'entreprises',r:'Actions · France',th:'bars',h:'Stellantis dégradé par JPMorgan, déjà −15 % cette semaine',
-   ch:'La banque américaine passe à « sous-pondérer » sur le constructeur.',
-   fig:['−15 %','pour Stellantis depuis lundi'],
-   b:['JPMorgan a abaissé sa recommandation de « neutre » à « sous-pondérer ». Le titre avait déjà chuté après l\'annonce d\'un ralentissement de la production dans ses usines.'],
-   y:'Quand une grande banque change d\'avis, les fonds qui la suivent ajustent leurs positions. Une dégradation après une forte baisse montre que les analystes ne voient pas encore le point bas.',
-   w:['Sous-pondérer','conseiller de détenir moins de cette action que son poids dans l\'indice. En pratique, un conseil de vente.']},
-  {id:'sorcieres',rub:'marches-r',r:'Marchés · Aujourd\'hui',th:'up',h:'Les « quatre sorcières » : pourquoi ce vendredi peut être agité',
-   ch:'Options et contrats à terme expirent tous ensemble à Wall Street.',
-   fig:['4×','par an : le troisième vendredi de mars, juin, septembre et décembre'],
-   b:['Ce 18 décembre, plusieurs familles de contrats arrivent à échéance en même temps : options et contrats à terme sur indices et sur actions. Les volumes explosent et les cours peuvent bouger brusquement en fin de séance.',
-      'Le même jour, l\'Insee publie la dette publique française, qui avait atteint un record de 119 % du PIB fin juin.'],
-   y:'Un mouvement brutal un jour de quatre sorcières est souvent technique, pas une vraie information sur l\'économie. Ne tire pas de conclusion d\'une seule séance.',
-   w:['Échéance','la date à laquelle un contrat dérivé (option, future) expire.']},
-  {id:'bulle89',rub:'culture',r:'Culture et histoire',th:'book',h:'1989 : la bulle dont le Nikkei a mis 34 ans à se remettre',
-   ch:'Pourquoi la hausse de taux japonaise de ce vendredi est historique.',
-   tl:[['1985',13100],['1989',38915,1],['2003',7600],['2012',10400],['2024',40000],['2026',60482,1]],
-   b:['Le 29 décembre 1989, le Nikkei 225 termine l\'année à 38 915 points. Le Japon est en pleine euphorie : on raconte alors que le terrain du palais impérial de Tokyo vaut plus que toute la Californie.',
-      'Puis la Banque du Japon relève fortement ses taux pour calmer la spéculation, et la bulle éclate. En 2003, l\'indice tombe sous 8 000 points. Le pays entre dans des « décennies perdues » de croissance faible et de prix qui baissent, et la BoJ finit par fixer des taux nuls, puis négatifs.',
-      'Il faut attendre février 2024 pour que le Nikkei dépasse enfin son record de 1989. La hausse à 1,5 % de ce vendredi marque la sortie de trente ans d\'argent presque gratuit.'],
-   y:'Un indice peut mettre une génération à retrouver son sommet. C\'est l\'argument principal pour diversifier ses placements entre pays et dans le temps.',
-   w:['Bulle spéculative','des prix qui montent bien au-delà de la valeur réelle, portés par l\'espoir de revendre plus cher.']}
+  {id:'semaine',rub:'marches-r',r:'Récap de la semaine',th:'up',h:'Wall Street finit la semaine en fanfare : le S&P 500 repasse 7 300 points',
+   ch:'Après un début de mois difficile, les Bourses américaines ont enchaîné trois séances de hausse. La tech mène la danse.',
+   fig:['+5,5 %','environ, pour le Nasdaq sur la semaine'],
+   b:['Vendredi, le S&P 500 a gagné 1,46 % à 7 301 points, le Dow Jones 1,23 % à 49 575 et le Nasdaq 1,92 % à 24 888. Sur deux jours, le S&P 500 signe sa plus forte hausse depuis avril 2025, après +3,2 % jeudi.',
+      'Sur la semaine, le S&P 500 prend plus de 3 %, le Dow Jones près de 2 % et le Nasdaq environ 5,5 %. Le Nasdaq reste pourtant à plus de 11 % de son record : la correction des valeurs de l\'IA n\'est pas effacée.',
+      'Seule ombre au tableau : Micron a perdu environ 10 % vendredi, malgré des résultats records, à cause de prévisions jugées décevantes.'],
+   y:'Une semaine de forte hausse ne dit pas que la tendance a changé. Elle montre surtout que les investisseurs étaient très pessimistes et que le moindre signal positif a suffi à les faire revenir.',
+   w:['Correction','une baisse d\'au moins 10 % depuis un sommet. Au-delà de 20 %, on parle de marché baissier.']},
+  {id:'sorcieres2',rub:'marches-r',r:'Marchés · Dérivés',th:'up',h:'Quatre sorcières record, sans drame',
+   ch:'L\'échéance trimestrielle des options a été la plus grosse de l\'histoire, et les marchés ont quand même monté.',
+   fig:['10 000 Md$','jusqu\'à, en valeur des options arrivées à échéance vendredi selon les estimations'],
+   b:['Les estimations varient entre 7 600 milliards (citées par CoinDesk) et près de 10 000 milliards de dollars (citées par Vista Partners) : dans tous les cas, un record. Les analystes s\'attendaient à ce que plus d\'options de vente que d\'options d\'achat arrivent à échéance.',
+      'Selon une étude de Citi citée par CoinDesk, ces grandes échéances ont plutôt tendance à calmer la volatilité. C\'est ce qui s\'est passé : les indices ont fini en nette hausse.'],
+   y:'Les options pèsent de plus en plus lourd en Bourse. Comprendre comment elles fonctionnent aide à ne pas paniquer devant un mouvement brutal qui n\'est que technique (voir la leçon du jour).',
+   w:['Notionnel','la valeur totale des actions sur lesquelles portent des options. Ce n\'est pas l\'argent réellement en jeu, qui est bien plus faible.']},
+  {id:'cac',rub:'marches-r',r:'Actions · France',th:'up',h:'Paris repasse 8 100 points, Nanobiotix s\'effondre',
+   ch:'Le CAC 40 finit la semaine des banques centrales en hausse, mais sans vraiment progresser sur sept jours.',
+   fig:['8 154','points pour le CAC 40 vendredi soir (+0,99 %)'],
+   b:['Vendredi, la Bourse de Paris a gagné 0,99 % à 8 154 points. Sur la semaine, l\'indice recule d\'environ 0,9 % selon MoneyVox. Société Générale a pris 2,34 %, après +3,38 % la veille.',
+      'En dehors du CAC 40, la biotech Nanobiotix a plongé de 34,66 % : les résultats de son étude contre le cancer de la tête et du cou sont repoussés à fin 2028, au lieu du premier semestre 2027.'],
+   y:'Une biotech vit de ses promesses : quand un résultat clé recule de dix-huit mois, c\'est autant de temps à financer sans revenus. Le marché le sanctionne immédiatement.',
+   w:['Biotech','une entreprise qui développe des médicaments. Elle peut perdre de l\'argent pendant des années avant d\'en vendre un.']},
+  {id:'petrole',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'Le Brent gagne plus de 6 % en une semaine et repasse 90 $',
+   ch:'Sa meilleure semaine depuis septembre, poussée par les attaques iraniennes contre des pétroliers.',
+   fig:['90,01 $','le baril de Brent vendredi soir, +6,2 % sur la semaine'],
+   b:['Le Brent a terminé vendredi à 90,01 $ et le WTI américain à 81,25 $, en hausse de 5,25 % sur la semaine. Jeudi, l\'Iran avait frappé au moins huit pétroliers, un record depuis le début de la guerre.',
+      'Autre soutien : les stocks de brut américains ont baissé d\'environ 2,1 millions de barils, contre toute attente. À l\'inverse, JPMorgan estime que les exportations du Moyen-Orient atteignent environ 110 % de leur niveau d\'avant-guerre, et beaucoup prévoient un surplus mondial de pétrole en 2027.'],
+   y:'Le prix du pétrole résulte d\'un bras de fer entre la peur (les attaques) et la réalité des flux (le pétrole continue de circuler). C\'est ce qu\'on appelle la prime de risque.',
+   w:['Stocks de brut (EIA)','le chiffre publié chaque mercredi par l\'agence américaine de l\'énergie. Une baisse surprise fait souvent monter les prix.']},
+  {id:'bc',rub:'monde',r:'Banques centrales · Semaine',th:'bank',h:'La semaine des banques centrales en un coup d\'œil',
+   ch:'Deux hausses, un maintien serré, et une Fed qui veut changer sa façon de communiquer.',
+   fig:['3','grandes banques centrales qui ont relevé leurs taux en décembre'],
+   b:['Jeudi, la BCE a porté son taux de dépôt à 2,75 %. Vendredi, la Banque du Japon est montée à 1,5 %, du jamais vu depuis 1995. Entre les deux, la Banque d\'Angleterre a laissé son taux à 4 %, par 5 voix contre 4. La Fed, elle, avait relevé ses taux à 4,00–4,25 % le 9 décembre.',
+      'Aux États-Unis, le président de la Fed Kevin Warsh réfléchit à refondre le « dot plot », le graphique où chaque dirigeant indique où il voit les taux. La gouverneure Michelle Bowman le juge « distrayant ». Des groupes de travail doivent rendre leurs conclusions en janvier.'],
+   y:'Partout, l\'inflation relancée par l\'énergie pousse les banques centrales à serrer. Tant que le pétrole reste cher, ne compte pas sur une baisse rapide des taux de crédit.',
+   w:['Dot plot','le nuage de points de la Fed : chaque point est la prévision de taux d\'un de ses dirigeants. Les marchés le scrutent à chaque réunion.']},
+  {id:'moral',rub:'monde',r:'États-Unis · Macro',th:'globe',h:'Le moral des Américains se redresse un peu',
+   ch:'L\'indice de l\'université du Michigan fait mieux que prévu en décembre.',
+   fig:['56,4','indice du moral des consommateurs, contre 55,7 attendu'],
+   b:['L\'indice définitif de décembre ressort à 56,4, au-dessus des 55,7 attendus. Il reste toutefois à un niveau historiquement bas, signe que les ménages américains s\'inquiètent toujours des prix et des taux.'],
+   y:'La consommation représente environ deux tiers de l\'économie américaine. Si le moral des ménages tient, la croissance tient aussi.',
+   w:['Indicateur avancé','un chiffre qui annonce l\'évolution de l\'économie avant qu\'elle n\'apparaisse dans la croissance.']},
+  {id:'chine2',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Rappel : la trêve commerciale expire le 10 janvier',
+   ch:'Plus que trois semaines pour éviter un retour des droits de douane entre les deux géants.',
+   fig:['22 j','jusqu\'à la fin de la trêve, au 19 décembre'],
+   b:['Le dîner Trump–Xi en marge du G20 n\'a pas officiellement prolongé la trêve. Cette semaine, Nvidia a suspendu ses livraisons de quatre modèles de puces IA vers la Chine, et un désaccord est apparu à Washington sur les exportations de puces.'],
+   y:'Les semi-conducteurs, déjà très volatils, réagiront à chaque annonce d\'ici le 10 janvier. C\'est un des grands risques du début 2027.',
+   w:['Trêve commerciale','un accord temporaire pour suspendre une hausse des droits de douane le temps de négocier.']},
+  {id:'anthropic',rub:'entreprises',r:'Entreprises · Tech',th:'bars',h:'Anthropic dépasse 2 000 milliards de dollars et entre lundi dans le Nasdaq-100',
+   ch:'Le titre a bondi de 12 % vendredi, à un record de 155,07 $.',
+   fig:['2 000 Md$','de valeur en Bourse, franchis pour la première fois vendredi'],
+   b:['L\'entreprise d\'intelligence artificielle devient environ la septième plus grosse société cotée aux États-Unis. Elle rejoint le Nasdaq-100 avant l\'ouverture de lundi. JPMorgan estime à environ 18,7 milliards de dollars les achats que devront faire les fonds qui répliquent l\'indice.',
+      'Note de transparence : cette revue est rédigée par Claude, un modèle d\'IA conçu par Anthropic.'],
+   y:'Quand une entreprise entre dans un grand indice, les fonds indiciels sont obligés d\'acheter son action. Les investisseurs anticipent ces achats, ce qui fait souvent monter le cours avant l\'entrée.',
+   w:['Fonds indiciel (ETF)','un fonds qui achète toutes les actions d\'un indice, dans les mêmes proportions, pour en reproduire la performance.']},
+  {id:'bitcoin',rub:'entreprises',r:'Crypto',th:'bars',h:'Le bitcoin rebondit, mais reste à moitié de sa valeur de janvier',
+   ch:'Passé sous 44 000 $ vendredi matin, il a remonté avec les valeurs technologiques.',
+   fig:['−50 %','environ, pour le bitcoin depuis le début de l\'année'],
+   b:['Le bitcoin a chuté sous 44 000 $ vendredi matin avant de remonter vers 46 000 $ dans la journée, porté par la hausse des valeurs technologiques. Les paris à la baisse sur le principal fonds bitcoin de BlackRock atteignent un record, selon JPMorgan.',
+      'Signe inverse, les données de Glassnode montrent que toutes les catégories de détenteurs accumulent des bitcoins depuis début décembre.'],
+   y:'Le bitcoin se comporte de plus en plus comme une action technologique très risquée : il monte et baisse avec le Nasdaq, en plus fort.',
+   w:['Vente à découvert','parier sur la baisse d\'un actif en vendant des titres empruntés, pour les racheter moins cher plus tard.']},
+  {id:'agenda',rub:'marches-r',r:'Semaine prochaine',th:'up',h:'Une semaine de Noël courte, mais pas vide',
+   ch:'Trois séances complètes seulement, avec l\'inflation américaine mercredi.',
+   fig:['3','séances complètes à Wall Street la semaine prochaine'],
+   b:['Lundi, Anthropic fait son entrée dans le Nasdaq-100. Mercredi, les États-Unis publient les revenus et dépenses des ménages, avec l\'indice des prix PCE, la mesure d\'inflation préférée de la Fed, ainsi que les ventes de logements neufs.',
+      'Jeudi et vendredi, la plupart des marchés ferment ou écourtent leurs séances pour Noël. Les volumes seront faibles : dans ces conditions, les mouvements peuvent être exagérés.'],
+   y:'Le chiffre du PCE dira si l\'inflation continue de grimper aux États-Unis, ce qui pèsera sur la prochaine décision de la Fed en janvier.',
+   w:['PCE','l\'indice des prix des dépenses de consommation, publié chaque mois. La Fed le préfère à l\'indice des prix classique (CPI).']},
+  {id:'tulipes',rub:'culture',r:'Culture et histoire',th:'book',h:'1637 : la tulipomanie, première bulle de l\'histoire ?',
+   ch:'Quand des bulbes de tulipes valaient, dit-on, le prix d\'une maison.',
+   fig:['1637','février, l\'effondrement du marché des tulipes aux Pays-Bas'],
+   b:['Au début du XVIIe siècle, les Provinces-Unies (les Pays-Bas actuels) sont la première puissance commerçante du monde. La tulipe, venue de l\'Empire ottoman, y devient un objet de luxe. Les variétés rares, aux pétales striés comme la Semper Augustus, s\'arrachent.',
+      'Dans les années 1630, on ne s\'échange plus des fleurs mais des promesses : des contrats sur des bulbes encore en terre, revendus plusieurs fois avant la récolte. Au plus fort, certains bulbes se seraient négociés au prix d\'une maison d\'Amsterdam. Puis, en février 1637, les acheteurs disparaissent du jour au lendemain et les prix s\'effondrent.',
+      'L\'histoire a été popularisée en 1841 par l\'Écossais Charles Mackay. Des historiens comme Anne Goldgar ont depuis montré qu\'elle avait été exagérée : peu de gens ont été ruinés. Mais le mot est resté pour désigner toute bulle spéculative.'],
+   y:'On retrouve le même schéma dans toutes les bulles : un objet rare, une histoire qui fait rêver, des achats à crédit ou à terme, et des acheteurs qui ne visent plus que la revente.',
+   w:['Contrat à terme','un engagement d\'acheter un bien plus tard à un prix fixé aujourd\'hui. Les marchands de tulipes en utilisaient déjà.']}
 ];
-const UNE=['tech','iran','bce','boj','micron','chine','bulle89','sorcieres','russie','stellantis','defense'];
-const ESSENTIEL=['Les Bourses rebondissent grâce à la tech : S&P 500 +3,2 %, Nikkei +1,2 %.','La BCE (2,75 %) et la Banque du Japon (1,5 %) montent encore leurs taux.','L\'Iran attaque huit pétroliers : le baril gagne plus de 5 % sur la semaine.'];
-const FIGDAY=['1995','La dernière fois que les taux japonais étaient aussi hauts qu\'aujourd\'hui.'];
+const UNE=['semaine','petrole','anthropic','bc','tulipes','sorcieres2','cac','moral','bitcoin','chine2','agenda'];
+const ESSENTIEL=['Wall Street boucle une belle semaine : S&P 500 à 7 301 points, Nasdaq environ +5,5 % sur sept jours.','Le Brent gagne plus de 6 % en une semaine et repasse 90 $ après les attaques de pétroliers.','Anthropic dépasse 2 000 milliards de dollars et entre lundi dans le Nasdaq-100.'];
+const FIGDAY=['+6,2 %','La hausse du Brent cette semaine, sa meilleure depuis septembre.'];
 const AGENDA=[
-  ['8 h','Confiance des consommateurs allemands (GfK)','Indique si les ménages allemands vont dépenser'],
-  ['8 h','Ventes au détail au Royaume-Uni','La santé du commerce britannique en novembre'],
-  ['8 h 45','Dette publique française (Insee)','Record précédent : 119 % du PIB fin juin'],
-  ['16 h','Moral des consommateurs US (Michigan)','Précédent : 55,7'],
-  ['Soirée','Quatre sorcières à Wall Street','Échéance trimestrielle des dérivés']
+  ['Dim.','Vol 16 de Starship (SpaceX)','Sous réserve d\'autorisation'],
+  ['Lundi','Anthropic entre dans le Nasdaq-100','Environ 18,7 Md$ d\'achats des fonds indiciels attendus'],
+  ['Merc.','Revenus, dépenses et prix PCE aux États-Unis','L\'indicateur d\'inflation préféré de la Fed'],
+  ['Merc.','Ventes de logements neufs aux États-Unis','Chiffres de novembre'],
+  ['Jeu.','Noël : marchés fermés ou séances écourtées','Jeudi et vendredi']
 ];
-const LESSON={t:'Pourquoi une hausse de taux fait bouger tous les marchés',steps:[
-  ['La banque centrale monte son taux','Emprunter auprès d\'elle coûte plus cher aux banques, qui le répercutent sur les crédits.'],
-  ['Les obligations rapportent plus','Les nouveaux emprunts d\'État offrent de meilleurs rendements : le 10 ans américain frôle 5 %.'],
-  ['Les actions deviennent moins attractives','Si une obligation sans risque rapporte 5 %, une action doit promettre davantage. La tech est la plus sensible.'],
-  ['La monnaie bouge','Les capitaux vont vers la monnaie qui rapporte le plus. La Fed étant plus haut que la BCE, le dollar reste fort.']],
-  chart:{t:'Taux directeurs après décembre',max:4.5,rows:[['Fed','9 déc.',4.25,'4,25 %'],['Angleterre','maintien',4,'4,00 %'],['BCE','17 déc.',2.75,'2,75 %',1],['Japon','18 déc.',1.5,'1,50 %',1]],note:'Fed : fourchette 4,00 à 4,25 % (borne haute). En rose, les hausses de cette semaine.'}};
+const LESSON={t:'Les options : le droit d\'acheter, sans l\'obligation',steps:[
+  ['Une option d\'achat (call)','Elle donne le droit d\'acheter une action à un prix fixé d\'avance, le prix d\'exercice, jusqu\'à une date donnée.'],
+  ['Une option de vente (put)','Elle donne le droit de vendre à un prix fixé. C\'est une assurance contre la baisse.'],
+  ['La prime','C\'est le prix de l\'option. Si le pari ne marche pas, tu perds seulement la prime.'],
+  ['L\'échéance','À la date fixée, l\'option expire. Les vendeurs d\'options ajustent alors leurs positions, ce qui peut faire bouger les cours.']],
+  chart:{t:'Ce que vaut un call de prix d\'exercice 100 € à l\'échéance',max:20,rows:[['Action à 105 €','',5,'5 €'],['Action à 110 €','',10,'10 €'],['Action à 115 €','',15,'15 €'],['Action à 120 €','',20,'20 €',1]],note:'Exemple pédagogique. Sous 100 €, l\'option ne vaut rien : tu perds la prime payée.'}};
 const GLOSS=[
-  ['Taux directeur','Le taux fixé par une banque centrale pour piloter le coût du crédit dans toute l\'économie.'],
-  ['Inflation sous-jacente','L\'inflation sans l\'énergie ni l\'alimentation, trop volatiles. Elle montre la tendance de fond.'],
-  ['Rendement obligataire','Ce que rapporte chaque année une obligation achetée aujourd\'hui. Quand son prix baisse, son rendement monte.'],
-  ['Indice boursier','Un panier d\'actions qui résume un marché : 500 entreprises américaines pour le S&P 500, 40 françaises pour le CAC 40, 225 japonaises pour le Nikkei.'],
-  ['Valeur refuge','Un placement vers lequel on se tourne en cas de crise, comme l\'or ou certaines devises.']
+  ['Option d\'achat (call)','Le droit, et non l\'obligation, d\'acheter un actif à un prix fixé jusqu\'à une date donnée.'],
+  ['Option de vente (put)','Le droit de vendre un actif à un prix fixé. On l\'achète pour se protéger d\'une baisse.'],
+  ['Prix d\'exercice','Le prix auquel l\'option permet d\'acheter ou de vendre l\'actif.'],
+  ['Fonds indiciel (ETF)','Un fonds coté qui reproduit un indice, comme le S&P 500 ou le CAC 40, pour un coût faible.'],
+  ['Bulle spéculative','Des prix qui montent bien au-delà de la valeur réelle, portés par l\'espoir de revendre plus cher.']
 ];
 const QUIZ=[
-  {q:'Combien d\'entreprises compte le Nikkei 225 ?',o:['40','225','500'],a:1,e:'Comme son nom l\'indique : 225 grandes entreprises japonaises.'},
-  {q:'Pourquoi le pétrole a-t-il gagné plus de 5 % cette semaine ?',o:['L\'OPEP a augmenté sa production','L\'Iran a multiplié les attaques de pétroliers','La BCE a monté ses taux'],a:1,e:'Huit tankers touchés jeudi : les marchés ajoutent une prime de risque géopolitique.'},
-  {q:'Micron a publié des résultats records. Pourquoi l\'action a-t-elle baissé ?',o:['Ses ventes ont chuté','Ses prévisions étaient sous les attentes','Elle a été exclue du Nasdaq'],a:1,e:'Le marché réagit à l\'écart avec les attentes : 68 milliards prévus contre 70 espérés.'},
-  {q:'Quand les taux montent, que fait en général le prix d\'une obligation existante ?',o:['Il monte','Il baisse','Il ne bouge pas'],a:1,e:'Les nouvelles obligations rapportent plus, donc les anciennes valent moins.'},
-  {q:'En quelle année le Nikkei a-t-il enfin dépassé son record de 1989 ?',o:['2003','2012','2024'],a:2,e:'En février 2024, soit 34 ans après le sommet de la bulle.'}
+  {q:'À quel niveau le S&P 500 a-t-il fini vendredi ?',o:['7 001 points','7 301 points','8 154 points'],a:1,e:'7 301 points, soit +1,46 % vendredi et plus de 3 % sur la semaine. 8 154, c\'est le CAC 40.'},
+  {q:'Que se passe-t-il lundi pour Anthropic ?',o:['Elle entre dans le Nasdaq-100','Elle quitte la Bourse','Elle verse son premier dividende'],a:0,e:'Son entrée dans l\'indice oblige les fonds indiciels à acheter son action.'},
+  {q:'Combien le Brent a-t-il gagné cette semaine ?',o:['Environ +1 %','Environ +6 %','Environ −6 %'],a:1,e:'+6,2 %, à 90,01 $, sa meilleure semaine depuis septembre.'},
+  {q:'Une option d\'achat (call) de prix d\'exercice 100 € rapporte à l\'échéance si…',o:['l\'action vaut plus de 100 €','l\'action vaut moins de 100 €','les taux baissent'],a:0,e:'Elle vaut la différence entre le cours et 100 €. Sous 100 €, elle ne vaut rien.'},
+  {q:'En quelle année le marché des tulipes s\'est-il effondré aux Pays-Bas ?',o:['1637','1720','1929'],a:0,e:'En février 1637. 1720 est la bulle des mers du Sud, 1929 le krach de Wall Street.'}
 ];
 const ARCHIVES=[
+  ['19 déc. 2026','Récap : le S&P 500 à 7 301, le Brent à 90 $, Anthropic à 2 000 Md$, la tulipomanie, les options'],
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['Newsquawk, ouverture européenne du 18/12','https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---18th-december-2026'],
-  ['Yahoo Finance, marchés en direct du 18/12','https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-091524896.html'],
+  ['Vista Partners, résumé hebdomadaire de Wall Street du 18/12','https://vistapglobal.com/wall-street-weekly-market-summary-december-18-2026-stocks-rally-into-record-options-expiry-as-anthropic-tops-2-trillion-and-the-fed-rethinks-its-dot-plot-amzn-ant-crwd-eprx-googl-nvda-p/'],
+  ['MoneyVox, journal de la Bourse du 18/12','https://www.moneyvox.fr/bourse/actualites/111811/semaine-nulle-pour-le-cac-40-societe-generale-s-envole-le-journal-de-la-bourse-du-vendredi-18-decembre'],
+  ['EnergyNow, le pétrole sur la semaine','https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/'],
+  ['CoinDesk, bitcoin en direct du 18/12','https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains'],
+  ['FXStreet, la semaine économique à venir','https://www.fxstreet.com/analysis/economics-week-ahead-202612181821'],
   ['IBTimes, le Nikkei repasse 60 000','https://www.ibtimes.com.au/japan-nikkei-rebounds-above-60000-boj-rate-rise-1880898'],
-  ['Reuters via AsiaOne, pétrole et attaques de tankers','https://www.asiaone.com/money/oil-heads-5-weekly-gain-middle-east-tanker-attacks-reboot-risk-premium'],
-  ['Au79 Macro, point géopolitique du 17/12','https://martyau79.substack.com/p/17dec2026-geopolitical-intelligence'],
-  ['XTB, décision de la BCE du 17/12','https://www.xtb.com/fr/analyses-marches/bce-decision-taux-17-12-2026'],
-  ['BCE, décisions de politique monétaire','https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.fr.html'],
-  ['MoneyVox, ouverture du CAC 40','https://www.moneyvox.fr/bourse/actualites/111786/le-cac-40-a-arret-ce-vendredi-18-decembre-a-ouverture'],
-  ['Réserve fédérale, communiqué du 9/12','https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm']
+  ['mlq.ai, le Nasdaq sur la semaine','https://mlq.ai/news/nasdaq-gains-19-for-a-55-week-as-anthropic-jumps-13-before-index-entry/'],
+  ['Newsquawk, ouverture européenne du 18/12','https://www.newsquawk.com/headlines/newsquawk-daily-european-opening-news---18th-december-2026']
 ];
 
 /* ---------- illustrations by theme ---------- */
