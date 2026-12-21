@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Dim. 20 déc.</div>
+      <div class="d" id="dt">Lun. 21 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,140 +213,134 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-20';
-const EDITION_LABEL='Dimanche 20 décembre 2026';
+const EDITION='2026-12-21';
+const EDITION_LABEL='Lundi 21 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture vendredi',nm:'S&P 500',v:'7 301',c:'+1,46 %',u:1,w:'Marchés fermés le week-end. Plus de +3 % sur la semaine écoulée.'},
-  {f:'France · clôture vendredi',nm:'CAC 40',v:'8 154',c:'+0,99 %',u:1,w:'Marchés fermés le week-end. Léger repli sur la semaine (−0,9 % selon MoneyVox).'},
-  {f:'Japon · clôture vendredi',nm:'Nikkei 225',v:'60 482',c:'+1,20 %',u:1,w:'Marchés fermés le week-end. Au-dessus de 60 000 malgré la hausse de taux.'}
+  {f:'États-Unis · clôture vendredi',nm:'S&P 500',v:'7 301',c:'+1,46 %',u:1,w:'Meilleure série de trois séances depuis avril 2025. Wall Street rouvre à 15 h 30.'},
+  {f:'France · clôture vendredi',nm:'CAC 40',v:'8 154',c:'+0,99 %',u:1,w:'La Bourse de Paris ouvre à 9 h. Dernière semaine complète de l\'année.'},
+  {f:'Japon · lundi, en séance',nm:'Nikkei 225',v:'61 276',c:'+1,3 %',u:1,w:'Nouveau bond, porté par la défense et la tech, malgré un taux de la BoJ à 1,5 %.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Encore à plus de 11 % de son record',v:'24 888',c:'+1,92 %',u:1},
+  {n:'Nasdaq',s:'Clôture vendredi',v:'24 888',c:'+1,92 %',u:1},
   {n:'Dow Jones',s:'Clôture vendredi',v:'49 575',c:'+1,23 %',u:1},
-  {n:'Pétrole Brent',s:'Sur la semaine, avant les incidents de samedi',v:'90,0 $',c:'+6,2 %',u:1},
-  {n:'Pétrole WTI',s:'Sur la semaine',v:'81,3 $',c:'+5,3 %',u:1},
-  {n:'Or',s:'Vendredi, environ −2 % sur la semaine',v:'≈ 3 653 $',c:'−1,4 %',u:0},
-  {n:'Euro / dollar',s:'Près d\'un plus bas en 21 mois',v:'1,07',c:'+0,1 %',u:1},
+  {n:'Pétrole Brent',s:'Lundi matin, en Asie',v:'90,5 $',c:'+0,6 %',u:1},
+  {n:'Pétrole WTI',s:'Lundi matin, en Asie',v:'81,2 $',c:'+0,6 %',u:1},
+  {n:'Kospi (Séoul)',s:'Lundi, en séance',v:'5 240',c:'+1,8 %',u:1},
+  {n:'Hang Seng (Hong Kong)',s:'Lundi, en séance',v:'22 201',c:'+0,9 %',u:1},
+  {n:'Euro / dollar',s:'Lundi matin',v:'1,068',c:'+0,1 %',u:1},
+  {n:'Dollar / yen',s:'Le yen reste très faible',v:'161,7',c:'≈ 0 %',u:1},
   {n:'Bitcoin',s:'Vendredi, environ −50 % depuis janvier',v:'≈ 46 000 $',c:'+4,8 %',u:1}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'ormuz',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'Ormuz : quatre pétroliers en feu samedi, selon l\'Iran',
-   ch:'Après les huit navires touchés jeudi, de nouvelles explosions dans le détroit. Les marchés réagiront lundi.',
-   fig:['4','pétroliers en feu samedi selon les médias d\'État iraniens, non vérifié'],
-   b:['Samedi, les médias d\'État iraniens ont annoncé que quatre pétroliers avaient pris feu après des explosions dans le détroit d\'Ormuz. Selon la marine des Gardiens de la révolution, les navires effectuaient des transferts de pétrole avec d\'autres bateaux. D\'autres sources iraniennes évoquent des mines. Reuters n\'a pas pu vérifier ces informations dans l\'immédiat.',
-      'Ces incidents surviennent après une semaine où le Brent a bondi de 6,2 %, à 90,01 $, sa meilleure semaine depuis septembre. Comme les marchés sont fermés le week-end, la réaction du pétrole se verra à la réouverture.'],
-   y:'Lundi matin, regarde le prix du Brent : s\'il bondit, c\'est que les investisseurs prennent ces informations au sérieux. S\'il bouge peu, c\'est qu\'ils doutent ou qu\'ils estiment que les flux ne sont pas menacés.',
-   w:['Information non vérifiée','une annonce qu\'aucune source indépendante n\'a encore confirmée. Les marchés la prennent en compte, mais avec prudence.']},
-  {id:'dette',rub:'monde',r:'France · Finances publiques',th:'bank',h:'La dette française atteint un nouveau record : 119,6 % du PIB',
-   ch:'L\'État emprunte toujours plus, et le coût de cet argent a nettement augmenté cette année.',
-   fig:['3 631 Md€','de dette publique fin septembre, +37,4 milliards en un trimestre'],
-   b:['Selon l\'Insee, la dette publique française atteignait 3 631,2 milliards d\'euros fin septembre, soit 119,6 % du PIB, contre 118,9 % trois mois plus tôt. La hausse ralentit un peu : +37,4 milliards au troisième trimestre, après +57,9 milliards au deuxième.',
-      'Elle était d\'environ 100 % du PIB en 2020. Le gouvernement prévoit 121,7 % en 2027. Fin octobre, le taux d\'emprunt à 10 ans de la France a dépassé 5 %, du jamais vu depuis 2002, et l\'écart avec l\'Allemagne a atteint son plus haut depuis 2011. La France est le troisième pays le plus endetté de l\'UE, derrière la Grèce et l\'Italie.'],
-   y:'Plus la dette est lourde et les taux élevés, plus l\'État dépense en intérêts, et moins il lui reste pour le reste. C\'est un sujet qui touchera tes impôts et les services publics pendant des années.',
-   w:['Dette rapportée au PIB','la dette divisée par la richesse produite en un an. À 120 %, il faudrait plus d\'un an de toute la production du pays pour la rembourser.']},
-  {id:'bilan',rub:'monde',r:'Monde · Bilan 2026',th:'globe',h:'Pétrole, IA, cyberattaques : ce qu\'il faut retenir de 2026',
-   ch:'Une année dominée par un choc énergétique, une course à l\'IA financée à crédit et une montée des cyberattaques.',
-   fig:['124 $','prix moyen du baril de Brent en octobre, au pic du choc'],
-   b:['Le conflit au Moyen-Orient a fait grimper le Brent jusqu\'à une moyenne de 124 $ en octobre, avant un retour vers 88 à 90 $. En zone euro, l\'inflation a atteint 3,7 % en novembre, avec des prix de l\'énergie en hausse d\'environ 18 % sur un an.',
-      'Côté technologie, les investissements dans l\'intelligence artificielle ont été largement financés par la dette : plus de 1 100 milliards de dollars selon La Bourse et la Vie TV. Enfin, en octobre, le piratage des systèmes frigorifiques de 700 supermarchés en France a marqué les esprits.'],
-   y:'Ces trois thèmes (énergie, IA, cybersécurité) devraient rester au cœur de l\'actualité en 2027. Les suivre te donne une bonne grille de lecture des marchés.',
-   w:['Choc pétrolier','une hausse brutale et durable du prix du pétrole, qui fait monter l\'inflation et freine l\'économie, comme en 1973 et 1979.']},
-  {id:'chine3',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Trêve commerciale : Trump promet une prolongation, les surtaxes restent',
-   ch:'À trois semaines de l\'échéance du 10 janvier, le flou demeure.',
-   fig:['10 janv.','date d\'expiration de la trêve commerciale'],
-   b:['Donald Trump a affirmé que la trêve avec la Chine serait prolongée, mais les surtaxes déjà en place ne sont pas annulées. La rivalité porte surtout sur les terres rares, dont la Chine domine la production, et sur les semi-conducteurs.'],
-   y:'Une promesse n\'est pas un accord signé. Tant que rien n\'est officiel, les valeurs exposées à la Chine (puces, luxe, automobile) restent sensibles.',
-   w:['Terres rares','17 métaux indispensables aux aimants, batteries et puces. La Chine en contrôle la majorité de la production et du raffinage.']},
-  {id:'coree',rub:'monde',r:'Asie · Dette',th:'globe',h:'La Corée du Sud aussi bat un record de dette… à 53 % du PIB',
-   ch:'Un record pour Séoul, mais deux fois moins que la France.',
-   fig:['53,3 %','dette publique sud-coréenne rapportée au PIB en 2025'],
-   b:['La dette des administrations publiques sud-coréennes a atteint 1 427 000 milliards de wons en 2025, soit 53,3 % du PIB, le plus haut depuis le début des statistiques. Elle a augmenté de 156 200 milliards de wons en un an.'],
-   y:'Un « record » ne veut pas dire la même chose partout : il faut toujours comparer le niveau, pas seulement la tendance.',
-   w:['Won','la monnaie de la Corée du Sud.']},
-  {id:'ia',rub:'entreprises',r:'Tech · IA',th:'bars',h:'L\'IA, une course financée à crédit',
-   ch:'Les géants de la tech empruntent massivement pour construire des centres de données. 2027 sera l\'année de vérité.',
-   fig:['1 100 Md$','de dette liée aux investissements dans l\'IA, selon La Bourse et la Vie TV'],
-   b:['Pour construire les centres de données nécessaires à l\'IA, les entreprises s\'endettent fortement. Les marchés attendent désormais des résultats concrets : du chiffre d\'affaires et des bénéfices. Les doutes sur ce financement ont pesé sur le bitcoin et sur les valeurs technologiques à l\'automne.'],
-   y:'Quand une entreprise investit à crédit, la hausse des taux rend chaque dollar emprunté plus cher. C\'est pourquoi la tech est si sensible aux banques centrales.',
-   w:['Centre de données','un bâtiment rempli de serveurs qui fait tourner les services en ligne et les modèles d\'IA. Il consomme énormément d\'électricité.']},
-  {id:'starship',rub:'entreprises',r:'Entreprises · Espace',th:'bars',h:'SpaceX tente ce soir le 16e vol de Starship',
-   ch:'Lancement prévu à 22 h, heure de Paris, depuis le Texas, si les autorités donnent leur feu vert.',
-   fig:['22 h','ouverture de la fenêtre de tir, heure de Paris'],
-   b:['SpaceX vise ce dimanche le vol 16 de sa fusée géante Starship, depuis sa base de Starbase au Texas, avec une fenêtre de 75 minutes. Le vaisseau doit être récupéré sur le site de lancement au bout d\'environ 22 heures et demie. Des dates de secours sont prévues lundi et mardi, puis le 4 janvier.',
-      'SpaceX appelle désormais ces vols « opérationnels » et non plus des essais.'],
-   y:'Réutiliser les fusées fait chuter le coût d\'accès à l\'espace. C\'est ce qui rend possibles les constellations de satellites comme Starlink, un des grands relais de croissance de l\'industrie spatiale.',
-   w:['Fenêtre de tir','la période pendant laquelle un lancement est possible. Hors de cette fenêtre, il faut reporter.']},
-  {id:'bitcoin2',rub:'marches-r',r:'Crypto',th:'up',h:'Bitcoin : neuf semaines de baisse d\'affilée, du jamais vu depuis 2022',
-   ch:'D\'octobre à début décembre, la cryptomonnaie a perdu près de la moitié de sa valeur.',
-   fig:['−46 %','du bitcoin pendant sa série de neuf semaines de baisse'],
-   b:['Selon CryptoTicker, le bitcoin a enchaîné neuf semaines de baisse, de début octobre (86 495 $ à l\'ouverture) au 6 décembre (46 390 $). La précédente série aussi longue remonte au printemps 2022, avant une chute jusqu\'à 15 460 $ en novembre 2022.',
-      'Vendredi, il est repassé sous 44 000 $ avant de remonter vers 46 000 $. En cause, la hausse des taux américains et les doutes sur le financement des centres de données de l\'IA.'],
-   y:'Une série record de baisses n\'annonce ni rebond ni krach. Elle rappelle surtout que le bitcoin reste extrêmement volatil : ne jamais y placer d\'argent dont tu as besoin.',
-   w:['Volatilité','l\'ampleur des variations d\'un prix. Plus elle est forte, plus l\'actif est risqué.']},
-  {id:'semaine2',rub:'marches-r',r:'Semaine de Noël',th:'up',h:'Ce qui t\'attend cette semaine sur les marchés',
-   ch:'Trois séances complètes, une entrée en Bourse très suivie et un chiffre d\'inflation.',
-   fig:['3','séances complètes à Wall Street'],
-   b:['Lundi, Anthropic entre dans le Nasdaq-100 et la réaction du pétrole aux incidents d\'Ormuz sera scrutée. Mercredi, les États-Unis publient l\'indice des prix PCE, la mesure d\'inflation préférée de la Fed. Jeudi et vendredi, la plupart des marchés ferment ou écourtent leurs séances pour Noël.'],
+  {id:'tokyo',rub:'marches-r',r:'Asie · Bourses',th:'up',h:'Tokyo dépasse 61 000 points, l\'Asie démarre la semaine en hausse',
+   ch:'Le Nikkei gagne 1,3 % lundi, porté par les valeurs de défense et la tech, dans le sillage de Wall Street.',
+   fig:['61 276','points pour le Nikkei 225 lundi en séance, +1,3 %'],
+   b:['Lundi, le Nikkei 225 progresse de 1,3 %, à 61 276 points. Les valeurs de la défense profitent de la nouvelle stratégie de sécurité adoptée par le gouvernement japonais, qui augmente les dépenses militaires. Ailleurs en Asie, Taïwan bondit de 2,9 %, Séoul de 1,8 % et Hong Kong de 0,9 %.',
+      'Ce rebond suit une belle fin de semaine à Wall Street : vendredi, le S&P 500 a gagné 1,5 %, sa meilleure série de trois séances depuis avril 2025. L\'indice reste à environ 6,6 % de son record.',
+      'Fait notable : la Bourse de Tokyo monte alors que la Banque du Japon a relevé vendredi son taux à 1,5 %, un plus haut depuis 31 ans. D\'habitude, une hausse de taux freine plutôt les actions.'],
+   y:'Les Bourses asiatiques ouvrent les premières : elles donnent souvent le ton de la journée en Europe. Regarde-les le matin pour deviner l\'humeur du CAC 40 à 9 h.',
+   w:['Valeurs de défense','les actions des entreprises qui fabriquent des armes, des avions militaires ou de l\'équipement de sécurité. Elles montent quand les États augmentent leurs budgets militaires.']},
+  {id:'houthis',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'Pétrole : après Ormuz, les Houthis frappent l\'Arabie saoudite',
+   ch:'Le Brent remonte à 90,5 $ lundi matin. Une raffinerie saoudite a été visée et la mer Rouge inquiète.',
+   fig:['400 000','barils par jour : la capacité de la raffinerie saoudite de Jazan, visée par les Houthis'],
+   b:['Le Brent gagne 0,6 %, à 90,52 $, lundi matin en Asie, après une hausse d\'environ 6 % la semaine dernière. Les rebelles houthis du Yémen ont frappé le sud de l\'Arabie saoudite, dont la raffinerie de Jazan, et progressent vers le détroit de Bab el-Mandeb, à l\'entrée de la mer Rouge.',
+      'Dans le détroit d\'Ormuz, où l\'Iran a annoncé samedi que quatre pétroliers avaient pris feu (une information non vérifiée), les départs de navires restent irréguliers et inférieurs aux niveaux d\'octobre et novembre, selon le cabinet XAnalysts. Goldman Sachs estime que les coûts de transport maritime resteront élevés tant que le conflit durera.'],
+   y:'Le pétrole passe par quelques détroits étroits : Ormuz, Bab el-Mandeb, Suez. Quand deux d\'entre eux sont menacés en même temps, le risque sur l\'approvisionnement mondial grimpe.',
+   w:['Bab el-Mandeb','le détroit entre le Yémen et Djibouti, porte d\'entrée de la mer Rouge et du canal de Suez. Une grande partie du commerce entre l\'Asie et l\'Europe y passe.']},
+  {id:'boj',rub:'monde',r:'Japon · Banque centrale',th:'bank',h:'Japon : un taux à 1,5 %, du jamais vu depuis 31 ans',
+   ch:'La Banque du Japon a encore relevé son taux vendredi. Le Japon tourne la page des taux négatifs.',
+   fig:['1,5 %','le taux directeur de la Banque du Japon, un plus haut depuis 1995'],
+   b:['Vendredi, la Banque du Japon (BoJ) a relevé son taux directeur à 1,5 %. C\'est son plus haut niveau depuis 31 ans. Pendant des années, de 2016 à 2024, ce taux était même négatif : −0,1 %.',
+      'Malgré ces hausses, le yen reste très faible : il faut environ 161,7 yens pour un dollar. Un yen faible rend les importations, comme le pétrole, plus chères pour les Japonais, ce qui alimente l\'inflation.'],
+   y:'Pendant des décennies, le Japon a été le pays de l\'argent gratuit. Des investisseurs du monde entier y empruntaient pour placer ailleurs. Si les taux japonais montent, ces flux peuvent s\'inverser et secouer d\'autres marchés.',
+   w:['Taux directeur','le taux auquel la banque centrale prête aux banques. Il influence tous les autres taux : crédits immobiliers, prêts aux entreprises, épargne.']},
+  {id:'anthropic2',rub:'entreprises',r:'Tech · Bourse',th:'bars',h:'Anthropic fait son entrée dans le Nasdaq-100 aujourd\'hui',
+   ch:'Les fonds indiciels doivent acheter massivement l\'action, un événement très suivi à Wall Street.',
+   fig:['18,7 Md$','d\'achats attendus des fonds indiciels, selon JPMorgan'],
+   b:['À partir de ce lundi, Anthropic fait partie du Nasdaq-100, l\'indice des 100 plus grandes entreprises non financières du Nasdaq. Les fonds qui répliquent cet indice doivent acheter ses actions : environ 18,7 milliards de dollars selon JPMorgan.',
+      'Note de transparence : Anthropic est l\'entreprise qui développe Claude, l\'assistant qui rédige cette revue. L\'information est présentée ici comme n\'importe quelle autre actualité financière.'],
+   y:'Entrer dans un grand indice oblige des fonds à acheter, quel que soit le prix. Ces achats sont souvent anticipés par les investisseurs, si bien que l\'effet se voit parfois avant le jour J.',
+   w:['Fonds indiciel (ETF)','un fonds qui copie un indice en achetant toutes les actions qui le composent, dans les mêmes proportions.']},
+  {id:'puces',rub:'entreprises',r:'Tech · Semi-conducteurs',th:'bars',h:'Nvidia s\'envole, Micron chute : la folle semaine des puces',
+   ch:'Nvidia a bondi de 11,8 % vendredi. Mais les tensions avec Taïwan et la Chine restent vives.',
+   fig:['+11,8 %','pour l\'action Nvidia vendredi'],
+   b:['Vendredi, Nvidia a bondi de 11,8 %. À l\'inverse, Micron, un fabricant de puces mémoire, a reculé de 6,2 % malgré des résultats meilleurs que prévu. Des parlementaires américains enquêtent pour savoir si des puces avancées ont fini en Chine.',
+      'Donald Trump a aussi affirmé que les puces fabriquées à Taïwan étaient « made in China », ce que le ministère taïwanais des Affaires étrangères a démenti.'],
+   y:'De bons résultats ne suffisent pas toujours : une action peut baisser si les investisseurs espéraient encore mieux. On dit que la nouvelle était « déjà dans les prix ».',
+   w:['Semi-conducteur','le matériau, souvent du silicium, avec lequel on fabrique les puces électroniques. Par extension, l\'industrie des puces.']},
+  {id:'croisieres',rub:'entreprises',r:'Entreprises · Tourisme',th:'up',h:'Les croisières font le plein jusqu\'en 2028',
+   ch:'Carnival relève son dividende de 33 % et entraîne tout le secteur.',
+   fig:['+33 %','de hausse du dividende de Carnival'],
+   b:['Carnival a gagné 6,5 % vendredi après avoir annoncé des réservations qui s\'étendent jusqu\'en 2028 et une hausse de 33 % de son dividende. Norwegian a pris 7 % et Royal Caribbean 5,9 %.'],
+   y:'Les réservations à l\'avance donnent de la visibilité sur les revenus futurs. C\'est ce que les investisseurs aiment le plus : savoir ce qui va rentrer.',
+   w:['Dividende','la part des bénéfices qu\'une entreprise reverse à ses actionnaires, en général chaque année ou chaque trimestre.']},
+  {id:'starship2',rub:'entreprises',r:'Entreprises · Espace',th:'bars',h:'Starship : vol 16 reporté, nouvelle tentative ce soir',
+   ch:'Une fuite de carburant sur le pas de tir a fait annuler la tentative de dimanche.',
+   fig:['22 h','ouverture prévue de la fenêtre de tir, heure de Paris'],
+   b:['SpaceX a annulé dimanche le lancement du vol 16 de Starship à cause d\'une fuite de carburant au sol. Une nouvelle tentative est prévue ce lundi depuis Starbase, au Texas, sous réserve de réparation et d\'autorisation.'],
+   y:'Les reports sont courants dans le spatial : mieux vaut attendre un jour que perdre une fusée. Pour une entreprise, c\'est un coût, pas un échec.',
+   w:['Report (scrub)','l\'annulation d\'un lancement juste avant le départ, pour un problème technique ou météo.']},
+  {id:'semaine3',rub:'marches-r',r:'Semaine de Noël',th:'up',h:'Ce qui t\'attend cette semaine sur les marchés',
+   ch:'Trois séances complètes, l\'inflation PCE mercredi, puis la trêve de Noël.',
+   fig:['3','séances complètes à Wall Street avant Noël'],
+   b:['Lundi, Anthropic entre dans le Nasdaq-100 et le pétrole reste sous surveillance. Mercredi, les États-Unis publient l\'indice des prix PCE, la mesure d\'inflation préférée de la Fed. Jeudi et vendredi, la plupart des marchés ferment ou écourtent leurs séances pour Noël.'],
    y:'Pendant les fêtes, les volumes sont faibles : une seule grosse nouvelle peut faire bouger les prix plus que d\'habitude.',
-   w:['Volume','le nombre de titres échangés. Un marché à faible volume réagit plus fort aux nouvelles.']},
-  {id:'law',rub:'culture',r:'Culture et histoire',th:'book',h:'1720 : John Law, le papier-monnaie et la bulle du Mississippi',
-   ch:'Comment un Écossais a tenté de sauver les finances de la France, et provoqué sa première grande bulle.',
-   fig:['1720','l\'année de l\'effondrement du système de Law'],
-   b:['À la mort de Louis XIV en 1715, la France est écrasée de dettes. Le régent Philippe d\'Orléans écoute un financier écossais, John Law, qui propose une idée neuve : remplacer l\'or et l\'argent par du papier-monnaie. En 1716, Law fonde la Banque générale, qui devient la Banque royale en 1718.',
-      'Law prend aussi le contrôle de la Compagnie du Mississippi, chargée d\'exploiter la Louisiane. Les Français peuvent acheter ses actions avec des titres de la dette du roi. C\'est la folie rue Quincampoix, à Paris : l\'action passe d\'environ 500 livres à près de 10 000 livres fin 1719. C\'est à cette époque que se répand le mot « millionnaire ».',
-      'En 1720, des investisseurs veulent convertir leurs billets en or. La confiance s\'effondre, les actions et le papier-monnaie aussi. Law fuit la France en décembre 1720. Pendant des décennies, les Français se méfieront des banques et du papier-monnaie.'],
-   y:'Le système de Law mêlait déjà dette publique, création monétaire et bulle boursière, exactement les sujets de cette semaine. Une monnaie ne vaut que par la confiance qu\'on lui accorde.',
-   w:['Papier-monnaie','une monnaie de papier qui n\'a pas de valeur en elle-même. Elle repose sur la confiance dans celui qui l\'émet.']}
+   w:['PCE','l\'indice des prix des dépenses de consommation aux États-Unis. La Fed s\'en sert pour mesurer l\'inflation.']},
+  {id:'nixon',rub:'culture',r:'Culture et histoire',th:'book',h:'1971 : le jour où Nixon a détaché le dollar de l\'or',
+   ch:'Le 15 août 1971, un discours télévisé met fin au système monétaire né après la guerre.',
+   fig:['35 $','le prix fixe d\'une once d\'or en dollars, de 1944 à 1971'],
+   b:['En 1944, à Bretton Woods, aux États-Unis, les Alliés bâtissent un nouveau système monétaire. Les monnaies sont rattachées au dollar, et le dollar est convertible en or au prix fixe de 35 $ l\'once. Le dollar devient la monnaie centrale du monde.',
+      'Dans les années 1960, les États-Unis dépensent beaucoup (guerre du Vietnam, programmes sociaux) et impriment plus de dollars qu\'ils n\'ont d\'or. Des pays comme la France de De Gaulle réclament de l\'or en échange de leurs dollars.',
+      'Le 15 août 1971, Richard Nixon suspend la convertibilité du dollar en or, impose une surtaxe de 10 % sur les importations et gèle les prix et les salaires pendant 90 jours. Son ministre John Connally résumera : « Le dollar est notre monnaie, mais c\'est votre problème. » Depuis, les grandes monnaies flottent librement.'],
+   y:'Depuis 1971, la valeur d\'une monnaie ne repose plus sur l\'or, mais sur la confiance dans l\'économie et la banque centrale du pays. C\'est pourquoi les décisions de taux, comme celle du Japon vendredi, comptent autant.',
+   w:['Change flottant','un système où le prix d\'une monnaie par rapport aux autres varie librement selon l\'offre et la demande.']}
 ];
-const UNE=['ormuz','dette','law','bilan','semaine2','starship','ia','chine3','bitcoin2','coree'];
-const ESSENTIEL=['Quatre pétroliers en feu samedi à Ormuz selon l\'Iran, une information encore non vérifiée.','La dette française bat un record : 119,6 % du PIB, soit 3 631 milliards d\'euros.','Semaine de Noël : Anthropic entre lundi dans le Nasdaq-100, inflation PCE mercredi, marchés fermés jeudi.'];
-const FIGDAY=['119,6 %','La dette publique française rapportée au PIB fin septembre, un record selon l\'Insee.'];
+const UNE=['tokyo','houthis','boj','anthropic2','nixon','puces','semaine3','starship2','croisieres'];
+const ESSENTIEL=['Le Nikkei dépasse 61 000 points lundi (+1,3 %), l\'Asie suit l\'élan de Wall Street.','Le Brent remonte à 90,5 $ : après Ormuz, les Houthis frappent une raffinerie saoudite.','Anthropic entre aujourd\'hui dans le Nasdaq-100 ; inflation PCE mercredi, Noël jeudi.'];
+const FIGDAY=['1,5 %','Le taux de la Banque du Japon, son plus haut depuis 31 ans. Il était négatif jusqu\'en 2024.'];
 const AGENDA=[
-  ['22 h','Vol 16 de Starship (SpaceX)','Fenêtre de 75 minutes, sous réserve d\'autorisation'],
-  ['Lundi','Réouverture des marchés après les incidents d\'Ormuz','Le pétrole sera scruté'],
-  ['Lundi','Anthropic entre dans le Nasdaq-100','Environ 18,7 Md$ d\'achats des fonds indiciels attendus'],
+  ['9 h','Ouverture de la Bourse de Paris','Le CAC 40 suivra-t-il l\'élan de l\'Asie ?'],
+  ['15 h 30','Ouverture de Wall Street','Premier jour d\'Anthropic dans le Nasdaq-100'],
+  ['22 h','Nouvelle tentative du vol 16 de Starship','Sous réserve, après le report de dimanche'],
   ['Merc.','Prix PCE aux États-Unis','L\'indicateur d\'inflation préféré de la Fed'],
   ['Jeu.','Noël : marchés fermés ou séances écourtées','Jeudi et vendredi']
 ];
-const LESSON={t:'La dette publique : comment un État emprunte',steps:[
-  ['L\'État émet des obligations','En France, on les appelle des OAT. Des investisseurs prêtent à l\'État, qui leur verse un intérêt chaque année.'],
-  ['Le marché fixe le taux','Plus les investisseurs ont confiance, plus le taux est bas. Fin octobre, le 10 ans français a dépassé 5 %.'],
-  ['Les intérêts s\'accumulent','Chaque point de taux en plus coûte des milliards à l\'État quand il renouvelle sa dette.'],
-  ['L\'écart avec l\'Allemagne mesure la confiance','On compare au taux allemand, jugé le plus sûr d\'Europe. Cet écart a atteint son plus haut depuis 2011.']],
-  chart:{t:'Dette publique en % du PIB',max:125,rows:[['Corée du Sud','2025',53.3,'53,3 %'],['France','2020',100,'≈ 100 %'],['France','juin 2026',118.9,'118,9 %'],['France','sept. 2026',119.6,'119,6 %',1],['France','2027 (prévu)',121.7,'121,7 %']],note:'Sources : Insee, Journal du Net, JKN. 2027 : prévision du gouvernement.'}};
+const LESSON={t:'Pourquoi une banque centrale monte ses taux',steps:[
+  ['Elle combat l\'inflation','Quand les prix montent trop vite, elle rend l\'argent plus cher pour calmer les dépenses et les crédits.'],
+  ['Les crédits deviennent plus coûteux','Ménages et entreprises empruntent moins. L\'économie ralentit un peu, les prix aussi.'],
+  ['La monnaie se renforce, en théorie','Des taux plus élevés attirent les capitaux étrangers. Le Japon espère ainsi soutenir le yen, très faible face au dollar.'],
+  ['Les marchés réagissent','En général, les actions et les obligations baissent quand les taux montent. Mais si la hausse est attendue, l\'effet peut être nul.']],
+  chart:{t:'Taux directeur de la Banque du Japon',max:2,rows:[['Avril 1995','avant la grande baisse',1.75,'1,75 %'],['Févr. 2007','avant la crise',0.5,'0,5 %'],['2016 à 2024','taux négatif',0.02,'−0,1 %'],['Janv. 2025','',0.5,'0,5 %'],['Déc. 2026','vendredi dernier',1.5,'1,5 %',1]],note:'Sources : Banque du Japon, AP. Le taux de 2016 à 2024 était légèrement négatif.'}};
 const GLOSS=[
-  ['OAT','Obligation assimilable du Trésor : le titre par lequel l\'État français emprunte sur les marchés.'],
-  ['Spread (écart de taux)','La différence entre le taux d\'emprunt d\'un pays et celui de l\'Allemagne. Plus il est grand, plus le pays est jugé risqué.'],
-  ['Charge de la dette','Les intérêts que l\'État paie chaque année sur sa dette.'],
-  ['Papier-monnaie','Une monnaie sans valeur propre, qui repose sur la confiance dans son émetteur.'],
-  ['Information non vérifiée','Une annonce qu\'aucune source indépendante n\'a confirmée. À prendre avec prudence.']
+  ['Taux directeur','Le taux auquel la banque centrale prête aux banques. Il guide tous les autres taux de l\'économie.'],
+  ['Taux négatif','Une situation où les banques paient pour déposer leur argent à la banque centrale, pour les pousser à prêter.'],
+  ['Bretton Woods','Le système monétaire créé en 1944, où le dollar était convertible en or. Il a pris fin en 1971.'],
+  ['Change flottant','Un système où la valeur d\'une monnaie varie librement face aux autres.'],
+  ['Fonds indiciel (ETF)','Un fonds qui copie un indice en achetant toutes les actions qui le composent.']
 ];
 const QUIZ=[
-  {q:'Quel est le niveau record de la dette française fin septembre ?',o:['99,6 % du PIB','119,6 % du PIB','153,3 % du PIB'],a:1,e:'119,6 % du PIB, soit 3 631,2 milliards d\'euros, selon l\'Insee.'},
-  {q:'Qui a annoncé les explosions de pétroliers à Ormuz samedi ?',o:['Les médias d\'État iraniens','La marine américaine','L\'OPEP'],a:0,e:'Reuters n\'a pas pu vérifier l\'information dans l\'immédiat.'},
-  {q:'Quand l\'écart de taux entre la France et l\'Allemagne grandit, cela veut dire…',o:['que les investisseurs ont moins confiance dans la France','que la France emprunte moins cher','que la BCE baisse ses taux'],a:0,e:'Les investisseurs exigent un intérêt plus élevé pour prêter à un pays jugé plus risqué.'},
-  {q:'Quelle entreprise était au cœur de la bulle de 1720 en France ?',o:['La Compagnie du Mississippi','La Compagnie néerlandaise des Indes orientales','Lehman Brothers'],a:0,e:'Son action est passée d\'environ 500 à près de 10 000 livres avant de s\'effondrer.'},
-  {q:'Quel a été le prix moyen du Brent en octobre 2026, au pic du choc ?',o:['88 $','124 $','60 $'],a:1,e:'124 $ en moyenne en octobre, avant un retour vers 88 à 90 $.'}
+  {q:'À combien la Banque du Japon a-t-elle relevé son taux vendredi ?',o:['0,5 %','1,5 %','4,5 %'],a:1,e:'1,5 %, son plus haut niveau depuis 31 ans.'},
+  {q:'Quel détroit, à l\'entrée de la mer Rouge, inquiète les marchés du pétrole ?',o:['Gibraltar','Bab el-Mandeb','Le Bosphore'],a:1,e:'Bab el-Mandeb, entre le Yémen et Djibouti, mène à la mer Rouge et au canal de Suez.'},
+  {q:'Pourquoi des fonds doivent-ils acheter des actions Anthropic aujourd\'hui ?',o:['Parce que l\'action est en promotion','Parce qu\'elle entre dans le Nasdaq-100, qu\'ils copient','Parce que la Fed l\'impose'],a:1,e:'Les fonds indiciels doivent détenir toutes les actions de l\'indice qu\'ils répliquent.'},
+  {q:'Que fait Nixon le 15 août 1971 ?',o:['Il crée l\'euro','Il suspend la convertibilité du dollar en or','Il fonde la Fed'],a:1,e:'C\'est la fin du système de Bretton Woods, où l\'once d\'or valait 35 $.'},
+  {q:'En général, quand une banque centrale monte ses taux…',o:['les crédits deviennent plus chers','les crédits deviennent gratuits','l\'inflation accélère'],a:0,e:'Emprunter coûte plus cher, ce qui freine les dépenses et donc la hausse des prix.'}
 ];
 const ARCHIVES=[
+  ['21 déc. 2026','Tokyo au-dessus de 61 000, les Houthis et le pétrole, le Japon à 1,5 %, Nixon et la fin de l\'étalon-or'],
   ['20 déc. 2026','Ormuz, la dette française à 119,6 %, le bilan de 2026, John Law et la bulle du Mississippi'],
   ['19 déc. 2026','Récap : le S&P 500 à 7 301, le Brent à 90 $, Anthropic à 2 000 Md$, la tulipomanie, les options'],
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['Irish Times (Reuters), quatre pétroliers en feu à Ormuz','https://www.irishtimes.com/world/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says/'],
-  ['Journal du Net, la dette publique à 119,6 % du PIB','https://www.journaldunet.com/business/action-publique/1560677-la-dette-publique-francaise-atteint-119-6-du-pib-au-troisieme-trimestre-2026/'],
-  ['Sud Radio, les enseignements économiques de 2026','https://www.sudradio.fr/sud-radio/choc-petrolier-intelligence-artificielle-et-cybersecurite-quels-sont-les-grands-enseignements-economiques-de-2026'],
-  ['JKN, dette record en Corée du Sud','https://news.jkn.co.kr/editions/english/post/1177860'],
-  ['CryptoTicker, neuf semaines de baisse du bitcoin','https://cryptoticker.io/en/bitcoin-nine-losing-weeks-weekly-close-47500/'],
-  ['SpacePolicyOnline, vol 16 de Starship','https://spacepolicyonline.com/events/spacex-starship-ift-16-dec-20-2026-starbase-tx-window-opens-400-pm-et/'],
+  ['AP via News4Jax, les Bourses asiatiques lundi','https://www.news4jax.com/business/2026/12/21/asian-shares-advance-after-us-stocks-rally-to-their-best-3-day-stretch-since-two-aprils-ago/'],
   ['EnergyNow, le pétrole sur la semaine','https://energynow.com/2026/12/oil-prices-rebound-more-than-5-this-week-as-middle-east-tanker-attacks-renew-supply-concerns-wti-closes-at-81-25-brent-at-90-01/'],
-  ['Vista Partners, résumé hebdomadaire de Wall Street','https://vistapglobal.com/wall-street-weekly-market-summary-december-18-2026-stocks-rally-into-record-options-expiry-as-anthropic-tops-2-trillion-and-the-fed-rethinks-its-dot-plot-amzn-ant-crwd-eprx-googl-nvda-p/']
+  ['Irish Times (Reuters), quatre pétroliers en feu à Ormuz','https://www.irishtimes.com/world/middle-east/2026/12/19/four-tankers-on-fire-in-strait-of-hormuz-after-explosions-iran-state-media-says/'],
+  ['Vista Partners, résumé hebdomadaire de Wall Street','https://vistapglobal.com/wall-street-weekly-market-summary-december-18-2026-stocks-rally-into-record-options-expiry-as-anthropic-tops-2-trillion-and-the-fed-rethinks-its-dot-plot-amzn-ant-crwd-eprx-googl-nvda-p/'],
+  ['SpacePolicyOnline, vol 16 de Starship','https://spacepolicyonline.com/events/spacex-starship-ift-16-dec-20-2026-starbase-tx-window-opens-400-pm-et/']
 ];
-
 /* ---------- illustrations by theme ---------- */
 const TH={
   up:{bg:'#0b1f4b',fg:'#e0115f',d:'<path d="M0 150 L60 120 L110 135 L170 80 L230 95 L300 30 L320 30 L320 180 L0 180Z" fill="#ffffff14"/><path d="M0 150 L60 120 L110 135 L170 80 L230 95 L300 30" stroke="#e0115f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="300" cy="30" r="9" fill="#fff"/>'},
