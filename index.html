@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Mar. 22 déc.</div>
+      <div class="d" id="dt">Mer. 23 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,137 +213,136 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-22';
-const EDITION_LABEL='Mardi 22 décembre 2026';
+const EDITION='2026-12-23';
+const EDITION_LABEL='Mercredi 23 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture lundi',nm:'S&P 500',v:'7 349',c:'+0,66 %',u:1,w:'Quatrième hausse d\'affilée. L\'indice revient à environ 6 % de son record d\'octobre.'},
-  {f:'France · clôture lundi',nm:'CAC 40',v:'8 222',c:'+0,82 %',u:1,w:'Repasse au-dessus de 8 200 points, malgré la chute de Vinci.'},
-  {f:'Japon · mardi, en séance',nm:'Nikkei 225',v:'61 296',c:'−0,2 %',u:0,w:'Léger repli : les valeurs des puces reculent en Asie après un vote à Washington.'}
+  {f:'États-Unis · clôture mardi',nm:'S&P 500',v:'7 318',c:'−0,42 %',u:0,w:'Fin de la série de quatre hausses, plombé par les fabricants de puces.'},
+  {f:'France · clôture mardi',nm:'CAC 40',v:'8 266',c:'+0,54 %',u:1,w:'Poursuit sa remontée vers 8 300 points, malgré la chute de Soitec et STMicro.'},
+  {f:'Japon · mercredi, en séance',nm:'Nikkei 225',v:'60 446',c:'−0,9 %',u:0,w:'Repasse vers 60 000 dans le sillage des valeurs technologiques.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Clôture lundi',v:'25 017',c:'+0,52 %',u:1},
-  {n:'Dow Jones',s:'Clôture lundi',v:'49 800',c:'+0,45 %',u:1},
-  {n:'Kospi (Séoul)',s:'Mardi, chute des fabricants de puces',v:'5 198',c:'−1,7 %',u:0},
-  {n:'Pétrole Brent',s:'Mardi matin, en Asie',v:'90,2 $',c:'−0,5 %',u:0},
-  {n:'Taux à 10 ans américain',s:'Au-dessus de 5 %',v:'5,01 %',c:'+0,03 pt',u:1},
-  {n:'Or',s:'Clôture lundi',v:'3 635 $',c:'−1,18 %',u:0},
-  {n:'Euro / dollar',s:'Mardi matin',v:'1,069',c:'−0,1 %',u:0},
-  {n:'Dollar / yen',s:'Le yen reste très faible',v:'161,7',c:'≈ 0 %',u:1},
-  {n:'Bitcoin',s:'Lundi',v:'44 925 $',c:'−2,22 %',u:0}
+  {n:'Nasdaq',s:'Clôture mardi',v:'24 746',c:'−1,08 %',u:0},
+  {n:'Dow Jones',s:'Clôture mardi',v:'49 782',c:'−0,04 %',u:0},
+  {n:'Hang Seng (Hong Kong)',s:'Mercredi, en séance',v:'22 716',c:'+2,2 %',u:1},
+  {n:'Taiex (Taïwan)',s:'Mercredi, chute des puces',v:'—',c:'−3 %',u:0},
+  {n:'Pétrole Brent',s:'Mercredi matin, après +3 % mardi',v:'90,95 $',c:'−0,4 %',u:0},
+  {n:'Pétrole WTI',s:'Mercredi matin',v:'84,15 $',c:'−0,2 %',u:0},
+  {n:'Euro / dollar',s:'Mercredi matin',v:'1,068',c:'−0,1 %',u:0},
+  {n:'Dollar / yen',s:'Toujours près de 162',v:'161,6',c:'≈ 0 %',u:0},
+  {n:'Bitcoin',s:'Lundi soir, dernier chiffre sourcé',v:'44 925 $',c:'−2,22 %',u:0}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'puces2',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Washington serre la vis sur les puces, l\'Asie recule',
-   ch:'La Chambre des représentants a voté une loi pour empêcher les puces américaines les plus avancées d\'arriver chez ses adversaires.',
-   fig:['−4,5 %','pour SK Hynix à Séoul mardi, après le vote américain'],
-   b:['Lundi, la Chambre des représentants américaine a adopté une loi destinée à empêcher les « adversaires étrangers » d\'accéder aux puces les plus avancées des entreprises américaines. Elle répond à l\'arrivée en Chine de technologies de Nvidia. Le Congrès enquête aussi pour savoir si Nvidia et son patron, Jensen Huang, ont « mis en danger la sécurité nationale ».',
-      'En Asie, les fabricants de puces ont reculé mardi : SK Hynix perd 4,5 % et Samsung 3,3 %. Le Kospi, à Séoul, cède 1,7 %, Taïwan 1,1 % et le Nikkei 0,2 %. Pour l\'analyste Stephen Innes (SPI Asset Management), cette ligne dure ajoute « une couche d\'incertitude commerciale ».'],
-   y:'Les puces sont devenues un enjeu de puissance, comme le pétrole au XXe siècle. Chaque décision à Washington ou Pékin peut faire bouger les Bourses de Séoul, Taïwan et Tokyo, très exposées à ce secteur.',
-   w:['Contrôle des exportations','des règles qui interdisent ou limitent la vente de certains produits sensibles à l\'étranger, pour des raisons de sécurité nationale.']},
-  {id:'wallst2',rub:'marches-r',r:'Wall Street',th:'up',h:'Quatrième hausse d\'affilée pour le S&P 500',
-   ch:'Wall Street entame la semaine de Noël en hausse, malgré un taux à 10 ans repassé au-dessus de 5 %.',
-   fig:['7 349','points pour le S&P 500 à la clôture lundi, +0,66 %'],
-   b:['Lundi, le S&P 500 a gagné 0,66 %, à 7 349 points, sa quatrième séance de hausse d\'affilée. Le Dow Jones a pris 0,45 % et le Nasdaq 0,52 %. Alphabet, la maison mère de Google, a progressé de 2,7 %.',
-      'Le S&P 500 avait chuté de près de 12 % entre son record de début octobre et son plus bas de la semaine dernière. Il n\'est plus qu\'à environ 6 % de ce record. Selon AP, les mouvements restent très heurtés, parfois au sein d\'une même séance.'],
-   y:'Après une forte baisse, un rebond rapide ne veut pas dire que le danger est passé. Les investisseurs surveillent surtout les taux et l\'inflation.',
-   w:['Séance','une journée de cotation en Bourse, de l\'ouverture à la clôture.']},
-  {id:'cac2',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 repasse 8 200 points, Vinci plonge sur le budget',
-   ch:'Les taxes prévues sur les autoroutes et les aéroports font chuter les géants du BTP.',
-   fig:['−3,75 %','pour Vinci lundi, à 113 €'],
-   b:['Lundi, le CAC 40 a gagné 0,82 %, à 8 221,56 points. Mais Vinci a chuté de 3,75 %, à 113 €. Le budget 2027 prévoit une forte hausse des taxes sur les autoroutes et les aéroports, ainsi que le maintien d\'une surtaxe sur les grandes entreprises. La facture est estimée à 825 millions d\'euros sur 2026 et 2027. Eiffage a perdu 2,18 %.',
-      'Kering a au contraire pris 2,9 %, malgré une dépréciation de 1,2 milliard d\'euros sur sa participation de 30 % dans Valentino. Selon MoneyVox, cette charge comptable n\'entraîne aucune sortie d\'argent.'],
-   y:'Quand l\'État a besoin d\'argent, il taxe souvent les entreprises qui ont des revenus stables, comme les concessions d\'autoroutes. Les décisions budgétaires peuvent donc faire bouger des actions précises.',
-   w:['Dépréciation','une baisse de la valeur d\'un actif dans les comptes d\'une entreprise. Elle réduit le bénéfice comptable, mais ce n\'est pas une dépense réelle.']},
-  {id:'fed2',rub:'monde',r:'États-Unis · Taux',th:'bank',h:'La Fed pourrait remonter ses taux deux fois en 2027',
-   ch:'L\'inflation reste trop forte et le taux à 10 ans dépasse de nouveau 5 %.',
-   fig:['5,01 %','le taux d\'emprunt à 10 ans de l\'État américain lundi'],
-   b:['Selon AP, l\'inflation reste bien au-dessus de l\'objectif de 2 % de la Réserve fédérale, et la hausse du pétrole risque de l\'aggraver. Beaucoup de responsables de la Fed s\'attendent à relever le taux directeur au moins deux fois l\'année prochaine.',
-      'Le taux à 10 ans américain est monté à 5,01 %, contre 4,98 % vendredi. Mercredi, l\'indice des prix PCE, la mesure d\'inflation préférée de la Fed, sera publié.'],
-   y:'Le taux à 10 ans sert de référence pour les crédits immobiliers et la valeur des actions. Au-dessus de 5 %, les placements sans risque deviennent attirants, ce qui pèse sur la Bourse.',
-   w:['Fed','la Réserve fédérale, la banque centrale des États-Unis. Elle fixe le taux directeur du dollar.']},
-  {id:'petrole3',rub:'monde',r:'Énergie',th:'globe',h:'Le pétrole se stabilise autour de 90 $',
-   ch:'Après une semaine de forte hausse, le Brent marque une pause malgré les tensions au Moyen-Orient.',
-   fig:['90,2 $','le baril de Brent mardi matin, −0,5 %'],
-   b:['Mardi matin, le Brent recule de 0,5 %, à 90,20 $, et le WTI américain de 0,5 %, à 81,24 $. La semaine dernière, le Brent avait gagné plus de 6 %, après des attaques contre des pétroliers dans le détroit d\'Ormuz.',
-      'Ce week-end, les rebelles houthis ont frappé le sud de l\'Arabie saoudite, dont la raffinerie de Jazan. Pour la Fed, ce pétrole cher est un risque supplémentaire pour l\'inflation.'],
-   y:'Le prix du pétrole relie la géopolitique à ton quotidien : il fait varier le prix de l\'essence, du chauffage et des billets d\'avion, puis l\'inflation et les taux.',
-   w:['WTI','le pétrole de référence aux États-Unis (West Texas Intermediate). Le Brent est la référence européenne.']},
-  {id:'budget',rub:'monde',r:'France · Budget',th:'bank',h:'Budget 2027 : les grandes entreprises mises à contribution',
-   ch:'Taxes sur les autoroutes et les aéroports, surtaxe maintenue : le BTP prévient que ses bénéfices vont baisser.',
-   fig:['825 M€','de facture estimée pour Vinci sur 2026 et 2027'],
-   b:['Le budget 2027 prévoit une forte hausse des taxes sur les autoroutes et les aéroports, et le maintien d\'une surtaxe sur les grandes entreprises. Vinci anticipe désormais une baisse de ses bénéfices 2026 et un trafic moins dynamique. Eiffage prévoit 140 millions d\'euros de charges supplémentaires.',
-      'Ces mesures interviennent alors que la dette publique française a atteint 119,6 % du PIB fin septembre, selon l\'Insee.'],
-   y:'Avec une dette record, l\'État cherche des recettes. Les entreprises concernées peuvent voir leur Bourse baisser, et une partie du coût peut finir dans les prix payés par les clients.',
-   w:['Concession','un contrat par lequel l\'État confie à une entreprise l\'exploitation d\'un équipement, comme une autoroute, en échange de péages.']},
-  {id:'yen',rub:'monde',r:'Japon · Devises',th:'globe',h:'Le yen reste faible malgré des taux au plus haut depuis 31 ans',
-   ch:'Il faut toujours près de 162 yens pour un dollar.',
-   fig:['161,7','yens pour un dollar mardi matin'],
-   b:['Malgré la hausse du taux de la Banque du Japon à 1,5 % vendredi, un plus haut depuis 31 ans, le dollar s\'échange toujours autour de 161,7 yens. L\'euro, lui, recule légèrement, à 1,069 $.',
-      'L\'écart reste grand entre les taux japonais et américains (5 % pour le 10 ans aux États-Unis), ce qui continue d\'attirer l\'argent vers le dollar.'],
-   y:'L\'argent va là où il rapporte le plus. Tant que les taux américains restent bien plus élevés que les taux japonais, le yen a du mal à remonter.',
-   w:['Différentiel de taux','l\'écart entre les taux d\'intérêt de deux pays. Il pèse fortement sur le taux de change entre leurs monnaies.']},
-  {id:'anthropic3',rub:'entreprises',r:'Tech · Bourse',th:'bars',h:'Anthropic recule pour son premier jour dans le Nasdaq-100',
-   ch:'L\'action perd 4,2 % malgré les achats des fonds indiciels. General Motors, entré le même jour, bondit.',
-   fig:['−4,2 %','pour l\'action Anthropic lundi, à 148,50 $'],
-   b:['Lundi, Anthropic a reculé de 4,2 %, à 148,50 $, pour son premier jour dans le Nasdaq-100. C\'est sa première baisse après six séances de hausse, dont près de 13 % vendredi. JPMorgan estimait les achats des fonds indiciels à environ 12,8 milliards de dollars, selon Vista Partners. Beaucoup d\'investisseurs avaient acheté à l\'avance. L\'entreprise a aussi lancé de nouveaux modèles, Claude Opus 5.6 et Sonnet 5.6.',
-      'General Motors, qui entrait aussi dans l\'indice, a gagné 7,4 %.',
-      'Note de transparence : Anthropic est l\'entreprise qui développe Claude, l\'assistant qui rédige cette revue. L\'information est présentée comme n\'importe quelle autre actualité financière.'],
-   y:'Le dicton boursier « acheter la rumeur, vendre la nouvelle » s\'applique ici : quand un événement est très attendu, la hausse a souvent lieu avant, et certains vendent le jour J.',
-   w:['Acheter la rumeur, vendre la nouvelle','un dicton boursier : les prix montent avant un événement attendu, puis baissent quand il se produit.']},
-  {id:'rachats',rub:'entreprises',r:'Entreprises · Opérations',th:'bars',h:'Capital One rachète Cars.com, AST SpaceMobile s\'envole',
-   ch:'Deux bonds spectaculaires à Wall Street lundi, l\'un sur un rachat, l\'autre sur un partenariat.',
-   fig:['993 M$','le prix du rachat de Cars.com par Capital One'],
-   b:['Cars.com a bondi de 32 % après l\'accord de rachat par la banque Capital One, à 17 $ par action payés en numéraire, soit 993 millions de dollars. AST SpaceMobile a grimpé jusqu\'à 20 % en séance après un partenariat avec une coentreprise d\'AT&T, Verizon et T-Mobile pour connecter les zones rurales par satellite.'],
-   y:'Lors d\'un rachat, l\'acheteur paie presque toujours plus cher que le cours de Bourse : c\'est la prime de contrôle. C\'est pourquoi l\'action de la cible bondit.',
-   w:['Prime de rachat','l\'écart entre le prix proposé par l\'acheteur et le cours de Bourse avant l\'annonce.']},
-  {id:'refuges',rub:'marches-r',r:'Or et crypto',th:'up',h:'L\'or et le bitcoin reculent ensemble',
-   ch:'Le bitcoin repasse sous 45 000 $, l\'or perd plus de 1 %.',
-   fig:['44 925 $','le bitcoin lundi, −2,22 %'],
-   b:['Lundi, le bitcoin a reculé de 2,22 %, à 44 925 $. L\'or a perdu 1,18 %, à 3 634,60 $ l\'once. Avec un taux à 10 ans américain au-dessus de 5 %, les placements qui ne versent pas d\'intérêts, comme l\'or et le bitcoin, sont moins attirants.'],
-   y:'L\'or et le bitcoin ne rapportent rien en eux-mêmes. Quand les obligations sans risque offrent 5 %, garder de l\'or ou du bitcoin a un « coût d\'opportunité ».',
-   w:['Coût d\'opportunité','ce que l\'on renonce à gagner en choisissant un placement plutôt qu\'un autre.']},
-  {id:'noel2018',rub:'culture',r:'Culture et histoire',th:'book',h:'Décembre 2018 : le pire Noël de l\'histoire de Wall Street',
-   ch:'Une baisse brutale juste avant les fêtes, puis un rebond record. Un rappel utile cette semaine.',
-   fig:['−7 %','la chute de Wall Street sur les quatre séances avant Noël 2018, selon Deutsche Bank'],
-   b:['À l\'automne 2018, les marchés s\'inquiètent de la guerre commerciale entre Donald Trump et la Chine, et des hausses de taux de la Fed. Le 19 décembre, la Fed relève encore son taux, malgré les critiques du président.',
-      'Les ventes s\'accélèrent. Le 23 décembre, le secrétaire au Trésor Steven Mnuchin appelle les patrons des grandes banques pour s\'assurer qu\'elles ont assez de liquidités, ce qui inquiète encore plus. Le 24 décembre, jour de séance écourtée, Wall Street connaît la pire veille de Noël de son histoire. Au total, selon Deutsche Bank, Wall Street perd plus de 7 % sur les quatre séances précédant le 25 décembre.',
-      'Puis, le 26 décembre, le Dow Jones gagne plus de 1 000 points en une seule séance, une première. Quelques semaines plus tard, la Fed annonce une pause dans ses hausses de taux et les marchés se redressent.'],
-   y:'Les semaines de fêtes ont peu de volume : les mouvements peuvent y être exagérés, dans un sens comme dans l\'autre. Une chute brutale n\'est pas forcément le début d\'un krach.',
-   w:['Liquidité','la facilité avec laquelle on peut acheter ou vendre un actif rapidement sans faire bouger son prix. En période de fêtes, elle est faible.']}
+  {id:'puces3',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces : la loi anti-Chine passe le Congrès, Nvidia chute',
+   ch:'Après le Sénat, la Chambre adopte le texte. Il ne manque plus que la signature de Donald Trump.',
+   fig:['−4,6 %','pour Nvidia mardi, comme l\'indice des semi-conducteurs de Philadelphie'],
+   b:['La Chambre des représentants a adopté, après le Sénat ce week-end, une loi destinée à empêcher les puces américaines les plus avancées et les machines qui servent à les fabriquer d\'arriver en Chine. Le texte part maintenant sur le bureau de Donald Trump pour signature.',
+      'Les fabricants de puces ont plongé mardi : Nvidia −4,6 %, AMD −5,8 %, Broadcom −2,7 %. En Europe, le néerlandais ASML a perdu 3,2 % et le français Soitec 8,4 %. Mercredi, la Bourse de Taïwan recule encore de 3 %.',
+      'Selon AP, cette loi pourrait freiner la croissance du chiffre d\'affaires de l\'industrie américaine et pousser la Chine à riposter, car elle contrôle une grande partie de la production mondiale de terres rares.'],
+   y:'Une loi peut fermer un marché entier à une entreprise. Pour les fabricants de puces, la Chine est un client énorme : la perdre, c\'est perdre une partie de leur croissance future.',
+   w:['Semi-conducteurs','l\'industrie des puces électroniques, au cœur des ordinateurs, des téléphones et de l\'IA.']},
+  {id:'wallst3',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street casse sa série de hausses',
+   ch:'Le Nasdaq perd plus de 1 %, la tech pèse à quelques jours de Noël.',
+   fig:['−1,08 %','pour le Nasdaq mardi, à 24 746 points'],
+   b:['Mardi, le S&P 500 a reculé de 0,42 %, à 7 318 points, après quatre séances de hausse. Le Nasdaq, riche en valeurs technologiques, a perdu 1,08 %, à 24 746 points. Le Dow Jones a fini quasiment stable (−0,04 %), à 49 782 points.',
+      'Les investisseurs attendent aujourd\'hui l\'indice des prix PCE pour deviner la politique de la Fed, qui pourrait relever ses taux en 2027.'],
+   y:'Quand un seul secteur pèse très lourd dans un indice, comme la tech dans le Nasdaq, une mauvaise nouvelle pour ce secteur fait baisser tout l\'indice.',
+   w:['Nasdaq','une Bourse américaine et son indice principal, où sont cotées la plupart des grandes entreprises technologiques.']},
+  {id:'cac3',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 vise 8 300 points, Soitec s\'effondre',
+   ch:'Paris résiste à la chute des puces grâce aux autres secteurs.',
+   fig:['8 266','points pour le CAC 40 à la clôture mardi, +0,54 %'],
+   b:['Mardi, le CAC 40 a gagné 0,54 %, à 8 266,13 points. Les valeurs des puces ont souffert : Soitec a chuté de 8,43 % et STMicroelectronics de 3,78 %. Kering a reculé de 2,66 %.',
+      'Safran a pris 0,8 % après le rachat de TGS, pour une valeur d\'entreprise de 570 millions d\'euros. Eramet a gagné 3,93 %.'],
+   y:'Le CAC 40 compte peu de fabricants de puces, contrairement au Nasdaq. C\'est pourquoi il a pu monter quand Wall Street baissait.',
+   w:['Valeur d\'entreprise','le prix total d\'une entreprise : la valeur de ses actions plus sa dette, moins sa trésorerie.']},
+  {id:'asie2',rub:'marches-r',r:'Asie',th:'globe',h:'L\'Asie partagée : Hong Kong bondit, Taïwan chute',
+   ch:'Les places riches en fabricants de puces reculent, les autres résistent.',
+   fig:['+2,2 %','pour le Hang Seng à Hong Kong mercredi'],
+   b:['Mercredi, le Nikkei recule de 0,9 %, à 60 446 points, et la Bourse de Taïwan de 3 %. À l\'inverse, Hong Kong gagne 2,2 %, à 22 716 points, et Séoul rebondit de 0,9 %. L\'Australie prend 0,7 %.'],
+   y:'Chaque Bourse a sa spécialité : Taïwan est dominée par les puces, Hong Kong par la finance et l\'immobilier chinois. Une même nouvelle peut donc les faire bouger dans des sens opposés.',
+   w:['Taiex','le principal indice de la Bourse de Taïwan, très dépendant de TSMC, le premier fabricant de puces au monde.']},
+  {id:'petrole4',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'Le pétrole bondit de 3 % avant de souffler',
+   ch:'De nouvelles attaques contre des pétroliers et des sites saoudiens ont fait grimper le Brent au-dessus de 91 $.',
+   fig:['+3 %','pour le Brent mardi, à 91,27 $'],
+   b:['Mardi, le Brent a bondi de 3 %, à 91,27 $, et le WTI de 3,6 %, à 84,59 $, selon BFM Bourse. En cause : les Gardiens de la révolution iraniens ont affirmé que quatre pétroliers avaient pris feu dans le détroit d\'Ormuz, et les Houthis du Yémen ont revendiqué des attaques contre des installations énergétiques saoudiennes.',
+      'Mercredi matin, le Brent recule de 0,4 %, à 90,95 $.'],
+   y:'Selon AP, un pétrole plus cher alimente l\'inflation, qui reste trop élevée depuis des années. Il complique donc la tâche de la Fed.',
+   w:['Gardiens de la révolution','une force militaire iranienne distincte de l\'armée régulière, très active dans le Golfe.']},
+  {id:'confiance',rub:'monde',r:'États-Unis · Consommation',th:'bank',h:'Les Américains perdent confiance plus que prévu',
+   ch:'La perspective de taux plus élevés inquiète les ménages.',
+   fig:['103,3','points : le niveau précédent de l\'indice de confiance, qui a reculé en décembre'],
+   b:['L\'indice de confiance des consommateurs du Conference Board a reculé plus que ne l\'attendaient les économistes. Son niveau précédent était de 103,3 points, selon MoneyVox. Pour Fergus McCormick, économiste du Conference Board, une partie de la baisse vient sans doute des hausses de taux annoncées par la Fed.'],
+   y:'La consommation des ménages représente environ deux tiers de l\'économie américaine. Des ménages inquiets dépensent moins, ce qui peut ralentir la croissance.',
+   w:['Conference Board','un institut de recherche américain qui publie chaque mois un indice très suivi du moral des consommateurs.']},
+  {id:'pce2',rub:'monde',r:'États-Unis · Inflation',th:'bank',h:'Inflation PCE, croissance : la grosse journée de statistiques',
+   ch:'À 14 h 30, heure de Paris, trois chiffres attendus juste avant Noël.',
+   fig:['14 h 30','publication du PCE, du PIB du 3e trimestre et des commandes de biens durables'],
+   b:['Aujourd\'hui, les États-Unis publient l\'indice des prix PCE de novembre, la mesure d\'inflation préférée de la Fed, l\'estimation finale du PIB du troisième trimestre et les commandes de biens durables. Les ventes de logements neufs suivront à 16 h.',
+      'Selon AP, beaucoup de responsables de la Fed s\'attendent à au moins deux hausses de taux l\'an prochain. Un PCE élevé renforcerait ce scénario.'],
+   y:'Les chiffres d\'inflation font bouger les taux, et les taux font bouger toutes les Bourses du monde. C\'est pour ça que les marchés les attendent autant.',
+   w:['Biens durables','des produits faits pour durer plus de trois ans, comme les machines ou les avions. Leurs commandes indiquent si les entreprises investissent.']},
+  {id:'chine4',rub:'monde',r:'Chine · Matières premières',th:'globe',h:'Terres rares : l\'arme de riposte de Pékin',
+   ch:'La Chine pourrait répondre à la loi américaine en jouant sur les métaux qu\'elle domine.',
+   fig:['10 janv.','fin de la trêve commerciale entre les États-Unis et la Chine'],
+   b:['Selon AP, la loi américaine sur les puces pourrait pousser la Chine à riposter, car elle contrôle une grande partie de la production mondiale de terres rares. La trêve commerciale entre les deux pays expire le 10 janvier, et Donald Trump a promis de la prolonger sans annuler les surtaxes existantes.'],
+   y:'Dans une guerre commerciale, chaque camp utilise ce que l\'autre ne peut pas facilement remplacer : les puces pour les États-Unis, les terres rares pour la Chine.',
+   w:['Riposte commerciale','une mesure prise par un pays en réponse à une sanction : surtaxe, interdiction d\'exporter, boycott.']},
+  {id:'nvidia',rub:'entreprises',r:'Tech · Notation',th:'bars',h:'S&P Global abaisse la note de crédit de Nvidia',
+   ch:'L\'agence évoque de possibles violations des contrôles à l\'export.',
+   fig:['−4,6 %','pour Nvidia mardi'],
+   b:['Mardi, l\'agence S&P Global a abaissé la note de crédit de Nvidia, en citant de possibles violations des contrôles à l\'exportation. Le Congrès enquête par ailleurs pour savoir si Nvidia et son patron, Jensen Huang, ont mis en danger la sécurité nationale en vendant certaines de leurs puces les plus avancées à la Chine.',
+      'Selon Vista Partners, l\'action Nvidia est environ 50 % sous son record d\'octobre.'],
+   y:'Une note de crédit mesure la capacité d\'une entreprise à rembourser ses dettes. Une baisse peut rendre ses emprunts plus chers et inquiéter les actionnaires.',
+   w:['Note de crédit','une appréciation, comme AAA ou BBB, donnée par une agence pour juger la solidité d\'un emprunteur.']},
+  {id:'safran',rub:'entreprises',r:'Industrie · Défense',th:'bars',h:'Safran rachète TGS pour 570 millions d\'euros',
+   ch:'Le motoriste et équipementier aéronautique poursuit ses acquisitions.',
+   fig:['570 M€','la valeur d\'entreprise de TGS dans l\'opération'],
+   b:['Safran a annoncé le rachat de TGS pour une valeur d\'entreprise de 570 millions d\'euros, selon BFM Bourse. L\'action a gagné 0,8 % mardi.'],
+   y:'Les grandes entreprises grandissent aussi en rachetant d\'autres sociétés. Le marché juge chaque rachat : si le prix paraît raisonnable, l\'action de l\'acheteur monte.',
+   w:['Acquisition','le rachat d\'une entreprise par une autre.']},
+  {id:'fed1913',rub:'culture',r:'Culture et histoire',th:'book',h:'23 décembre 1913 : la naissance de la Fed',
+   ch:'Il y a 113 ans jour pour jour, les États-Unis se dotaient enfin d\'une banque centrale.',
+   fig:['1913','la création de la Réserve fédérale américaine'],
+   b:['Au début du XXe siècle, les États-Unis n\'ont pas de banque centrale. En 1907, une panique bancaire fait tomber plusieurs banques. C\'est le banquier J. P. Morgan qui organise lui-même le sauvetage, en réunissant les grands financiers de New York.',
+      'Le pays comprend qu\'il ne peut pas dépendre d\'un seul homme. En 1910, des banquiers et le sénateur Nelson Aldrich se réunissent en secret sur l\'île de Jekyll, en Géorgie, pour imaginer un nouveau système.',
+      'Le 23 décembre 1913, le président Woodrow Wilson signe le Federal Reserve Act. La Fed est organisée en douze banques régionales, coordonnées depuis Washington. Elle doit servir de prêteur en dernier ressort en cas de crise.'],
+   y:'Aujourd\'hui, chaque mot du président de la Fed fait bouger les marchés du monde entier. Tout est parti d\'une crise bancaire et d\'une réunion secrète.',
+   w:['Prêteur en dernier ressort','le rôle de la banque centrale qui prête aux banques en difficulté quand plus personne d\'autre ne le fait, pour éviter la panique.']}
 ];
-const UNE=['puces2','wallst2','cac2','fed2','anthropic3','noel2018','petrole3','budget','yen','rachats','refuges'];
-const ESSENTIEL=['Washington vote une loi contre l\'export de puces avancées : SK Hynix −4,5 %, Kospi −1,7 % mardi.','Le S&P 500 monte pour la quatrième fois d\'affilée (7 349) ; le CAC 40 repasse 8 200 points.','La Fed pourrait remonter ses taux deux fois en 2027 ; le taux à 10 ans américain dépasse 5 %.'];
-const FIGDAY=['5,01 %','Le taux à 10 ans de l\'État américain lundi. Un niveau qui pèse sur les actions, l\'or et le bitcoin.'];
+const UNE=['puces3','wallst3','cac3','fed1913','petrole4','pce2','nvidia','asie2','confiance','chine4','safran'];
+const ESSENTIEL=['La loi américaine contre l\'export de puces vers la Chine passe le Congrès : Nvidia −4,6 %.','Wall Street recule (S&P 500 −0,42 %), le CAC 40 monte (+0,54 %, à 8 266 points).','Aujourd\'hui à 14 h 30 : inflation PCE et PIB américain, juste avant Noël.'];
+const FIGDAY=['1913','Il y a 113 ans aujourd\'hui, le président Wilson créait la Réserve fédérale américaine.'];
 const AGENDA=[
-  ['9 h','Ouverture de la Bourse de Paris','Après la chute de Vinci sur le budget'],
-  ['16 h','Confiance des consommateurs américains','Dernier niveau : 103,3 points'],
-  ['Merc.','Prix PCE, PIB du 3e trimestre et commandes de biens durables','À 14 h 30, heure de Paris'],
+  ['9 h','Ouverture de la Bourse de Paris','Le CAC 40 à l\'approche de 8 300 points'],
+  ['14 h 30','PCE, PIB du 3e trimestre et biens durables aux États-Unis','La journée clé de la semaine'],
+  ['16 h','Ventes de logements neufs aux États-Unis',''],
   ['Jeu.','Séances écourtées à Paris et Wall Street','Wall Street ferme à 19 h, heure de Paris'],
   ['Vend.','Noël : Bourses européennes et américaines fermées','']
 ];
-const LESSON={t:'Le taux à 10 ans, thermomètre de l\'économie',steps:[
-  ['C\'est le prix de l\'argent sur 10 ans','C\'est l\'intérêt que paie un État pour emprunter pendant 10 ans. Pour les États-Unis, il sert de référence au monde entier.'],
-  ['Il reflète l\'inflation attendue','Si les investisseurs craignent que les prix montent, ils exigent un intérêt plus élevé pour prêter.'],
-  ['Il guide les crédits','Les taux des prêts immobiliers et des entreprises suivent de près le 10 ans. Quand il monte, emprunter coûte plus cher.'],
-  ['Il pèse sur la Bourse','Plus il est élevé, plus une obligation sans risque devient attirante face aux actions, à l\'or ou au bitcoin.']],
-  chart:{t:'Taux à 10 ans de l\'État américain',max:16,rows:[['Sept. 1981','record historique',15.8,'≈ 15,8 %'],['Août 2020','plus bas, pendant le Covid',0.5,'≈ 0,5 %'],['Oct. 2023','',5,'≈ 5 %'],['Déc. 2026','lundi',5.01,'5,01 %',1]],note:'Sources : Trésor américain (historique), AP pour décembre 2026. Valeurs arrondies.'}};
+const LESSON={t:'La note de crédit : le bulletin des emprunteurs',steps:[
+  ['Des agences notent les emprunteurs','S&P Global, Moody\'s et Fitch jugent la capacité d\'un État ou d\'une entreprise à rembourser ses dettes.'],
+  ['Une échelle de lettres','De AAA, la meilleure note, à D, le défaut de paiement. Les notes jusqu\'à BBB− sont dites « d\'investissement ».'],
+  ['Une note plus basse coûte cher','Les prêteurs exigent un intérêt plus élevé d\'un emprunteur jugé plus risqué.'],
+  ['Le seuil de BBB− compte beaucoup','En dessous, on parle de catégorie « spéculative ». Certains fonds n\'ont plus le droit de garder ces obligations.']],
+  chart:{t:'L\'échelle de notation de S&P Global',max:7,rows:[['AAA','la meilleure note',7,'Excellente'],['AA','',6,'Très solide'],['A','',5,'Solide'],['BBB','dernier échelon d\'investissement',4,'Correcte'],['BB','catégorie spéculative',3,'Spéculative',1],['B','',2,'Très spéculative'],['CCC à D','jusqu\'au défaut',1,'Risque élevé']],note:'Longueur des barres : rang dans l\'échelle, pas un chiffre. Chaque note se décline avec un + ou un −.'}};
 const GLOSS=[
-  ['Taux à 10 ans','L\'intérêt payé par un État pour emprunter sur 10 ans. Une référence pour toute l\'économie.'],
-  ['Contrôle des exportations','Des règles qui limitent la vente de produits sensibles à l\'étranger.'],
-  ['Dépréciation','Une baisse de la valeur d\'un actif dans les comptes, sans sortie d\'argent réelle.'],
-  ['Coût d\'opportunité','Ce que l\'on renonce à gagner en choisissant un placement plutôt qu\'un autre.'],
-  ['Prime de rachat','L\'écart entre le prix proposé par un acheteur et le cours de Bourse avant l\'annonce.']
+  ['Note de crédit','Une appréciation par lettres qui mesure la capacité d\'un emprunteur à rembourser.'],
+  ['Catégorie spéculative','Les notes en dessous de BBB−, aussi appelées « high yield ». Plus risquées, elles rapportent plus.'],
+  ['Prêteur en dernier ressort','La banque centrale qui prête aux banques quand personne d\'autre ne le fait.'],
+  ['Valeur d\'entreprise','La valeur des actions plus la dette, moins la trésorerie.'],
+  ['Terres rares','17 métaux indispensables aux aimants, batteries et puces, largement produits par la Chine.']
 ];
 const QUIZ=[
-  {q:'Pourquoi les fabricants de puces asiatiques ont-ils reculé mardi ?',o:['À cause d\'un vote américain sur l\'export des puces avancées','À cause d\'une hausse de taux en Corée','À cause d\'une panne géante'],a:0,e:'La Chambre des représentants a voté une loi pour empêcher les puces avancées d\'arriver chez des adversaires.'},
-  {q:'Pourquoi Vinci a-t-il chuté de 3,75 % lundi ?',o:['Un accident sur une autoroute','Les taxes prévues par le budget 2027','Un rachat raté'],a:1,e:'Le budget prévoit plus de taxes sur les autoroutes et les aéroports : environ 825 M€ sur 2026 et 2027.'},
-  {q:'Que veut dire « acheter la rumeur, vendre la nouvelle » ?',o:['Il faut toujours croire les rumeurs','Les prix montent avant un événement attendu et baissent quand il arrive','Il faut vendre dès qu\'on lit une nouvelle'],a:1,e:'C\'est ce qu\'a vécu Anthropic : forte hausse avant son entrée dans le Nasdaq-100, puis −4,2 % le jour J.'},
-  {q:'Quand le taux à 10 ans américain monte, l\'or et le bitcoin…',o:['deviennent plus attirants','deviennent moins attirants, car ils ne rapportent pas d\'intérêts','ne sont jamais concernés'],a:1,e:'Une obligation sans risque à 5 % fait de l\'ombre aux placements qui ne versent rien.'},
-  {q:'Que s\'est-il passé le 26 décembre 2018 ?',o:['Le Dow Jones a gagné plus de 1 000 points en une séance','Wall Street est restée fermée','La Fed a doublé ses taux'],a:0,e:'Une première historique, après le pire Noël de Wall Street.'}
+  {q:'Qui doit encore signer la loi américaine sur les puces ?',o:['Le président de la Fed','Donald Trump','Le Premier ministre japonais'],a:1,e:'Le texte a été adopté par le Sénat puis la Chambre. Il attend la signature du président.'},
+  {q:'Pourquoi le CAC 40 a-t-il monté alors que le Nasdaq baissait ?',o:['Il compte peu de fabricants de puces','Il est fermé le mardi','La BCE a baissé ses taux'],a:0,e:'Le Nasdaq est dominé par la tech, le CAC 40 beaucoup moins.'},
+  {q:'Quelle est la meilleure note de crédit chez S&P Global ?',o:['BBB','AAA','A+'],a:1,e:'AAA est la meilleure note. En dessous de BBB−, on entre dans la catégorie spéculative.'},
+  {q:'Quelle crise a poussé à créer la Fed ?',o:['La panique de 1907','Le krach de 1929','La crise de 2008'],a:0,e:'En 1907, c\'est J. P. Morgan qui a dû organiser lui-même le sauvetage des banques.'},
+  {q:'Quelle arme la Chine pourrait-elle utiliser pour riposter ?',o:['Les terres rares','Le pétrole','Le blé'],a:0,e:'La Chine contrôle une grande partie de la production mondiale de ces métaux.'}
 ];
 const ARCHIVES=[
+  ['23 déc. 2026','La loi anti-Chine sur les puces passe, Nvidia chute, le CAC 40 vers 8 300, la naissance de la Fed en 1913'],
   ['22 déc. 2026','La loi américaine sur les puces, le S&P 500 à 7 349, Vinci et le budget, le Noël noir de 2018'],
   ['21 déc. 2026','Tokyo au-dessus de 61 000, les Houthis et le pétrole, le Japon à 1,5 %, Nixon et la fin de l\'étalon-or'],
   ['20 déc. 2026','Ormuz, la dette française à 119,6 %, le bilan de 2026, John Law et la bulle du Mississippi'],
@@ -351,12 +350,11 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['AP via News4Jax, l\'Asie recule après le vote sur les puces','https://www.news4jax.com/business/2026/12/22/asian-shares-mostly-fall-after-us-approves-chip-exports-controls-on-china/'],
-  ['Vista Partners, résumé de Wall Street du 21 décembre','https://vistapglobal.com/wall-street-opens-christmas-week-higher-as-tech-rebound-extends-and-the-10-year-yield-holds-above-5-ant-apo-asts-eprx-googl-hack-modd-nvda-ser-spcx/'],
-  ['MoneyVox, le journal de la Bourse du 21 décembre','https://www.moneyvox.fr/bourse/actualites/111835/cac-40-en-hausse-vinci-plonge-le-journal-de-la-bourse-du-lundi-21-decembre-2026'],
-  ['Ad-hoc-news, clôture du CAC 40','https://www.ad-hoc-news.de/boerse/news/marktberichte/cac-40-closes-0-82-prozent-higher-at-8-221-56-on-monday/70693506'],
-  ['BFM Bourse, Deutsche Bank et le Noël 2018','https://www.tradingsat.com/actualites/marches-financiers/une-semaine-de-noel-sous-haute-tension-en-bourse-deutsche-bank-rappelle-le-terrible-exemple-de-2018-wall-street-avait-perdu-plus-de-7-sur-les-quatre-seances-precedant-le-25-decembre-1176057.html'],
-  ['Journal du Net, la dette publique à 119,6 % du PIB','https://www.journaldunet.com/business/action-publique/1560677-la-dette-publique-francaise-atteint-119-6-du-pib-au-troisieme-trimestre-2026/']
+  ['AP via ClickOnDetroit, l\'Asie après la chute des puces','https://www.clickondetroit.com/business/2026/12/23/asian-shares-are-mixed-after-chip-stocks-sank-on-wall-street/'],
+  ['HDFC Sky, clôtures de Wall Street mardi','https://hdfcsky.com/news/global-markets-today-december-23-2026-asia-rises-wall-street-falls-as-ai-worries-persist-oil-above-93-india-may-open-lower'],
+  ['BFM Bourse, clôture du CAC 40 mardi','https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-alors-que-les-semi-conducteurs-ont-flanche-le-cac-40-poursuit-sa-remontee-vers-les-8300-points-1176161.html'],
+  ['MoneyVox, agenda de la semaine','https://www.moneyvox.fr/bourse/actualites/111835/cac-40-en-hausse-vinci-plonge-le-journal-de-la-bourse-du-lundi-21-decembre-2026'],
+  ['Vista Partners, résumé de Wall Street du 21 décembre','https://vistapglobal.com/wall-street-opens-christmas-week-higher-as-tech-rebound-extends-and-the-10-year-yield-holds-above-5-ant-apo-asts-eprx-googl-hack-modd-nvda-ser-spcx/']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
