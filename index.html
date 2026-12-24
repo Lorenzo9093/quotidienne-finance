@@ -218,13 +218,13 @@ const EDITION_LABEL='Jeudi 24 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture mercredi',nm:'S&P 500',v:'7 378',c:'+0,82 %',u:1,w:'Le Dow Jones termine au-dessus de 50 000 points pour la première fois.'},
+  {f:'États-Unis · clôture mercredi',nm:'S&P 500',v:'7 378',c:'+0,82 %',u:1,w:'Le Dow Jones repasse au-dessus de 50 000 points, un cap franchi pour la première fois en février.'},
   {f:'France · clôture mercredi',nm:'CAC 40',v:'8 356',c:'+1,07 %',u:1,w:'Cinquième hausse d\'affilée. Aujourd\'hui, la Bourse de Paris ferme à 14 h 05.'},
   {f:'Japon · jeudi, en séance',nm:'Nikkei 225',v:'60 517',c:'+0,5 %',u:1,w:'Rassuré par la prolongation de la trêve commerciale entre Washington et Pékin.'}
 ];
 const MK=[
   {n:'Nasdaq',s:'Clôture mercredi',v:'25 029',c:'+1,14 %',u:1},
-  {n:'Dow Jones',s:'Premier passage au-dessus de 50 000',v:'50 106',c:'+0,65 %',u:1},
+  {n:'Dow Jones',s:'De retour au-dessus de 50 000',v:'50 106',c:'+0,65 %',u:1},
   {n:'Taiex (Taïwan)',s:'Jeudi, rebond des puces',v:'—',c:'+1,9 %',u:1},
   {n:'Pétrole Brent',s:'Jeudi matin, en Asie',v:'87,92 $',c:'−0,6 %',u:0},
   {n:'Pétrole WTI',s:'Clôture mercredi',v:'81,27 $',c:'−3,64 %',u:0},
@@ -241,10 +241,10 @@ const ARTS=[
       'La tension n\'a pas disparu : la loi qui limite l\'accès de la Chine aux puces d\'IA avancées a passé le Congrès, mais Donald Trump ne l\'a pas encore signée. Pékin a fait savoir qu\'il riposterait, et les analystes citent les terres rares comme arme possible. Les actions de MP Materials, un producteur américain de terres rares, ont gagné environ 6 à 7 %.'],
    y:'Une trêve prolongée, c\'est de la visibilité pour les entreprises qui commercent avec la Chine. Mais tant que la question des puces n\'est pas réglée, une nouvelle escalade reste possible.',
    w:['Trêve commerciale','un accord temporaire pour ne pas augmenter les droits de douane, le temps de négocier.']},
-  {id:'wallst4',rub:'marches-r',r:'Wall Street',th:'up',h:'Le Dow Jones franchit 50 000 points pour la première fois',
+  {id:'wallst4',rub:'marches-r',r:'Wall Street',th:'up',h:'Le Dow Jones repasse au-dessus de 50 000 points',
    ch:'Wall Street rebondit malgré une inflation plus forte que prévu.',
-   fig:['50 106','points pour le Dow Jones à la clôture mercredi, un record historique de clôture au-dessus de 50 000'],
-   b:['Mercredi, le Dow Jones a gagné 0,65 %, à 50 106 points : c\'est la première fois qu\'il termine au-dessus de 50 000. Le S&P 500 a pris 0,82 %, à 7 378 points, et le Nasdaq 1,14 %, à 25 029 points. Nvidia a rebondi d\'environ 3 % après sa chute de la veille.',
+   fig:['50 106','points pour le Dow Jones à la clôture mercredi, +0,65 %'],
+   b:['Mercredi, le Dow Jones a gagné 0,65 %, à 50 106 points, de nouveau au-dessus de 50 000. Il avait franchi ce cap pour la première fois le 6 février 2026, selon Bloomberg. Le S&P 500 a pris 0,82 %, à 7 378 points, et le Nasdaq 1,14 %, à 25 029 points. Nvidia a rebondi d\'environ 3 % après sa chute de la veille.',
       'Selon Vista Partners, la période du « rallye du Père Noël » s\'ouvre aujourd\'hui et court jusqu\'au 5 janvier.'],
    y:'Un chiffre rond comme 50 000 n\'a pas de sens économique, mais il attire l\'attention des médias et des investisseurs. Ce qui compte vraiment, c\'est la tendance.',
    w:['Dow Jones','le plus ancien indice boursier américain, créé en 1896. Il regroupe 30 grandes entreprises.']},
@@ -314,12 +314,12 @@ const ARTS=[
    b:['Dans les années 1920, l\'Amérique vit les « Années folles ». Beaucoup achètent des actions à crédit, avec seulement une petite partie de leur argent. Le Dow Jones culmine à 381 points le 3 septembre 1929.',
       'Le jeudi 24 octobre 1929, la panique éclate : c\'est le Jeudi noir. Les banquiers tentent de soutenir le marché, en vain. Les 28 et 29 octobre, lundi et mardi noirs, la chute s\'accélère. Les investisseurs endettés doivent tout vendre.',
       'La baisse dure trois ans : en juillet 1932, le Dow Jones tombe à 41 points, soit environ −89 %. Des milliers de banques font faillite et le chômage explose. Il faudra attendre 1954 pour que le Dow retrouve son sommet de 1929.'],
-   y:'Le Dow Jones vient de franchir 50 000 points. En 1929, il avait mis 25 ans à se remettre. Acheter des actions à crédit multiplie les gains, mais aussi les pertes.',
+   y:'Le Dow Jones est aujourd\'hui au-dessus de 50 000 points. En 1929, il avait mis 25 ans à se remettre. Acheter des actions à crédit multiplie les gains, mais aussi les pertes.',
    w:['Achat sur marge','acheter des actions avec de l\'argent emprunté. Si les cours baissent, il faut rembourser quand même, ce qui peut forcer à vendre.']}
 ];
 const UNE=['treve2','wallst4','pce3','cac4','krach1929','petrole5','luxe','noel','anthropic4','asie3','taux10','logement'];
-const ESSENTIEL=['Les États-Unis et la Chine prolongent leur trêve commerciale jusqu\'au 10 juillet.','Le Dow Jones termine au-dessus de 50 000 points pour la première fois ; le CAC 40 monte pour la cinquième séance d\'affilée.','Inflation PCE à 3,8 % en novembre, plus que prévu. Bourses écourtées aujourd\'hui, fermées demain.'];
-const FIGDAY=['50 106','Les points du Dow Jones à la clôture mercredi : son premier passage au-dessus de 50 000.'];
+const ESSENTIEL=['Les États-Unis et la Chine prolongent leur trêve commerciale jusqu\'au 10 juillet.','Le Dow Jones repasse au-dessus de 50 000 points ; le CAC 40 monte pour la cinquième séance d\'affilée.','Inflation PCE à 3,8 % en novembre, plus que prévu. Bourses écourtées aujourd\'hui, fermées demain.'];
+const FIGDAY=['50 106','Les points du Dow Jones à la clôture mercredi : il repasse au-dessus de 50 000, un cap franchi pour la première fois le 6 février.'];
 const AGENDA=[
   ['9 h','Ouverture de la Bourse de Paris','Séance courte'],
   ['14 h 05','Clôture exceptionnelle de la Bourse de Paris','Au lieu de 17 h 35'],
@@ -342,7 +342,7 @@ const GLOSS=[
 ];
 const QUIZ=[
   {q:'Jusqu\'à quand la trêve commerciale entre les États-Unis et la Chine est-elle prolongée ?',o:['Le 10 janvier','Le 10 juillet','Le 31 décembre 2027'],a:1,e:'Six mois de plus que prévu, jusqu\'au 10 juillet.'},
-  {q:'Quel indice a franchi pour la première fois 50 000 points à la clôture ?',o:['Le Nasdaq','Le Dow Jones','Le Nikkei'],a:1,e:'Le Dow Jones a fini mercredi à 50 106 points.'},
+  {q:'Quel indice américain a fini mercredi au-dessus de 50 000 points ?',o:['Le Nasdaq','Le Dow Jones','Le Nikkei'],a:1,e:'Le Dow Jones a fini mercredi à 50 106 points. Il avait franchi ce cap pour la première fois le 6 février 2026.'},
   {q:'Que retire-t-on pour calculer l\'inflation sous-jacente ?',o:['Les loyers','L\'énergie et l\'alimentation','Les impôts'],a:1,e:'Ces prix varient beaucoup ; sans eux, on voit mieux la tendance de fond.'},
   {q:'Comment appelle-t-on le 24 octobre 1929 ?',o:['Le Jeudi noir','Le Lundi rouge','Le Vendredi saint'],a:0,e:'C\'est le début du krach qui a mené à la Grande Dépression.'},
   {q:'Pourquoi le luxe inquiète-t-il, selon Jefferies ?',o:['La faible demande chinoise','Une grève des usines','Une hausse de l\'euro'],a:0,e:'La demande chinoise et les achats des touristes asiatiques reculent.'}
@@ -358,7 +358,8 @@ const ARCHIVES=[
 ];
 const SOURCES=[
   ['AP via WSLS, l\'Asie et la trêve commerciale','https://www.wsls.com/business/2026/12/24/asian-shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks/'],
-  ['Vista Partners, le Dow au-dessus de 50 000 et l\'inflation PCE','https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/'],
+  ['Bloomberg, le Dow franchit 50 000 pour la première fois (6 février 2026)','https://www.bloomberg.com/news/articles/2026-02-06/dow-jones-industrial-average-rises-past-50-000-for-first-time'],
+  ['Vista Partners, Wall Street et l\'inflation PCE','https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/'],
   ['MoneyVox, le journal de la Bourse du 23 décembre','https://www.moneyvox.fr/bourse/actualites/111883/belle-hausse-du-cac-40-le-luxe-inquiete-le-journal-de-la-bourse-du-mercredi-23-decembre-2026'],
   ['Ad-hoc-news, clôture du CAC 40','https://www.ad-hoc-news.de/boerse/news/marktberichte/cac-40-closes-1-07-prozent-higher-at-8-355-68-on-wednesday/70698259'],
   ['Sud Radio, inflation en zone euro','https://www.sudradio.fr/sud-radio/choc-petrolier-intelligence-artificielle-et-cybersecurite-quels-sont-les-grands-enseignements-economiques-de-2026']
