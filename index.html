@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Jeu. 24 déc.</div>
+      <div class="d" id="dt">Ven. 25 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,141 +213,132 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-24';
-const EDITION_LABEL='Jeudi 24 décembre 2026';
+const EDITION='2026-12-25';
+const EDITION_LABEL='Vendredi 25 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture mercredi',nm:'S&P 500',v:'7 378',c:'+0,82 %',u:1,w:'Le Dow Jones repasse au-dessus de 50 000 points, un cap franchi pour la première fois en février.'},
-  {f:'France · clôture mercredi',nm:'CAC 40',v:'8 356',c:'+1,07 %',u:1,w:'Cinquième hausse d\'affilée. Aujourd\'hui, la Bourse de Paris ferme à 14 h 05.'},
-  {f:'Japon · jeudi, en séance',nm:'Nikkei 225',v:'60 517',c:'+0,5 %',u:1,w:'Rassuré par la prolongation de la trêve commerciale entre Washington et Pékin.'}
+  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 431',c:'+0,71 %',u:1,w:'Deuxième semaine de hausse d\'affilée. Wall Street est fermée aujourd\'hui.'},
+  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 382',c:'+0,32 %',u:1,w:'Sixième hausse d\'affilée et +2,79 % sur la semaine. Paris rouvre lundi.'},
+  {f:'Japon · vendredi, en séance',nm:'Nikkei 225',v:'60 247',c:'−0,6 %',u:0,w:'Tokyo est ouvert à Noël. L\'inflation de la capitale accélère à 3,1 %.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Clôture mercredi',v:'25 029',c:'+1,14 %',u:1},
-  {n:'Dow Jones',s:'De retour au-dessus de 50 000',v:'50 106',c:'+0,65 %',u:1},
-  {n:'Taiex (Taïwan)',s:'Jeudi, rebond des puces',v:'—',c:'+1,9 %',u:1},
-  {n:'Pétrole Brent',s:'Jeudi matin, en Asie',v:'87,92 $',c:'−0,6 %',u:0},
-  {n:'Pétrole WTI',s:'Clôture mercredi',v:'81,27 $',c:'−3,64 %',u:0},
-  {n:'Or',s:'Clôture mercredi',v:'3 638 $',c:'+0,85 %',u:1},
-  {n:'Euro / dollar',s:'Jeudi matin',v:'1,069',c:'+0,1 %',u:1},
-  {n:'Bitcoin',s:'Mercredi',v:'46 893 $',c:'−2,27 %',u:0}
+  {n:'Nasdaq',s:'Clôture jeudi',v:'25 194',c:'+0,7 %',u:1},
+  {n:'Dow Jones',s:'Clôture jeudi',v:'50 539',c:'+0,86 %',u:1},
+  {n:'Shanghai',s:'Vendredi, en séance',v:'3 569',c:'−0,4 %',u:0},
+  {n:'Pétrole Brent',s:'Vendredi matin',v:'88,22 $',c:'−0,3 %',u:0},
+  {n:'Or',s:'Clôture jeudi',v:'≈ 3 650 $',c:'+0,9 %',u:1},
+  {n:'VIX (indice de la peur)',s:'Clôture jeudi',v:'≈ 14,8',c:'−5 %',u:0},
+  {n:'Euro / dollar',s:'Vendredi matin',v:'1,070',c:'0 %',u:1},
+  {n:'Dollar / yen',s:'Vendredi matin',v:'161,9',c:'≈ 0 %',u:0},
+  {n:'Bitcoin',s:'Jeudi, encore −50 % sur l\'année',v:'≈ 48 800 $',c:'+4 %',u:1}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'treve2',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Washington et Pékin prolongent leur trêve commerciale de six mois',
-   ch:'La trêve courra jusqu\'au 10 juillet. Un cadeau de Noël pour les marchés, même si la bataille des puces continue.',
-   fig:['10 juil.','la nouvelle date de fin de la trêve, au lieu du 10 janvier'],
-   b:['Mercredi, le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer ont annoncé que la trêve commerciale avec la Chine durerait jusqu\'au 10 juillet, soit six mois de plus que prévu. Le ministère chinois du Commerce l\'a confirmé jeudi.',
-      'La tension n\'a pas disparu : la loi qui limite l\'accès de la Chine aux puces d\'IA avancées a passé le Congrès, mais Donald Trump ne l\'a pas encore signée. Pékin a fait savoir qu\'il riposterait, et les analystes citent les terres rares comme arme possible. Les actions de MP Materials, un producteur américain de terres rares, ont gagné environ 6 à 7 %.'],
-   y:'Une trêve prolongée, c\'est de la visibilité pour les entreprises qui commercent avec la Chine. Mais tant que la question des puces n\'est pas réglée, une nouvelle escalade reste possible.',
-   w:['Trêve commerciale','un accord temporaire pour ne pas augmenter les droits de douane, le temps de négocier.']},
-  {id:'wallst4',rub:'marches-r',r:'Wall Street',th:'up',h:'Le Dow Jones repasse au-dessus de 50 000 points',
-   ch:'Wall Street rebondit malgré une inflation plus forte que prévu.',
-   fig:['50 106','points pour le Dow Jones à la clôture mercredi, +0,65 %'],
-   b:['Mercredi, le Dow Jones a gagné 0,65 %, à 50 106 points, de nouveau au-dessus de 50 000. Il avait franchi ce cap pour la première fois le 6 février 2026, selon Bloomberg. Le S&P 500 a pris 0,82 %, à 7 378 points, et le Nasdaq 1,14 %, à 25 029 points. Nvidia a rebondi d\'environ 3 % après sa chute de la veille.',
-      'Selon Vista Partners, la période du « rallye du Père Noël » s\'ouvre aujourd\'hui et court jusqu\'au 5 janvier.'],
-   y:'Un chiffre rond comme 50 000 n\'a pas de sens économique, mais il attire l\'attention des médias et des investisseurs. Ce qui compte vraiment, c\'est la tendance.',
-   w:['Dow Jones','le plus ancien indice boursier américain, créé en 1896. Il regroupe 30 grandes entreprises.']},
-  {id:'cac4',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 enchaîne une cinquième séance de hausse',
-   ch:'Paris approche 8 400 points, porté par la chute du pétrole. Eurazeo plonge.',
-   fig:['8 356','points pour le CAC 40 mercredi, +1,07 %'],
-   b:['Mercredi, le CAC 40 a gagné 1,07 %, à 8 355,68 points, sa cinquième hausse d\'affilée. SMCP (Sandro, Maje) a pris 5,90 % grâce à une note favorable d\'un analyste.',
-      'Eurazeo a chuté de 11,05 %, à 47,32 €, après avoir prévenu que la valeur de ses participations baisserait de 7 à 9 % en 2026.'],
-   y:'Quand le pétrole baisse, les coûts des entreprises et l\'inflation baissent aussi. C\'est souvent une bonne nouvelle pour les Bourses européennes, qui importent leur énergie.',
-   w:['Société d\'investissement','une entreprise, comme Eurazeo, qui prend des participations dans d\'autres sociétés pour les revendre plus cher plus tard.']},
-  {id:'asie3',rub:'marches-r',r:'Asie',th:'globe',h:'L\'Asie salue la trêve commerciale',
-   ch:'Tokyo, Séoul et Taïwan progressent, Shanghai stagne.',
-   fig:['+1,9 %','pour la Bourse de Taïwan jeudi'],
-   b:['Jeudi, le Nikkei gagne 0,5 %, à 60 517 points, le Kospi 0,6 %, à 5 253 points, et la Bourse de Taïwan 1,9 %. Hong Kong prend 0,2 %, Shanghai recule de 0,1 %.',
-      'Pour Jonas Goltermann, de Capital Economics, les turbulences sur les valeurs technologiques devraient se prolonger en 2027, à cause du coût plus élevé du financement et d\'un climat politique plus difficile aux États-Unis.'],
-   y:'Les Bourses asiatiques sont très liées au commerce avec la Chine et les États-Unis. Une trêve entre les deux géants les soulage directement.',
-   w:['Kospi','le principal indice de la Bourse de Séoul, dominé par Samsung et SK Hynix.']},
-  {id:'noel',rub:'marches-r',r:'Calendrier',th:'up',h:'Noël : séances écourtées aujourd\'hui, Bourses fermées demain',
-   ch:'Paris ferme à 14 h 05, Wall Street à 19 h, heure de Paris. Reprise lundi 28 décembre.',
-   fig:['14 h 05','la clôture exceptionnelle de la Bourse de Paris ce jeudi'],
-   b:['Ce 24 décembre, le CAC 40 clôture exceptionnellement à 14 h 05 au lieu de 17 h 35. Wall Street ferme à 19 h, heure de Paris. Les 25 et 26 décembre, les Bourses européennes sont fermées. Elles reprennent le lundi 28 décembre.'],
-   y:'Pendant ces séances courtes, peu d\'investisseurs sont présents. Les mouvements de prix ont donc moins de signification qu\'en temps normal.',
-   w:['Rallye du Père Noël','la tendance historique des marchés à monter pendant les derniers jours de décembre et les premiers de janvier.']},
-  {id:'pce3',rub:'monde',r:'États-Unis · Inflation',th:'bank',h:'Inflation américaine : 3,8 %, plus que prévu',
-   ch:'L\'inflation sous-jacente atteint un plus haut en trois ans. La croissance, elle, reste forte.',
-   fig:['3,8 %','la hausse des prix PCE sur un an en novembre, contre 3,7 % attendus'],
-   b:['L\'indice des prix PCE, la mesure d\'inflation préférée de la Fed, a progressé de 3,8 % sur un an en novembre, un peu plus que les 3,7 % attendus. Hors alimentation et énergie, l\'inflation dite sous-jacente atteint 3,4 %, son plus haut depuis trois ans.',
-      'La croissance américaine reste solide : 4,3 % en rythme annualisé au troisième trimestre, selon l\'estimation finale.'],
-   y:'Une économie qui croît vite avec une inflation tenace pousse la Fed à garder des taux élevés, voire à les remonter. C\'est ce que les marchés craignent pour 2027.',
-   w:['Inflation sous-jacente','l\'inflation sans les prix les plus volatils (énergie, alimentation). Elle montre la tendance de fond.']},
-  {id:'petrole5',rub:'monde',r:'Énergie · Moyen-Orient',th:'globe',h:'Le pétrole recule : Trump écarte de nouvelles frappes immédiates',
-   ch:'Le WTI a perdu 3,6 % mercredi. Le Brent repasse sous 88 $.',
-   fig:['87,92 $','le baril de Brent jeudi matin'],
-   b:['Mercredi, le pétrole américain WTI a chuté de 3,64 %, à 81,27 $. Jeudi matin, le Brent recule encore de 0,6 %, à 87,92 $. Donald Trump a déclaré ne pas prévoir dans l\'immédiat de nouvelle action militaire contre l\'Iran.',
-      'Le Brent reste toutefois bien au-dessus de son niveau d\'environ 72 $ de fin février, avant le début de la guerre avec l\'Iran.'],
-   y:'Une simple déclaration politique peut faire baisser le pétrole de plusieurs pour cent : le marché anticipe les risques sur l\'offre bien avant qu\'ils ne se matérialisent.',
-   w:['Prime de risque géopolitique','la part du prix du pétrole qui s\'explique par la peur d\'une perturbation de l\'offre, et non par l\'offre et la demande actuelles.']},
-  {id:'taux10',rub:'monde',r:'États-Unis · Taux',th:'bank',h:'Le taux à 10 ans américain reste au-dessus de 5 %',
-   ch:'Une inflation tenace empêche les taux de redescendre.',
-   fig:['5,03 %','le taux à 10 ans de l\'État américain mercredi'],
-   b:['Le taux à 10 ans américain a fini mercredi à 5,03 %, selon Vista Partners, contre environ 4,98 % une semaine plus tôt, selon AP. Selon AP, les derniers chiffres d\'inflation restent bien au-dessus de l\'objectif de 2 % de la Fed.'],
-   y:'Au-dessus de 5 %, emprunter coûte cher aux ménages américains (crédits immobiliers) comme aux entreprises. C\'est un frein pour l\'économie et pour la Bourse.',
-   w:['Rendement','ce que rapporte une obligation chaque année, en pourcentage de son prix.']},
-  {id:'logement',rub:'monde',r:'États-Unis · Immobilier',th:'bank',h:'Ventes de logements neufs : plus bas depuis 2022',
-   ch:'Les taux élevés freinent les acheteurs.',
-   fig:['−11,1 %','de ventes de logements neufs en novembre aux États-Unis'],
-   b:['Les ventes de logements neufs ont chuté de 11,1 % en novembre, à un rythme annuel de 562 000, leur plus bas niveau depuis septembre 2022, selon Vista Partners.'],
-   y:'L\'immobilier est le secteur le plus sensible aux taux : un crédit plus cher décourage les acheteurs. C\'est souvent le premier à ralentir quand les taux montent.',
-   w:['Rythme annualisé','un chiffre mensuel multiplié pour donner ce qu\'il représenterait sur un an entier, pour comparer plus facilement.']},
-  {id:'luxe',rub:'entreprises',r:'Luxe',th:'bars',h:'Le luxe s\'attend à un Noël difficile',
-   ch:'Selon Jefferies, Hermès et LVMH connaîtront un fort ralentissement en fin d\'année.',
-   fig:['−44 %','environ, pour l\'action Hermès depuis janvier'],
-   b:['Selon la banque Jefferies, citée par MoneyVox, les ventes d\'Hermès ne progresseraient que de 1,6 % au quatrième trimestre, leur plus faible hausse depuis la pandémie. La mode et maroquinerie de LVMH reculerait de 7,5 %. En cause : la faible demande chinoise et le recul des achats des touristes asiatiques.',
-      'Depuis janvier, Hermès a perdu environ 44 %, LVMH 42 % et Kering 50 %. Pour 2027, Jefferies prévoit +3,6 % pour Hermès et des ventes stables chez Kering.'],
-   y:'Le luxe pèse très lourd dans le CAC 40. Quand les clients chinois achètent moins, c\'est toute la Bourse de Paris qui en souffre.',
-   w:['Maroquinerie','la fabrication d\'articles en cuir : sacs, portefeuilles, ceintures. C\'est l\'activité la plus rentable du luxe.']},
-  {id:'anthropic4',rub:'entreprises',r:'Tech · Bourse',th:'bars',h:'Anthropic rebondit de 10,9 %',
-   ch:'L\'action efface sa baisse de lundi, après des travaux sur la sécurité des cryptomonnaies.',
-   fig:['152,91 $','le cours d\'Anthropic à la clôture mercredi'],
-   b:['Mercredi, l\'action Anthropic a gagné environ 10,9 %, à 152,91 $, selon Vista Partners. Le site relie ce rebond, et celui du bitcoin mardi soir, à des recherches de l\'entreprise sur la protection des cryptomonnaies face à l\'informatique quantique.',
-      'Note de transparence : Anthropic est l\'entreprise qui développe Claude, l\'assistant qui rédige cette revue. L\'information est présentée comme n\'importe quelle autre actualité financière.'],
-   y:'Une action récemment entrée en Bourse, très suivie, peut faire des écarts de 10 % en une séance. Ce n\'est pas forcément le signe d\'un changement de fond.',
-   w:['Informatique quantique','des ordinateurs d\'un type nouveau qui pourraient un jour casser certains systèmes de chiffrement actuels.']},
-  {id:'krach1929',rub:'culture',r:'Culture et histoire',th:'book',h:'1929 : le Jeudi noir et la Grande Dépression',
-   ch:'Le krach le plus célèbre de l\'histoire a commencé un jeudi d\'octobre.',
-   fig:['−89 %','la chute du Dow Jones entre 1929 et 1932'],
-   b:['Dans les années 1920, l\'Amérique vit les « Années folles ». Beaucoup achètent des actions à crédit, avec seulement une petite partie de leur argent. Le Dow Jones culmine à 381 points le 3 septembre 1929.',
-      'Le jeudi 24 octobre 1929, la panique éclate : c\'est le Jeudi noir. Les banquiers tentent de soutenir le marché, en vain. Les 28 et 29 octobre, lundi et mardi noirs, la chute s\'accélère. Les investisseurs endettés doivent tout vendre.',
-      'La baisse dure trois ans : en juillet 1932, le Dow Jones tombe à 41 points, soit environ −89 %. Des milliers de banques font faillite et le chômage explose. Il faudra attendre 1954 pour que le Dow retrouve son sommet de 1929.'],
-   y:'Le Dow Jones est aujourd\'hui au-dessus de 50 000 points. En 1929, il avait mis 25 ans à se remettre. Acheter des actions à crédit multiplie les gains, mais aussi les pertes.',
-   w:['Achat sur marge','acheter des actions avec de l\'argent emprunté. Si les cours baissent, il faut rembourser quand même, ce qui peut forcer à vendre.']}
+  {id:'wallst5',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street finit le réveillon en hausse, tous les secteurs dans le vert',
+   ch:'Deuxième semaine de hausse d\'affilée : le rallye du Père Noël est lancé.',
+   fig:['7 431','points pour le S&P 500 à la clôture jeudi, +0,71 %'],
+   b:['Jeudi, lors d\'une séance écourtée, le S&P 500 a gagné 0,71 %, à 7 431 points, avec les 11 secteurs en hausse selon Le Private Banker. Le Dow Jones a pris 0,86 %, à 50 539 points, et le Nasdaq 0,7 %, à 25 194 points. Microsoft (+1,4 %) et Alphabet (+1,2 %) ont mené la tech.',
+      'C\'est la deuxième semaine de hausse d\'affilée. Selon AP, le S&P 500 n\'est plus qu\'à moins de 5 % de son record, après être tombé près de 12 % en dessous la semaine précédente. L\'indice de la peur, le VIX, a reculé d\'environ 5 %, vers 14,8.'],
+   y:'Le rebond a été rapide : en deux semaines, le S&P 500 a regagné une grande partie de sa chute. Cela montre qu\'il est très difficile de « sortir au bon moment » et de revenir au bon moment.',
+   w:['VIX','l\'indice qui mesure la nervosité attendue du marché américain. On l\'appelle « l\'indice de la peur ».']},
+  {id:'cac5',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 signe six hausses d\'affilée avant Noël',
+   ch:'+2,79 % sur la semaine. La Bourse de Paris ferme jusqu\'à lundi.',
+   fig:['+4,61 %','gagnés par le CAC 40 en six séances'],
+   b:['Jeudi, lors d\'une séance raccourcie, le CAC 40 a gagné 0,32 %, à 8 382 points. C\'est sa sixième hausse d\'affilée, pour un gain cumulé de 4,61 %, selon Boursorama. Sur la semaine, il progresse de 2,79 %. Londres a pris 0,36 %.',
+      'Renault a gagné 1,68 %, dans le sillage de Nissan à Tokyo. La Bourse de Paris est fermée vendredi 25 et rouvre lundi 28 décembre.'],
+   y:'Six hausses d\'affilée, c\'est rare. Mais avec des volumes faibles avant les fêtes, ces mouvements sont à prendre avec recul.',
+   w:['Séance raccourcie','une séance de Bourse qui ferme plus tôt que d\'habitude, souvent la veille d\'un jour férié.']},
+  {id:'bitcoin4',rub:'marches-r',r:'Crypto et or',th:'up',h:'Le bitcoin rebondit de 4 %, l\'or remonte aussi',
+   ch:'Le bitcoin approche 48 800 $, mais reste divisé par deux depuis janvier.',
+   fig:['≈ 48 800 $','le bitcoin jeudi, +4 %'],
+   b:['Jeudi, le bitcoin a gagné plus de 4 %, vers 48 800 $, selon Le Private Banker. Il reste en baisse de près de 50 % sur l\'année. L\'or a progressé d\'environ 0,9 %, vers 3 650 $ l\'once.'],
+   y:'Un rebond de 4 % en un jour semble énorme pour une action, mais il est banal pour le bitcoin. C\'est la marque d\'un actif très volatil.',
+   w:['Once','l\'unité de mesure de l\'or : environ 31,1 grammes.']},
+  {id:'puces4',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Trump va signer la loi sur les puces, Pékin proteste',
+   ch:'La trêve commerciale tient, mais la bataille technologique continue.',
+   fig:['juil. 2027','la nouvelle fin de la trêve commerciale entre Washington et Pékin'],
+   b:['Selon AP, Donald Trump a dit qu\'il signerait la loi qui renforce les restrictions d\'accès de la Chine aux technologies avancées de puces. Pékin juge ses intérêts « gravement atteints » par ce texte, selon l\'AFP, et pourrait riposter.',
+      'Cela n\'empêche pas la trêve commerciale d\'être prolongée jusqu\'en juillet 2027. Jeudi, les producteurs de terres rares comme MP Materials ont d\'abord reculé sur cette prolongation, avant de regagner une partie du terrain.'],
+   y:'On peut faire la paix sur les droits de douane et continuer la guerre sur la technologie. C\'est le nouveau visage de la rivalité entre les deux premières économies du monde.',
+   w:['Guerre technologique','une rivalité où les États limitent l\'accès de leurs concurrents aux technologies clés, comme les puces ou l\'IA.']},
+  {id:'inflatokyo',rub:'monde',r:'Japon · Inflation',th:'bank',h:'Tokyo : l\'inflation au plus haut depuis un an et demi',
+   ch:'Les prix de la capitale japonaise accélèrent, la Banque du Japon pourrait devoir agir encore.',
+   fig:['3,1 %','l\'inflation sous-jacente à Tokyo en décembre'],
+   b:['L\'inflation sous-jacente à Tokyo a atteint 3,1 % en décembre, son rythme le plus rapide depuis environ un an et demi, un peu sous les 3,2 % attendus. Elle dépasse l\'objectif de 2 % de la Banque du Japon pour le quatrième mois d\'affilée, selon Kaohoon.',
+      'Le Nikkei recule de 0,6 %, à 60 247 points, dans une Asie très calme : Séoul et Hong Kong sont fermés pour Noël.'],
+   y:'Les prix à Tokyo sont publiés avant ceux du Japon entier : ils servent d\'indicateur avancé. Une Banque du Japon qui vient de monter son taux à 1,5 % les regarde de près.',
+   w:['Indicateur avancé','une statistique qui donne une idée de l\'évolution future d\'une autre, publiée plus tard.']},
+  {id:'petrole6',rub:'monde',r:'Énergie',th:'globe',h:'Le pétrole se calme sous 89 $',
+   ch:'Trump écarte des frappes immédiates contre l\'Iran, mais le baril reste cher.',
+   fig:['72 $','environ, le prix du Brent avant les frappes contre l\'Iran en février'],
+   b:['Vendredi matin, le Brent recule de 0,3 %, à 88,22 $. Le WTI a terminé jeudi à 80,23 $, selon AP. Donald Trump a dit ne pas prévoir de frappes immédiates contre l\'Iran.',
+      'Le baril reste bien au-dessus de son niveau d\'environ 72 $ d\'avant les attaques américaines et israéliennes contre l\'Iran, en février.'],
+   y:'Depuis février, le pétrole a pris plus de 20 % : c\'est l\'une des grandes raisons pour lesquelles l\'inflation reste forte en 2026.',
+   w:['Baril','l\'unité de mesure du pétrole : environ 159 litres.']},
+  {id:'taux10b',rub:'monde',r:'États-Unis · Taux',th:'bank',h:'Le taux à 10 ans reste collé à 5 %',
+   ch:'Les marchés obligataires ne croient pas encore à une baisse de l\'inflation.',
+   fig:['5,03 %','le taux à 10 ans américain jeudi'],
+   b:['Le taux à 10 ans de l\'État américain est resté stable, vers 5,03 %, selon AP et Le Private Banker. L\'inflation PCE de novembre, à 3,8 %, a renforcé l\'idée que la Fed pourrait remonter ses taux en 2027.'],
+   y:'Les actions montent, mais les taux restent hauts : c\'est un équilibre fragile. Une mauvaise surprise sur l\'inflation pourrait le rompre.',
+   w:['Marché obligataire','le marché où s\'échangent les obligations, c\'est-à-dire les dettes des États et des entreprises.']},
+  {id:'treve3',rub:'monde',r:'Commerce mondial',th:'globe',h:'Ce que change la prolongation de la trêve commerciale',
+   ch:'Six mois de répit pour les entreprises qui commercent entre les États-Unis et la Chine.',
+   fig:['6 mois','de prolongation de la trêve'],
+   b:['Annoncée mercredi par le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer, puis confirmée par Pékin, la trêve est prolongée de six mois, jusqu\'en juillet 2027. Les surtaxes existantes restent en place, mais aucune nouvelle hausse n\'est prévue pendant ce temps.'],
+   y:'Les entreprises détestent l\'incertitude. Six mois de visibilité leur permettent de planifier leurs achats, leurs prix et leurs investissements.',
+   w:['Droits de douane','une taxe payée sur les produits importés. Elle renchérit les produits étrangers.']},
+  {id:'nissan',rub:'entreprises',r:'Automobile',th:'bars',h:'Nissan s\'envole de 12,75 % sur une rumeur avec Toyota',
+   ch:'Des informations de presse évoquent une coopération dans l\'hybride, non confirmées.',
+   fig:['+12,75 %','pour Nissan à Tokyo jeudi'],
+   b:['Jeudi, Nissan a bondi de 12,75 % à Tokyo après des informations de presse, non confirmées, sur une coopération avec Toyota dans les moteurs hybrides, selon l\'AFP. Renault, son partenaire historique, a gagné 1,68 % à Paris.'],
+   y:'Une rumeur peut faire bondir une action, mais si elle n\'est pas confirmée, la baisse peut être tout aussi rapide. Prudence avec les informations « selon la presse ».',
+   w:['Moteur hybride','un moteur qui combine essence et électricité pour consommer moins de carburant.']},
+  {id:'imperial',rub:'entreprises',r:'Fusions-acquisitions',th:'bars',h:'Imperial Brands accepte une offre géante d\'Altria et Japan Tobacco',
+   ch:'Le cigarettier britannique serait valorisé environ 30 milliards de livres.',
+   fig:['30,2 Md£','la valorisation d\'Imperial Brands dans l\'offre'],
+   b:['Imperial Brands a gagné 4,87 % à Londres après avoir donné son feu vert de principe à l\'offre d\'Altria et de Japan Tobacco, qui le valorise environ 30,2 milliards de livres, selon Boursorama. À Paris, EssilorLuxottica a annoncé le rachat du canadien Vision New Look et Michelin celui du danois IMPREG Group. Abivax a pris 3,03 % après le dépôt d\'une demande d\'autorisation aux États-Unis pour son médicament obéfazimod.'],
+   y:'La fin d\'année est souvent riche en rachats : les entreprises bouclent leurs opérations avant la clôture des comptes.',
+   w:['Fusion-acquisition','le rapprochement de deux entreprises, ou le rachat de l\'une par l\'autre.']},
+  {id:'lehman',rub:'culture',r:'Culture et histoire',th:'book',h:'2008 : la faillite de Lehman Brothers et la crise des subprimes',
+   ch:'Comment des crédits immobiliers risqués ont fait trembler tout le système financier mondial.',
+   fig:['15 sept.','2008 : Lehman Brothers dépose le bilan'],
+   b:['Au début des années 2000, les banques américaines prêtent massivement à des ménages peu solvables pour acheter leur maison : ce sont les crédits « subprimes ». Ces prêts sont découpés, mélangés et revendus partout dans le monde sous forme de produits financiers complexes.',
+      'En 2006 et 2007, les prix de l\'immobilier baissent et les ménages ne peuvent plus rembourser. Les produits liés aux subprimes perdent leur valeur. Le 15 septembre 2008, la banque d\'affaires Lehman Brothers, fondée en 1850, fait faillite : c\'est la plus grande faillite de l\'histoire des États-Unis.',
+      'La panique gagne le monde entier. En octobre 2008, le Congrès américain vote un plan de sauvetage de 700 milliards de dollars. Les banques centrales baissent leurs taux presque à zéro. Le monde entre dans la pire récession depuis les années 1930.'],
+   y:'La crise de 2008 a montré qu\'un problème local (l\'immobilier américain) peut devenir mondial quand les risques sont dispersés partout sans que personne ne sache vraiment où ils sont.',
+   w:['Subprime','un crédit accordé à un emprunteur jugé peu fiable, avec un taux plus élevé. Ces prêts sont au cœur de la crise de 2008.']}
 ];
-const UNE=['treve2','wallst4','pce3','cac4','krach1929','petrole5','luxe','noel','anthropic4','asie3','taux10','logement'];
-const ESSENTIEL=['Les États-Unis et la Chine prolongent leur trêve commerciale jusqu\'au 10 juillet.','Le Dow Jones repasse au-dessus de 50 000 points ; le CAC 40 monte pour la cinquième séance d\'affilée.','Inflation PCE à 3,8 % en novembre, plus que prévu. Bourses écourtées aujourd\'hui, fermées demain.'];
-const FIGDAY=['50 106','Les points du Dow Jones à la clôture mercredi : il repasse au-dessus de 50 000, un cap franchi pour la première fois le 6 février.'];
+const UNE=['wallst5','puces4','cac5','lehman','inflatokyo','petrole6','nissan','imperial','bitcoin4','taux10b','treve3'];
+const ESSENTIEL=['Joyeux Noël : Wall Street et Paris sont fermées aujourd\'hui, après une deuxième semaine de hausse.','Le CAC 40 aligne six hausses d\'affilée (+2,79 % sur la semaine), le S&P 500 finit à 7 431.','Trump promet de signer la loi sur les puces, Pékin proteste. À Tokyo, l\'inflation atteint 3,1 %.'];
+const FIGDAY=['+2,79 %','La hausse du CAC 40 sur la semaine de Noël, après six séances de hausse d\'affilée.'];
 const AGENDA=[
-  ['9 h','Ouverture de la Bourse de Paris','Séance courte'],
-  ['14 h 05','Clôture exceptionnelle de la Bourse de Paris','Au lieu de 17 h 35'],
-  ['19 h','Clôture anticipée de Wall Street','Heure de Paris'],
-  ['25-26 déc.','Bourses européennes fermées','Wall Street fermée le 25'],
-  ['Lun. 28','Reprise des marchés européens','']
+  ['Aujourd\'hui','Noël : Bourses européennes et américaines fermées','Tokyo et Shanghai ouverts'],
+  ['Lun. 28','Reprise de Paris et de Wall Street','Dernière semaine de l\'année'],
+  ['10 juil.','Fin de la trêve commerciale prolongée','Entre les États-Unis et la Chine']
 ];
-const LESSON={t:'Inflation totale et inflation sous-jacente',steps:[
-  ['L\'inflation totale','C\'est la hausse de tous les prix sur un an. Elle inclut l\'énergie et l\'alimentation, qui varient beaucoup.'],
-  ['L\'inflation sous-jacente','On retire l\'énergie et l\'alimentation pour voir la tendance de fond. Aux États-Unis, elle est à 3,4 %.'],
-  ['L\'objectif des banques centrales','La Fed et la BCE visent 2 % par an. Au-dessus, elles ont tendance à monter leurs taux.'],
-  ['Pourquoi la sous-jacente compte','Une hausse du pétrole peut se retourner vite. Si la sous-jacente monte, l\'inflation s\'installe partout.']],
-  chart:{t:'Inflation sur un an, novembre 2026',max:4,rows:[['États-Unis','PCE totale',3.8,'3,8 %',1],['États-Unis','PCE sous-jacente',3.4,'3,4 %'],['Zone euro','inflation totale',3.7,'3,7 %'],['Objectif','Fed et BCE',2,'2 %']],note:'Sources : Vista Partners (PCE), Sud Radio (zone euro). L\'objectif de 2 % est celui de la Fed et de la BCE.'}};
+const LESSON={t:'Le VIX, l\'indice de la peur',steps:[
+  ['Ce qu\'il mesure','Le VIX estime l\'ampleur des variations que le marché attend sur le S&P 500 dans les 30 prochains jours.'],
+  ['Comment il se calcule','À partir du prix des options : quand les investisseurs paient cher pour se protéger, le VIX monte.'],
+  ['Comment le lire','Sous 15, le marché est calme. Au-dessus de 30, il est nerveux. Au-dessus de 50, c\'est la panique.'],
+  ['Ce qu\'il ne dit pas','Le VIX ne prédit pas la direction du marché, seulement l\'agitation attendue.']],
+  chart:{t:'Le VIX à différents moments',max:90,rows:[['Nov. 2008','crise financière',80.9,'≈ 81'],['Mars 2020','Covid, record de clôture',82.7,'≈ 83'],['Déc. 2026','jeudi',14.8,'≈ 14,8',1]],note:'Sources : Cboe (historique), Le Private Banker pour décembre 2026. Valeurs de clôture arrondies.'}};
 const GLOSS=[
-  ['Inflation sous-jacente','L\'inflation sans l\'énergie ni l\'alimentation, pour voir la tendance de fond.'],
-  ['Trêve commerciale','Un accord temporaire pour ne pas augmenter les droits de douane.'],
-  ['Achat sur marge','Acheter des actions avec de l\'argent emprunté.'],
-  ['Prime de risque géopolitique','La part d\'un prix due à la peur d\'un conflit.'],
-  ['Rallye du Père Noël','La tendance des marchés à monter en fin d\'année.']
+  ['VIX','L\'indice de la volatilité attendue du S&P 500, surnommé « indice de la peur ».'],
+  ['Subprime','Un crédit immobilier accordé à un emprunteur peu solvable.'],
+  ['Indicateur avancé','Une statistique qui annonce l\'évolution d\'une autre.'],
+  ['Fusion-acquisition','Le rapprochement ou le rachat d\'entreprises.'],
+  ['Séance raccourcie','Une séance de Bourse qui ferme plus tôt, souvent avant un jour férié.']
 ];
 const QUIZ=[
-  {q:'Jusqu\'à quand la trêve commerciale entre les États-Unis et la Chine est-elle prolongée ?',o:['Le 10 janvier','Le 10 juillet','Le 31 décembre 2027'],a:1,e:'Six mois de plus que prévu, jusqu\'au 10 juillet.'},
-  {q:'Quel indice américain a fini mercredi au-dessus de 50 000 points ?',o:['Le Nasdaq','Le Dow Jones','Le Nikkei'],a:1,e:'Le Dow Jones a fini mercredi à 50 106 points. Il avait franchi ce cap pour la première fois le 6 février 2026.'},
-  {q:'Que retire-t-on pour calculer l\'inflation sous-jacente ?',o:['Les loyers','L\'énergie et l\'alimentation','Les impôts'],a:1,e:'Ces prix varient beaucoup ; sans eux, on voit mieux la tendance de fond.'},
-  {q:'Comment appelle-t-on le 24 octobre 1929 ?',o:['Le Jeudi noir','Le Lundi rouge','Le Vendredi saint'],a:0,e:'C\'est le début du krach qui a mené à la Grande Dépression.'},
-  {q:'Pourquoi le luxe inquiète-t-il, selon Jefferies ?',o:['La faible demande chinoise','Une grève des usines','Une hausse de l\'euro'],a:0,e:'La demande chinoise et les achats des touristes asiatiques reculent.'}
+  {q:'Combien de séances de hausse d\'affilée le CAC 40 a-t-il enchaînées avant Noël ?',o:['Trois','Six','Dix'],a:1,e:'Six séances, pour un gain cumulé de 4,61 %.'},
+  {q:'Que mesure le VIX ?',o:['Le prix du pétrole','La nervosité attendue du marché américain','Le nombre d\'actions échangées'],a:1,e:'On l\'appelle « l\'indice de la peur ». Jeudi, il était vers 14,8, un niveau calme.'},
+  {q:'Quelle banque a fait faillite le 15 septembre 2008 ?',o:['Goldman Sachs','Lehman Brothers','JPMorgan'],a:1,e:'C\'est la plus grande faillite de l\'histoire des États-Unis.'},
+  {q:'Pourquoi Nissan a-t-il bondi de 12,75 % ?',o:['Une rumeur de coopération avec Toyota','Des résultats record','Une baisse des taux au Japon'],a:0,e:'Des informations de presse, non confirmées, évoquent une coopération dans l\'hybride.'},
+  {q:'Quel est l\'objectif d\'inflation de la Banque du Japon ?',o:['0 %','2 %','5 %'],a:1,e:'À Tokyo, l\'inflation sous-jacente (3,1 %) le dépasse pour le quatrième mois d\'affilée.'}
 ];
 const ARCHIVES=[
+  ['25 déc. 2026','Noël en Bourse : le S&P 500 à 7 431, six hausses pour le CAC 40, l\'inflation à Tokyo, la faillite de Lehman Brothers'],
   ['24 déc. 2026','La trêve États-Unis–Chine prolongée, le Dow à 50 000, l\'inflation à 3,8 %, le krach de 1929'],
   ['23 déc. 2026','La loi anti-Chine sur les puces passe, Nvidia chute, le CAC 40 vers 8 300, la naissance de la Fed en 1913'],
   ['22 déc. 2026','La loi américaine sur les puces, le S&P 500 à 7 349, Vinci et le budget, le Noël noir de 2018'],
@@ -357,12 +348,11 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['AP via WSLS, l\'Asie et la trêve commerciale','https://www.wsls.com/business/2026/12/24/asian-shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks/'],
-  ['Bloomberg, le Dow franchit 50 000 pour la première fois (6 février 2026)','https://www.bloomberg.com/news/articles/2026-02-06/dow-jones-industrial-average-rises-past-50-000-for-first-time'],
-  ['Vista Partners, Wall Street et l\'inflation PCE','https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/'],
-  ['MoneyVox, le journal de la Bourse du 23 décembre','https://www.moneyvox.fr/bourse/actualites/111883/belle-hausse-du-cac-40-le-luxe-inquiete-le-journal-de-la-bourse-du-mercredi-23-decembre-2026'],
-  ['Ad-hoc-news, clôture du CAC 40','https://www.ad-hoc-news.de/boerse/news/marktberichte/cac-40-closes-1-07-prozent-higher-at-8-355-68-on-wednesday/70698259'],
-  ['Sud Radio, inflation en zone euro','https://www.sudradio.fr/sud-radio/choc-petrolier-intelligence-artificielle-et-cybersecurite-quels-sont-les-grands-enseignements-economiques-de-2026']
+  ['AP via News4Jax, l\'Asie à Noël','https://www.news4jax.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/'],
+  ['Le Private Banker, la clôture de Wall Street le 24 décembre','https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/'],
+  ['Boursorama, six séances de hausse pour le CAC 40','https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27'],
+  ['Bourse Direct (AFP), la séance écourtée à Paris','https://www.boursedirect.fr/fr/actualites/categorie/economie/la-bourse-de-paris-en-hausse-pour-une-seance-ecourtee-afp-ffdd2c432aec44446e4b1739e3996257b58defc2'],
+  ['Kaohoon, l\'inflation à Tokyo','https://www.kaohooninternational.com/markets/597173']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
