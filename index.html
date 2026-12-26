@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Ven. 25 déc.</div>
+      <div class="d" id="dt">Sam. 26 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,131 +213,141 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-25';
-const EDITION_LABEL='Vendredi 25 décembre 2026';
+const EDITION='2026-12-26';
+const EDITION_LABEL='Samedi 26 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 431',c:'+0,71 %',u:1,w:'Deuxième semaine de hausse d\'affilée. Wall Street est fermée aujourd\'hui.'},
-  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 382',c:'+0,32 %',u:1,w:'Sixième hausse d\'affilée et +2,79 % sur la semaine. Paris rouvre lundi.'},
-  {f:'Japon · vendredi, en séance',nm:'Nikkei 225',v:'60 247',c:'−0,6 %',u:0,w:'Tokyo est ouvert à Noël. L\'inflation de la capitale accélère à 3,1 %.'}
+  {f:'États-Unis · semaine',nm:'S&P 500',v:'7 431',c:'+1,8 %',u:1,w:'Deuxième semaine de hausse d\'affilée (calcul sur les clôtures du 18 et du 24 décembre).'},
+  {f:'France · semaine',nm:'CAC 40',v:'8 382',c:'+2,79 %',u:1,w:'Six séances de hausse d\'affilée avant Noël. Reprise lundi 28.'},
+  {f:'Japon · semaine',nm:'Nikkei 225',v:'60 245',c:'−0,39 %',u:0,w:'Léger repli sur la semaine, pénalisé par les valeurs des puces.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Clôture jeudi',v:'25 194',c:'+0,7 %',u:1},
-  {n:'Dow Jones',s:'Clôture jeudi',v:'50 539',c:'+0,86 %',u:1},
-  {n:'Shanghai',s:'Vendredi, en séance',v:'3 569',c:'−0,4 %',u:0},
-  {n:'Pétrole Brent',s:'Vendredi matin',v:'88,22 $',c:'−0,3 %',u:0},
-  {n:'Or',s:'Clôture jeudi',v:'≈ 3 650 $',c:'+0,9 %',u:1},
-  {n:'VIX (indice de la peur)',s:'Clôture jeudi',v:'≈ 14,8',c:'−5 %',u:0},
-  {n:'Euro / dollar',s:'Vendredi matin',v:'1,070',c:'0 %',u:1},
-  {n:'Dollar / yen',s:'Vendredi matin',v:'161,9',c:'≈ 0 %',u:0},
+  {n:'Nasdaq',s:'Sur la semaine',v:'25 194',c:'+1,2 %',u:1},
+  {n:'Dow Jones',s:'Sur la semaine',v:'50 539',c:'+1,9 %',u:1},
+  {n:'Topix (Japon)',s:'Sur la semaine',v:'3 911',c:'+1,73 %',u:1},
+  {n:'Shenzhen (Chine)',s:'Sur la semaine, plus forte baisse en Asie',v:'10 310',c:'−3,85 %',u:0},
+  {n:'Pétrole Brent',s:'Sur la semaine',v:'88,22 $',c:'−2,0 %',u:0},
+  {n:'Taux à 10 ans américain',s:'Fin de semaine',v:'5,03 %',c:'stable',u:1},
+  {n:'Or',s:'Jeudi',v:'≈ 3 650 $',c:'+0,9 %',u:1},
+  {n:'Dollar / yen',s:'Vendredi',v:'161,9',c:'≈ 0 %',u:0},
   {n:'Bitcoin',s:'Jeudi, encore −50 % sur l\'année',v:'≈ 48 800 $',c:'+4 %',u:1}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'wallst5',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street finit le réveillon en hausse, tous les secteurs dans le vert',
-   ch:'Deuxième semaine de hausse d\'affilée : le rallye du Père Noël est lancé.',
-   fig:['7 431','points pour le S&P 500 à la clôture jeudi, +0,71 %'],
-   b:['Jeudi, lors d\'une séance écourtée, le S&P 500 a gagné 0,71 %, à 7 431 points, avec les 11 secteurs en hausse selon Le Private Banker. Le Dow Jones a pris 0,86 %, à 50 539 points, et le Nasdaq 0,7 %, à 25 194 points. Microsoft (+1,4 %) et Alphabet (+1,2 %) ont mené la tech.',
-      'C\'est la deuxième semaine de hausse d\'affilée. Selon AP, le S&P 500 n\'est plus qu\'à moins de 5 % de son record, après être tombé près de 12 % en dessous la semaine précédente. L\'indice de la peur, le VIX, a reculé d\'environ 5 %, vers 14,8.'],
-   y:'Le rebond a été rapide : en deux semaines, le S&P 500 a regagné une grande partie de sa chute. Cela montre qu\'il est très difficile de « sortir au bon moment » et de revenir au bon moment.',
-   w:['VIX','l\'indice qui mesure la nervosité attendue du marché américain. On l\'appelle « l\'indice de la peur ».']},
-  {id:'cac5',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 signe six hausses d\'affilée avant Noël',
-   ch:'+2,79 % sur la semaine. La Bourse de Paris ferme jusqu\'à lundi.',
-   fig:['+4,61 %','gagnés par le CAC 40 en six séances'],
-   b:['Jeudi, lors d\'une séance raccourcie, le CAC 40 a gagné 0,32 %, à 8 382 points. C\'est sa sixième hausse d\'affilée, pour un gain cumulé de 4,61 %, selon Boursorama. Sur la semaine, il progresse de 2,79 %. Londres a pris 0,36 %.',
-      'Renault a gagné 1,68 %, dans le sillage de Nissan à Tokyo. La Bourse de Paris est fermée vendredi 25 et rouvre lundi 28 décembre.'],
-   y:'Six hausses d\'affilée, c\'est rare. Mais avec des volumes faibles avant les fêtes, ces mouvements sont à prendre avec recul.',
-   w:['Séance raccourcie','une séance de Bourse qui ferme plus tôt que d\'habitude, souvent la veille d\'un jour férié.']},
-  {id:'bitcoin4',rub:'marches-r',r:'Crypto et or',th:'up',h:'Le bitcoin rebondit de 4 %, l\'or remonte aussi',
-   ch:'Le bitcoin approche 48 800 $, mais reste divisé par deux depuis janvier.',
-   fig:['≈ 48 800 $','le bitcoin jeudi, +4 %'],
-   b:['Jeudi, le bitcoin a gagné plus de 4 %, vers 48 800 $, selon Le Private Banker. Il reste en baisse de près de 50 % sur l\'année. L\'or a progressé d\'environ 0,9 %, vers 3 650 $ l\'once.'],
-   y:'Un rebond de 4 % en un jour semble énorme pour une action, mais il est banal pour le bitcoin. C\'est la marque d\'un actif très volatil.',
-   w:['Once','l\'unité de mesure de l\'or : environ 31,1 grammes.']},
-  {id:'puces4',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Trump va signer la loi sur les puces, Pékin proteste',
-   ch:'La trêve commerciale tient, mais la bataille technologique continue.',
-   fig:['juil. 2027','la nouvelle fin de la trêve commerciale entre Washington et Pékin'],
-   b:['Selon AP, Donald Trump a dit qu\'il signerait la loi qui renforce les restrictions d\'accès de la Chine aux technologies avancées de puces. Pékin juge ses intérêts « gravement atteints » par ce texte, selon l\'AFP, et pourrait riposter.',
-      'Cela n\'empêche pas la trêve commerciale d\'être prolongée jusqu\'en juillet 2027. Jeudi, les producteurs de terres rares comme MP Materials ont d\'abord reculé sur cette prolongation, avant de regagner une partie du terrain.'],
-   y:'On peut faire la paix sur les droits de douane et continuer la guerre sur la technologie. C\'est le nouveau visage de la rivalité entre les deux premières économies du monde.',
-   w:['Guerre technologique','une rivalité où les États limitent l\'accès de leurs concurrents aux technologies clés, comme les puces ou l\'IA.']},
-  {id:'inflatokyo',rub:'monde',r:'Japon · Inflation',th:'bank',h:'Tokyo : l\'inflation au plus haut depuis un an et demi',
-   ch:'Les prix de la capitale japonaise accélèrent, la Banque du Japon pourrait devoir agir encore.',
-   fig:['3,1 %','l\'inflation sous-jacente à Tokyo en décembre'],
-   b:['L\'inflation sous-jacente à Tokyo a atteint 3,1 % en décembre, son rythme le plus rapide depuis environ un an et demi, un peu sous les 3,2 % attendus. Elle dépasse l\'objectif de 2 % de la Banque du Japon pour le quatrième mois d\'affilée, selon Kaohoon.',
-      'Le Nikkei recule de 0,6 %, à 60 247 points, dans une Asie très calme : Séoul et Hong Kong sont fermés pour Noël.'],
-   y:'Les prix à Tokyo sont publiés avant ceux du Japon entier : ils servent d\'indicateur avancé. Une Banque du Japon qui vient de monter son taux à 1,5 % les regarde de près.',
-   w:['Indicateur avancé','une statistique qui donne une idée de l\'évolution future d\'une autre, publiée plus tard.']},
-  {id:'petrole6',rub:'monde',r:'Énergie',th:'globe',h:'Le pétrole se calme sous 89 $',
-   ch:'Trump écarte des frappes immédiates contre l\'Iran, mais le baril reste cher.',
-   fig:['72 $','environ, le prix du Brent avant les frappes contre l\'Iran en février'],
-   b:['Vendredi matin, le Brent recule de 0,3 %, à 88,22 $. Le WTI a terminé jeudi à 80,23 $, selon AP. Donald Trump a dit ne pas prévoir de frappes immédiates contre l\'Iran.',
-      'Le baril reste bien au-dessus de son niveau d\'environ 72 $ d\'avant les attaques américaines et israéliennes contre l\'Iran, en février.'],
-   y:'Depuis février, le pétrole a pris plus de 20 % : c\'est l\'une des grandes raisons pour lesquelles l\'inflation reste forte en 2026.',
-   w:['Baril','l\'unité de mesure du pétrole : environ 159 litres.']},
-  {id:'taux10b',rub:'monde',r:'États-Unis · Taux',th:'bank',h:'Le taux à 10 ans reste collé à 5 %',
-   ch:'Les marchés obligataires ne croient pas encore à une baisse de l\'inflation.',
-   fig:['5,03 %','le taux à 10 ans américain jeudi'],
-   b:['Le taux à 10 ans de l\'État américain est resté stable, vers 5,03 %, selon AP et Le Private Banker. L\'inflation PCE de novembre, à 3,8 %, a renforcé l\'idée que la Fed pourrait remonter ses taux en 2027.'],
-   y:'Les actions montent, mais les taux restent hauts : c\'est un équilibre fragile. Une mauvaise surprise sur l\'inflation pourrait le rompre.',
-   w:['Marché obligataire','le marché où s\'échangent les obligations, c\'est-à-dire les dettes des États et des entreprises.']},
-  {id:'treve3',rub:'monde',r:'Commerce mondial',th:'globe',h:'Ce que change la prolongation de la trêve commerciale',
-   ch:'Six mois de répit pour les entreprises qui commercent entre les États-Unis et la Chine.',
-   fig:['6 mois','de prolongation de la trêve'],
-   b:['Annoncée mercredi par le secrétaire au Trésor Scott Bessent et le représentant au Commerce Jamieson Greer, puis confirmée par Pékin, la trêve est prolongée de six mois, jusqu\'en juillet 2027. Les surtaxes existantes restent en place, mais aucune nouvelle hausse n\'est prévue pendant ce temps.'],
-   y:'Les entreprises détestent l\'incertitude. Six mois de visibilité leur permettent de planifier leurs achats, leurs prix et leurs investissements.',
-   w:['Droits de douane','une taxe payée sur les produits importés. Elle renchérit les produits étrangers.']},
-  {id:'nissan',rub:'entreprises',r:'Automobile',th:'bars',h:'Nissan s\'envole de 12,75 % sur une rumeur avec Toyota',
-   ch:'Des informations de presse évoquent une coopération dans l\'hybride, non confirmées.',
-   fig:['+12,75 %','pour Nissan à Tokyo jeudi'],
-   b:['Jeudi, Nissan a bondi de 12,75 % à Tokyo après des informations de presse, non confirmées, sur une coopération avec Toyota dans les moteurs hybrides, selon l\'AFP. Renault, son partenaire historique, a gagné 1,68 % à Paris.'],
-   y:'Une rumeur peut faire bondir une action, mais si elle n\'est pas confirmée, la baisse peut être tout aussi rapide. Prudence avec les informations « selon la presse ».',
-   w:['Moteur hybride','un moteur qui combine essence et électricité pour consommer moins de carburant.']},
-  {id:'imperial',rub:'entreprises',r:'Fusions-acquisitions',th:'bars',h:'Imperial Brands accepte une offre géante d\'Altria et Japan Tobacco',
-   ch:'Le cigarettier britannique serait valorisé environ 30 milliards de livres.',
-   fig:['30,2 Md£','la valorisation d\'Imperial Brands dans l\'offre'],
-   b:['Imperial Brands a gagné 4,87 % à Londres après avoir donné son feu vert de principe à l\'offre d\'Altria et de Japan Tobacco, qui le valorise environ 30,2 milliards de livres, selon Boursorama. À Paris, EssilorLuxottica a annoncé le rachat du canadien Vision New Look et Michelin celui du danois IMPREG Group. Abivax a pris 3,03 % après le dépôt d\'une demande d\'autorisation aux États-Unis pour son médicament obéfazimod.'],
-   y:'La fin d\'année est souvent riche en rachats : les entreprises bouclent leurs opérations avant la clôture des comptes.',
-   w:['Fusion-acquisition','le rapprochement de deux entreprises, ou le rachat de l\'une par l\'autre.']},
-  {id:'lehman',rub:'culture',r:'Culture et histoire',th:'book',h:'2008 : la faillite de Lehman Brothers et la crise des subprimes',
-   ch:'Comment des crédits immobiliers risqués ont fait trembler tout le système financier mondial.',
-   fig:['15 sept.','2008 : Lehman Brothers dépose le bilan'],
-   b:['Au début des années 2000, les banques américaines prêtent massivement à des ménages peu solvables pour acheter leur maison : ce sont les crédits « subprimes ». Ces prêts sont découpés, mélangés et revendus partout dans le monde sous forme de produits financiers complexes.',
-      'En 2006 et 2007, les prix de l\'immobilier baissent et les ménages ne peuvent plus rembourser. Les produits liés aux subprimes perdent leur valeur. Le 15 septembre 2008, la banque d\'affaires Lehman Brothers, fondée en 1850, fait faillite : c\'est la plus grande faillite de l\'histoire des États-Unis.',
-      'La panique gagne le monde entier. En octobre 2008, le Congrès américain vote un plan de sauvetage de 700 milliards de dollars. Les banques centrales baissent leurs taux presque à zéro. Le monde entre dans la pire récession depuis les années 1930.'],
-   y:'La crise de 2008 a montré qu\'un problème local (l\'immobilier américain) peut devenir mondial quand les risques sont dispersés partout sans que personne ne sache vraiment où ils sont.',
-   w:['Subprime','un crédit accordé à un emprunteur jugé peu fiable, avec un taux plus élevé. Ces prêts sont au cœur de la crise de 2008.']}
+  {id:'puces5',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces : ce que contient la loi que Trump va signer',
+   ch:'Traçage des puces, amendes quadruplées, alliés mis sous pression : le texte inquiète jusqu\'au Japon et aux Pays-Bas.',
+   fig:['1,2 M$','l\'amende maximale prévue, contre 300 000 $ aujourd\'hui'],
+   b:['Le jour de Noël, Donald Trump a confirmé qu\'il signerait l\'Export Controls Modernisation Act : « C\'est une loi qui peut causer beaucoup de problèmes, mais je vais la signer. » Il a jusqu\'au 1er janvier pour la valider ou y opposer son veto. Le texte a été adopté à l\'unanimité par le Sénat puis la Chambre.',
+      'Selon Al Jazeera, les fabricants devront équiper leurs puces les plus avancées d\'un système de traçage et vérifier régulièrement où elles se trouvent. Les amendes passent de 300 000 $ à 1,2 million de dollars. Les fabricants d\'équipements étrangers devront aussi s\'aligner.',
+      'Le Japon et les Pays-Bas, où sont installés Tokyo Electron et ASML, ont critiqué le texte. Pékin promet des « contre-mesures résolues ».'],
+   y:'Cette loi touche aussi les alliés des États-Unis. Les fabricants de machines à puces européens et japonais pourraient perdre une partie de leurs ventes en Chine.',
+   w:['Extraterritorialité','quand une loi d\'un pays s\'applique aussi à des entreprises étrangères, hors de ses frontières.']},
+  {id:'semaine-us',rub:'marches-r',r:'Récap · Wall Street',th:'up',h:'Wall Street : une semaine de Noël en hausse, malgré les puces',
+   ch:'Le S&P 500 gagne environ 1,8 % et se rapproche de son record.',
+   fig:['+1,8 %','pour le S&P 500 sur la semaine (7 301 → 7 431 points)'],
+   b:['Sur la semaine, le S&P 500 est passé de 7 301 à 7 431 points, soit environ +1,8 % (calcul à partir des clôtures). Le Dow Jones a gagné environ 1,9 %, à 50 539 points, et le Nasdaq environ 1,2 %, à 25 194 points.',
+      'La semaine a été agitée : forte baisse des fabricants de puces mardi après le vote de la loi anti-Chine, puis rebond mercredi grâce à la prolongation de la trêve commerciale, malgré une inflation plus forte que prévu. Jeudi, les 11 secteurs du S&P 500 ont fini en hausse. Selon AP, l\'indice est à moins de 5 % de son record.'],
+   y:'Une semaine peut contenir de grosses frayeurs et finir en hausse. Regarder la Bourse chaque heure donne une image bien plus inquiétante que la réalité.',
+   w:['Performance hebdomadaire','la variation d\'un indice entre la clôture d\'une semaine et celle de la semaine précédente.']},
+  {id:'semaine-paris',rub:'marches-r',r:'Récap · Paris',th:'up',h:'Le CAC 40 signe sa meilleure série depuis longtemps',
+   ch:'Six hausses d\'affilée et +2,79 % sur la semaine, malgré le budget et le luxe.',
+   fig:['+2,79 %','pour le CAC 40 sur la semaine'],
+   b:['Le CAC 40 a fini la semaine à 8 382 points, en hausse de 2,79 %, selon Boursorama, après six séances de hausse d\'affilée. Il a profité de la baisse du pétrole et de la trêve commerciale.',
+      'Tout n\'a pas été rose : Vinci a chuté de 3,75 % lundi à cause des taxes du budget 2027, Soitec de 8,4 % mardi avec les puces, Eurazeo de 11 % mercredi. Le luxe reste sous pression : selon Jefferies, Hermès a perdu environ 44 % depuis janvier.'],
+   y:'Un indice peut monter fortement même si certaines grandes valeurs baissent. C\'est l\'intérêt de la diversification.',
+   w:['Diversification','répartir son argent entre plusieurs placements pour qu\'une mauvaise nouvelle sur l\'un ne fasse pas tout perdre.']},
+  {id:'semaine-asie',rub:'marches-r',r:'Récap · Asie',th:'globe',h:'Asie : Tokyo stable, la Chine recule',
+   ch:'Le Nikkei perd 0,39 % sur la semaine, Shenzhen près de 4 %.',
+   fig:['−3,85 %','pour l\'indice de Shenzhen sur la semaine'],
+   b:['Vendredi, le Nikkei a fini à 60 245 points (−0,61 %), soit −0,39 % sur la semaine. L\'indice plus large Topix a, lui, gagné 1,73 %. En Chine, Shanghai a perdu 1,71 % et Shenzhen 3,85 % sur la semaine, pénalisés par la perspective de nouvelles restrictions américaines sur les puces, selon Edge Consultancy.'],
+   y:'Le Nikkei et le Topix ne bougent pas toujours pareil : le Nikkei est très influencé par quelques grandes valeurs technologiques, le Topix représente toute la Bourse de Tokyo.',
+   w:['Topix','l\'indice qui regroupe presque toutes les grandes entreprises cotées à Tokyo, pondérées par leur taille.']},
+  {id:'petrole7',rub:'monde',r:'Récap · Énergie',th:'globe',h:'Pétrole : une semaine en montagnes russes',
+   ch:'Attaques au Moyen-Orient, puis apaisement : le Brent finit en baisse d\'environ 2 %.',
+   fig:['88,22 $','le baril de Brent en fin de semaine'],
+   b:['Le Brent avait fini la semaine précédente à 90,01 $. Mardi, il a bondi de 3 %, à 91,27 $, après de nouvelles attaques contre des pétroliers à Ormuz et des sites saoudiens. Puis Donald Trump a dit ne pas prévoir de frappes immédiates contre l\'Iran, et le baril est redescendu à 88,22 $ vendredi, soit environ −2 % sur la semaine.',
+      'Il reste bien au-dessus des quelque 72 $ d\'avant les frappes contre l\'Iran en février.'],
+   y:'Le pétrole réagit aux paroles autant qu\'aux actes : une déclaration peut effacer une hausse en quelques heures.',
+   w:['Volatilité','l\'ampleur des variations d\'un prix. Le pétrole est très volatil en période de conflit.']},
+  {id:'inflation-sem',rub:'monde',r:'Récap · États-Unis',th:'bank',h:'Inflation à 3,8 %, croissance à 4,3 % : la Fed sous pression',
+   ch:'Les chiffres de la semaine confirment une économie forte… et des prix tenaces.',
+   fig:['3,4 %','l\'inflation sous-jacente PCE, un plus haut en trois ans'],
+   b:['Mercredi, l\'indice des prix PCE a progressé de 3,8 % sur un an en novembre, et 3,4 % hors énergie et alimentation, un plus haut en trois ans. La croissance du troisième trimestre a été confirmée à 4,3 % en rythme annualisé. Les ventes de logements neufs ont chuté de 11,1 %, et la confiance des consommateurs a reculé plus que prévu.',
+      'Le taux à 10 ans est resté vers 5,03 %. Selon AP, beaucoup de responsables de la Fed s\'attendent à au moins deux hausses de taux en 2027.'],
+   y:'Une économie qui va bien n\'est pas toujours une bonne nouvelle pour la Bourse : elle peut pousser la banque centrale à monter ses taux.',
+   w:['Politique monétaire','les décisions d\'une banque centrale sur les taux et la quantité de monnaie, pour maîtriser l\'inflation.']},
+  {id:'treve4',rub:'monde',r:'Récap · Commerce',th:'globe',h:'Trêve commerciale : six mois de répit jusqu\'en juillet',
+   ch:'Bonne nouvelle de la semaine, elle n\'a pas empêché la bataille des puces.',
+   fig:['6 mois','de prolongation de la trêve entre Washington et Pékin'],
+   b:['Mercredi, les États-Unis ont annoncé que la trêve commerciale avec la Chine durerait jusqu\'au 10 juillet, au lieu du 10 janvier. Pékin l\'a confirmé jeudi. Les surtaxes existantes restent en place.'],
+   y:'La trêve rassure sur les droits de douane, mais la loi sur les puces montre que la rivalité continue sur d\'autres terrains.',
+   w:['Surtaxe','un droit de douane supplémentaire ajouté sur certains produits importés.']},
+  {id:'japon-sem',rub:'monde',r:'Récap · Japon',th:'bank',h:'Japon : taux à 1,5 %, inflation à 3,1 %, yen toujours faible',
+   ch:'La Banque du Japon a monté ses taux, mais les prix continuent d\'accélérer.',
+   fig:['161,9','yens pour un dollar en fin de semaine'],
+   b:['La Banque du Japon a relevé son taux à 1,5 % le 18 décembre, un plus haut depuis 31 ans. Vendredi, l\'inflation sous-jacente de Tokyo a atteint 3,1 % en décembre, son rythme le plus rapide depuis un an et demi. Malgré cela, le yen reste très faible, vers 161,9 pour un dollar.'],
+   y:'Pour un Européen, un yen faible rend le Japon bon marché. Pour les Japonais, il rend les importations, dont l\'énergie, plus chères.',
+   w:['Monnaie faible','une monnaie qui achète peu de devises étrangères. Elle aide les exportateurs mais renchérit les importations.']},
+  {id:'budget2',rub:'monde',r:'Récap · France',th:'bank',h:'Budget 2027 : les grandes entreprises paient l\'addition',
+   ch:'Taxes sur les autoroutes, les aéroports et surtaxe maintenue : le BTP a accusé le coup en Bourse.',
+   fig:['825 M€','de facture estimée pour Vinci sur 2026 et 2027'],
+   b:['Le budget 2027 prévoit une forte hausse des taxes sur les autoroutes et les aéroports et le maintien d\'une surtaxe sur les grandes entreprises. Vinci estime la facture à 825 millions d\'euros sur deux ans, Eiffage à 140 millions d\'euros de charges en plus. La dette publique française atteint 119,6 % du PIB.'],
+   y:'Avec une dette record, l\'État doit trouver des recettes. Les décisions budgétaires deviennent un facteur de Bourse à part entière.',
+   w:['Loi de finances','le texte voté chaque année par le Parlement pour fixer les recettes et les dépenses de l\'État.']},
+  {id:'anthropic-sem',rub:'entreprises',r:'Récap · Tech',th:'bars',h:'Anthropic : une première semaine agitée dans le Nasdaq-100',
+   ch:'−4,2 % le premier jour, +10,9 % deux jours plus tard.',
+   fig:['+10,9 %','pour Anthropic mercredi, à 152,91 $'],
+   b:['Lundi, pour son entrée dans le Nasdaq-100, Anthropic a reculé de 4,2 %, à 148,50 $. Mercredi, l\'action a rebondi d\'environ 10,9 %, à 152,91 $, selon Vista Partners. General Motors, entré le même jour dans l\'indice, a gagné 7,4 % lundi.',
+      'Note de transparence : Anthropic est l\'entreprise qui développe Claude, l\'assistant qui rédige cette revue. L\'information est présentée comme n\'importe quelle autre actualité financière.'],
+   y:'L\'entrée dans un indice crée des achats forcés, souvent anticipés. Les jours suivants, le prix peut beaucoup varier avant de trouver un équilibre.',
+   w:['Nasdaq-100','l\'indice des 100 plus grandes entreprises non financières cotées au Nasdaq.']},
+  {id:'nvidia-sem',rub:'entreprises',r:'Récap · Puces',th:'bars',h:'Nvidia, la semaine de tous les dangers',
+   ch:'Loi anti-Chine, enquête du Congrès et note de crédit abaissée.',
+   fig:['−4,6 %','pour Nvidia mardi, avant un rebond d\'environ 3 % mercredi'],
+   b:['Mardi, Nvidia a chuté de 4,6 % après le vote de la loi sur les puces et l\'abaissement de sa note de crédit par S&P Global, qui évoque de possibles violations des contrôles à l\'export. Le Congrès enquête aussi sur ses ventes à la Chine. L\'action a rebondi d\'environ 3 % mercredi et de 0,7 % jeudi.',
+      'Selon Vista Partners, elle reste environ 50 % sous son record d\'octobre.'],
+   y:'Même l\'entreprise la plus emblématique de l\'IA dépend de la politique. Le risque réglementaire peut peser autant que les résultats.',
+   w:['Risque réglementaire','le risque qu\'une nouvelle loi ou une décision publique nuise à l\'activité d\'une entreprise.']},
+  {id:'bulle2000',rub:'culture',r:'Culture et histoire',th:'book',h:'2000 : l\'éclatement de la bulle Internet',
+   ch:'Quand les start-up du Web valaient des fortunes sans faire de bénéfices.',
+   fig:['−78 %','environ, la chute du Nasdaq entre mars 2000 et octobre 2002'],
+   b:['À la fin des années 1990, Internet fait rêver. Des entreprises dont le nom finit en « .com » entrent en Bourse et voient leur action s\'envoler, même sans bénéfices. Le Nasdaq quintuple en cinq ans et culmine à plus de 5 000 points le 10 mars 2000.',
+      'Puis la confiance se retourne. Les investisseurs s\'aperçoivent que beaucoup de ces sociétés brûlent leur argent sans modèle rentable. Pets.com, qui vendait de la nourriture pour animaux en ligne, fait faillite quelques mois après son entrée en Bourse.',
+      'En octobre 2002, le Nasdaq a perdu environ 78 %. Il ne retrouvera son sommet de 2000 qu\'en 2015. Mais certaines survivantes, comme Amazon, deviendront des géants.'],
+   y:'Une technologie peut changer le monde et ses actions être quand même trop chères. Aujourd\'hui, beaucoup se demandent si l\'IA vit le même scénario.',
+   w:['Bulle spéculative','une période où les prix montent bien au-delà de la valeur réelle, portés par l\'enthousiasme, avant de s\'effondrer.']}
 ];
-const UNE=['wallst5','puces4','cac5','lehman','inflatokyo','petrole6','nissan','imperial','bitcoin4','taux10b','treve3'];
-const ESSENTIEL=['Joyeux Noël : Wall Street et Paris sont fermées aujourd\'hui, après une deuxième semaine de hausse.','Le CAC 40 aligne six hausses d\'affilée (+2,79 % sur la semaine), le S&P 500 finit à 7 431.','Trump promet de signer la loi sur les puces, Pékin proteste. À Tokyo, l\'inflation atteint 3,1 %.'];
-const FIGDAY=['+2,79 %','La hausse du CAC 40 sur la semaine de Noël, après six séances de hausse d\'affilée.'];
+const UNE=['puces5','semaine-us','semaine-paris','bulle2000','inflation-sem','petrole7','semaine-asie','treve4','nvidia-sem','anthropic-sem','japon-sem','budget2'];
+const ESSENTIEL=['Trump va signer la loi sur les puces : traçage obligatoire, amendes quadruplées, colère de Pékin.','Semaine de Noël en hausse : S&P 500 +1,8 %, CAC 40 +2,79 %. Le Nikkei recule de 0,39 %.','Inflation américaine à 3,8 %, trêve commerciale prolongée jusqu\'au 10 juillet.'];
+const FIGDAY=['+2,79 %','La hausse du CAC 40 sur la semaine de Noël, la meilleure des grands indices suivis ici.'];
 const AGENDA=[
-  ['Aujourd\'hui','Noël : Bourses européennes et américaines fermées','Tokyo et Shanghai ouverts'],
   ['Lun. 28','Reprise de Paris et de Wall Street','Dernière semaine de l\'année'],
+  ['1er janv.','Date limite pour que Trump signe la loi sur les puces','Ou y oppose son veto'],
   ['10 juil.','Fin de la trêve commerciale prolongée','Entre les États-Unis et la Chine']
 ];
-const LESSON={t:'Le VIX, l\'indice de la peur',steps:[
-  ['Ce qu\'il mesure','Le VIX estime l\'ampleur des variations que le marché attend sur le S&P 500 dans les 30 prochains jours.'],
-  ['Comment il se calcule','À partir du prix des options : quand les investisseurs paient cher pour se protéger, le VIX monte.'],
-  ['Comment le lire','Sous 15, le marché est calme. Au-dessus de 30, il est nerveux. Au-dessus de 50, c\'est la panique.'],
-  ['Ce qu\'il ne dit pas','Le VIX ne prédit pas la direction du marché, seulement l\'agitation attendue.']],
-  chart:{t:'Le VIX à différents moments',max:90,rows:[['Nov. 2008','crise financière',80.9,'≈ 81'],['Mars 2020','Covid, record de clôture',82.7,'≈ 83'],['Déc. 2026','jeudi',14.8,'≈ 14,8',1]],note:'Sources : Cboe (historique), Le Private Banker pour décembre 2026. Valeurs de clôture arrondies.'}};
+const LESSON={t:'Pourquoi les indices ne bougent pas pareil',steps:[
+  ['Chaque indice a sa composition','Le Nasdaq est dominé par la tech, le CAC 40 par le luxe, l\'industrie et les banques, le Nikkei par quelques grands groupes japonais.'],
+  ['Le poids de chaque entreprise compte','Dans la plupart des indices, les plus grosses entreprises pèsent plus. Une chute de Nvidia fait donc reculer tout le Nasdaq.'],
+  ['Les nouvelles ne touchent pas tout le monde','Cette semaine, la loi sur les puces a pénalisé le Nasdaq et l\'Asie, beaucoup moins Paris.'],
+  ['Comparer sur la même période','Pour juger, on compare les variations sur une même durée, ici une semaine.']],
+  chart:{t:'Variation sur la semaine de Noël',max:3,rows:[['CAC 40','Paris',2.79,'+2,79 %',1],['Dow Jones','New York',1.94,'≈ +1,9 %'],['S&P 500','New York',1.78,'≈ +1,8 %'],['Topix','Tokyo',1.73,'+1,73 %'],['Nasdaq','New York',1.23,'≈ +1,2 %'],['Nikkei 225','Tokyo',0.05,'−0,39 %']],note:'Sources : Boursorama, Edge Consultancy ; indices américains calculés à partir des clôtures du 18 et du 24 décembre (Vista Partners, Le Private Banker).'}};
 const GLOSS=[
-  ['VIX','L\'indice de la volatilité attendue du S&P 500, surnommé « indice de la peur ».'],
-  ['Subprime','Un crédit immobilier accordé à un emprunteur peu solvable.'],
-  ['Indicateur avancé','Une statistique qui annonce l\'évolution d\'une autre.'],
-  ['Fusion-acquisition','Le rapprochement ou le rachat d\'entreprises.'],
-  ['Séance raccourcie','Une séance de Bourse qui ferme plus tôt, souvent avant un jour férié.']
+  ['Extraterritorialité','Quand une loi nationale s\'applique à des entreprises étrangères.'],
+  ['Diversification','Répartir son argent entre plusieurs placements.'],
+  ['Topix','L\'indice large de la Bourse de Tokyo.'],
+  ['Risque réglementaire','Le risque qu\'une loi nuise à une entreprise.'],
+  ['Bulle spéculative','Une hausse des prix déconnectée de la valeur réelle, suivie d\'un effondrement.']
 ];
 const QUIZ=[
-  {q:'Combien de séances de hausse d\'affilée le CAC 40 a-t-il enchaînées avant Noël ?',o:['Trois','Six','Dix'],a:1,e:'Six séances, pour un gain cumulé de 4,61 %.'},
-  {q:'Que mesure le VIX ?',o:['Le prix du pétrole','La nervosité attendue du marché américain','Le nombre d\'actions échangées'],a:1,e:'On l\'appelle « l\'indice de la peur ». Jeudi, il était vers 14,8, un niveau calme.'},
-  {q:'Quelle banque a fait faillite le 15 septembre 2008 ?',o:['Goldman Sachs','Lehman Brothers','JPMorgan'],a:1,e:'C\'est la plus grande faillite de l\'histoire des États-Unis.'},
-  {q:'Pourquoi Nissan a-t-il bondi de 12,75 % ?',o:['Une rumeur de coopération avec Toyota','Des résultats record','Une baisse des taux au Japon'],a:0,e:'Des informations de presse, non confirmées, évoquent une coopération dans l\'hybride.'},
-  {q:'Quel est l\'objectif d\'inflation de la Banque du Japon ?',o:['0 %','2 %','5 %'],a:1,e:'À Tokyo, l\'inflation sous-jacente (3,1 %) le dépasse pour le quatrième mois d\'affilée.'}
+  {q:'Quel grand indice a le plus monté pendant la semaine de Noël ?',o:['Le Nasdaq','Le CAC 40','Le Nikkei'],a:1,e:'+2,79 % pour le CAC 40, contre environ +1,2 % pour le Nasdaq et −0,39 % pour le Nikkei.'},
+  {q:'Jusqu\'à quand Trump a-t-il pour signer la loi sur les puces ?',o:['Le 1er janvier','Le 10 juillet','Le 31 mars'],a:0,e:'Il a dit qu\'il la signerait, même si elle « peut causer beaucoup de problèmes ».'},
+  {q:'Pourquoi le Nikkei et le Topix ont-ils évolué différemment ?',o:['Ils ne sont pas calculés en yens','Le Nikkei dépend beaucoup de quelques grandes valeurs tech','Le Topix est fermé le vendredi'],a:1,e:'Le Topix représente toute la Bourse de Tokyo, le Nikkei est plus influencé par quelques géants.'},
+  {q:'De combien le Nasdaq a-t-il chuté après la bulle Internet ?',o:['Environ −20 %','Environ −50 %','Environ −78 %'],a:2,e:'Entre mars 2000 et octobre 2002. Il n\'a retrouvé son sommet qu\'en 2015.'},
+  {q:'Que veut dire « diversifier » ?',o:['Tout placer sur une seule action','Répartir son argent entre plusieurs placements','Vendre tout en cas de baisse'],a:1,e:'Ainsi, une mauvaise nouvelle sur un placement ne fait pas tout perdre.'}
 ];
 const ARCHIVES=[
+  ['26 déc. 2026','Récap de Noël : la loi sur les puces, S&P 500 +1,8 %, CAC 40 +2,79 %, la bulle Internet de 2000'],
   ['25 déc. 2026','Noël en Bourse : le S&P 500 à 7 431, six hausses pour le CAC 40, l\'inflation à Tokyo, la faillite de Lehman Brothers'],
   ['24 déc. 2026','La trêve États-Unis–Chine prolongée, le Dow à 50 000, l\'inflation à 3,8 %, le krach de 1929'],
   ['23 déc. 2026','La loi anti-Chine sur les puces passe, Nvidia chute, le CAC 40 vers 8 300, la naissance de la Fed en 1913'],
@@ -348,11 +358,12 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['AP via News4Jax, l\'Asie à Noël','https://www.news4jax.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/'],
-  ['Le Private Banker, la clôture de Wall Street le 24 décembre','https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/'],
-  ['Boursorama, six séances de hausse pour le CAC 40','https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27'],
-  ['Bourse Direct (AFP), la séance écourtée à Paris','https://www.boursedirect.fr/fr/actualites/categorie/economie/la-bourse-de-paris-en-hausse-pour-une-seance-ecourtee-afp-ffdd2c432aec44446e4b1739e3996257b58defc2'],
-  ['Kaohoon, l\'inflation à Tokyo','https://www.kaohooninternational.com/markets/597173']
+  ['Al Jazeera, ce que contient la loi sur les puces','https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know'],
+  ['Edge Consultancy, l\'Asie sur la semaine','https://edgeconsultancykw.com/asia-market-wrap-25-december-2026/'],
+  ['Le Private Banker, Wall Street le 24 décembre','https://leprivatebanker.com/2026/12/24/us-stocks-close-christmas-eve-higher-as-sp-500-gains-0-7-to-7431-and-tech-rebound-extends-with-all-11-sectors-up/'],
+  ['Boursorama, le CAC 40 sur la semaine','https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27'],
+  ['AP via News4Jax, l\'Asie et le pétrole à Noël','https://www.news4jax.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/'],
+  ['Vista Partners, Wall Street et l\'inflation PCE','https://vistapglobal.com/dow-closes-above-50000-as-year-end-rally-builds-hot-pce-inflation-fails-to-derail-stocks-ant-eprx-hack-nvda-modd-mp-ser-spcx-tsla/']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
