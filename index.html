@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Dim. 27 déc.</div>
+      <div class="d" id="dt">Lun. 28 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,120 +213,121 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-27';
-const EDITION_LABEL='Dimanche 27 décembre 2026';
+const EDITION='2026-12-28';
+const EDITION_LABEL='Lundi 28 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 431',c:'+0,71 %',u:1,w:'+8,6 % depuis le début de l\'année. Dernière semaine de 2026 à partir de lundi.'},
-  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 382',c:'+0,32 %',u:1,w:'Six hausses d\'affilée avant Noël. Reprise lundi 28 à 9 h.'},
-  {f:'Japon · clôture vendredi',nm:'Nikkei 225',v:'60 245',c:'−0,61 %',u:0,w:'Tokyo rouvre lundi, avant sa dernière séance de l\'année.'}
+  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 431',c:'+0,71 %',u:1,w:'Les contrats à terme reculent de 0,3 % ce matin. Wall Street rouvre à 15 h 30.'},
+  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 382',c:'+0,32 %',u:1,w:'Reprise à 9 h après six hausses d\'affilée. Dernière semaine de l\'année.'},
+  {f:'Japon · lundi, en séance',nm:'Nikkei 225',v:'60 031',c:'−0,4 %',u:0,w:'Les valeurs liées à l\'IA reculent après le vote de la loi américaine sur les puces.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Clôture jeudi, +8,4 % sur l\'année',v:'25 194',c:'+0,7 %',u:1},
-  {n:'Dow Jones',s:'Clôture jeudi, +5,2 % sur l\'année',v:'50 539',c:'+0,86 %',u:1},
-  {n:'Pétrole Brent',s:'Contrat de février, clôture jeudi',v:'90,80 $',c:'+0,17 %',u:1},
-  {n:'Pétrole WTI',s:'Clôture jeudi',v:'80,93 $',c:'−0,44 %',u:0},
-  {n:'Or',s:'Clôture jeudi',v:'≈ 3 650 $',c:'+0,9 %',u:1},
-  {n:'Euro / dollar',s:'Vendredi',v:'1,070',c:'0 %',u:1},
-  {n:'Dollar / yen',s:'Vendredi',v:'161,9',c:'≈ 0 %',u:0},
-  {n:'Bitcoin',s:'Jour de Noël, −45 % sur l\'année',v:'≈ 50 084 $',c:'+4 %',u:1}
+  {n:'Contrats S&P 500',s:'Lundi matin',v:'—',c:'−0,3 %',u:0},
+  {n:'Kospi (Séoul)',s:'Lundi, en séance',v:'5 160',c:'−1,6 %',u:0},
+  {n:'Hang Seng (Hong Kong)',s:'Lundi, en séance',v:'22 462',c:'−1 %',u:0},
+  {n:'Pétrole Brent',s:'Contrat de février, lundi matin',v:'90,25 $',c:'−0,61 %',u:0},
+  {n:'Pétrole WTI',s:'Lundi matin',v:'80,43 $',c:'−0,62 %',u:0},
+  {n:'Euro / dollar',s:'Lundi matin',v:'1,068',c:'−0,1 %',u:0},
+  {n:'Dollar / yen',s:'Le yen faiblit encore',v:'162,2',c:'+0,2 %',u:1},
+  {n:'Bitcoin',s:'Jour de Noël',v:'≈ 50 084 $',c:'+4 %',u:1}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'ormuz2',rub:'monde',r:'Moyen-Orient · Énergie',th:'globe',h:'Ormuz : l\'Iran parle de mines, Washington l\'accuse de mentir',
-   ch:'Téhéran affirme que plusieurs pétroliers ont sauté sur des mines à Noël. Les assureurs maritimes parlent de drones et de missiles.',
-   fig:['40','fois en trois mois que les Gardiens de la révolution ont mis en cause des mines, selon l\'AFP'],
-   b:['Vendredi, les Gardiens de la révolution iraniens ont affirmé que quatre pétroliers avaient explosé près du détroit d\'Ormuz après avoir heurté des mines, dont deux à l\'ouest du détroit. Samedi, les médias d\'État ont fait état d\'autres navires en feu. Aucune de ces informations n\'a été confirmée de façon indépendante.',
-      'Le secrétaire au Trésor américain Scott Bessent a écrit que les dirigeants iraniens « mentent » en parlant de mines, et l\'armée américaine assure avoir dégagé les grandes voies maritimes plus tôt dans l\'année. Selon les organisations maritimes BIMCO et Intertanko, interrogées par l\'AFP, les navires sont touchés par des drones et des missiles. Les attaques visent environ un navire par jour depuis octobre.',
-      'Le ministre iranien des Affaires étrangères, Abbas Araghchi, a déclaré que Téhéran ne menait pas de négociations sérieuses de cessez-le-feu avec Washington.'],
-   y:'Mines ou missiles, le résultat est le même pour le pétrole : le risque reste élevé. Le marché pétrolier rouvre ce soir, et sa réaction dira si les investisseurs prennent ces annonces au sérieux.',
-   w:['Guerre de l\'information','quand chaque camp diffuse sa propre version des faits pour influencer l\'opinion et les marchés. D\'où l\'importance des sources indépendantes.']},
-  {id:'petrole8',rub:'monde',r:'Énergie',th:'globe',h:'Pétrole : le Brent autour de 90 $ avant la réouverture',
-   ch:'Le contrat de référence a fini la semaine en légère hausse, avec un écart de près de 10 $ avec le pétrole américain.',
-   fig:['+0,9 %','pour le Brent (contrat de février) sur la semaine de Noël'],
-   b:['Jeudi, le Brent pour livraison en février a terminé à 90,80 $ (+0,17 %), soit +0,9 % sur la semaine, selon Stockcircle. Le WTI américain a fini à 80,93 $ (−0,44 %), près de 10 $ de moins.',
-      'Précision : dans notre récap d\'hier, nous indiquions une baisse d\'environ 2 % sur la semaine, en nous fondant sur un prix de 88,22 $ cité par AP. Ce chiffre correspond vraisemblablement à une autre échéance de contrat. Sur le contrat de février, le plus suivi, la semaine est en légère hausse.'],
-   y:'Le pétrole s\'échange par contrats à échéance (livraison en février, mars…). Deux échéances peuvent avoir des prix différents : il faut toujours vérifier de laquelle on parle.',
-   w:['Contrat à terme','un accord pour acheter ou vendre une quantité de pétrole à un prix fixé aujourd\'hui, pour une livraison à une date future.']},
-  {id:'puces6',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Loi sur les puces : signature attendue avant le 1er janvier',
-   ch:'Donald Trump a jusqu\'au Nouvel An pour signer le texte qui inquiète Pékin, Tokyo et La Haye.',
-   fig:['1er janv.','la date limite pour signer ou opposer un veto'],
-   b:['Donald Trump a dit qu\'il signerait l\'Export Controls Modernisation Act, adopté à l\'unanimité par le Congrès. Il a jusqu\'au 1er janvier, selon Al Jazeera. Le texte impose un traçage des puces avancées et quadruple les amendes. Pékin promet des « contre-mesures résolues ».'],
-   y:'La signature pourrait faire bouger les valeurs des puces dès la reprise. À surveiller cette semaine.',
-   w:['Veto','le pouvoir du président américain de refuser une loi votée par le Congrès.']},
-  {id:'fedminutes',rub:'monde',r:'États-Unis · Fed',th:'bank',h:'Mercredi, les « minutes » de la Fed lèveront un coin du voile',
-   ch:'Le compte rendu de la réunion des 8 et 9 décembre sera publié le 30 décembre.',
-   fig:['30 déc.','publication du compte rendu de la dernière réunion de la Fed'],
-   b:['Le 30 décembre à 20 h, heure de Paris, la Fed publiera le compte rendu détaillé, appelé « minutes », de sa réunion des 8 et 9 décembre, selon MarketReview. Les investisseurs y chercheront des indices sur les hausses de taux attendues en 2027, alors que l\'inflation PCE atteint 3,8 %.'],
-   y:'Les minutes révèlent les débats internes de la Fed : combien de membres veulent monter les taux, et à quelle vitesse. Elles peuvent faire bouger les marchés.',
-   w:['Minutes','le compte rendu détaillé d\'une réunion de banque centrale, publié environ trois semaines après.']},
-  {id:'bilan2026b',rub:'marches-r',r:'Bilan de l\'année',th:'up',h:'2026 en Bourse : le S&P 500 en route vers +8,6 %',
-   ch:'Malgré la guerre avec l\'Iran, le choc pétrolier et une chute de près de 12 % cet automne, Wall Street s\'apprête à finir l\'année en hausse.',
-   fig:['+8,6 %','pour le S&P 500 depuis fin 2025, à la clôture du 24 décembre'],
-   b:['À la clôture du 24 décembre, le S&P 500 gagnait 8,6 % depuis la fin 2025, le Nasdaq 8,4 % et le Dow Jones 5,2 %, selon MarketReview, qui cite AP. Ces chiffres peuvent encore changer lors des dernières séances.',
-      'L\'année a pourtant été agitée : guerre avec l\'Iran à partir de février, Brent au-dessus de 120 $ en moyenne en octobre, puis chute de près de 12 % du S&P 500 entre son record d\'octobre et la mi-décembre. Le bitcoin, lui, perd environ 45 %.'],
-   y:'Une année peut être pleine de crises et finir en hausse. C\'est pour cela que les conseillers recommandent d\'investir sur le long terme plutôt que de réagir à chaque nouvelle.',
-   w:['YTD (year to date)','la performance depuis le 1er janvier de l\'année en cours.']},
-  {id:'semaine-fin',rub:'marches-r',r:'Agenda',th:'up',h:'Dernière semaine de 2026 : ce qui t\'attend',
-   ch:'Quatre séances, les minutes de la Fed, et une pause pour le Nouvel An.',
-   fig:['4','séances à Wall Street avant le Nouvel An'],
-   b:['Les marchés rouvrent lundi 28 décembre. Mercredi 30, la Fed publie les minutes de sa réunion de décembre. Jeudi 31, le marché obligataire américain ferme plus tôt. Vendredi 1er janvier, les Bourses sont fermées. Elles reprennent lundi 4 janvier.'],
-   y:'La dernière semaine de l\'année est souvent calme, mais les gérants de fonds peuvent ajuster leurs portefeuilles pour « embellir » leurs résultats annuels.',
-   w:['Window dressing','l\'habitude de certains gérants d\'acheter les actions gagnantes en fin d\'année pour que leur portefeuille ait meilleure allure dans leur rapport annuel.']},
-  {id:'bitcoin5',rub:'marches-r',r:'Crypto',th:'up',h:'Bitcoin : retour vers 50 000 $ à Noël, mais un deuxième Noël en baisse',
-   ch:'Un rebond de près de 12 % en une semaine, sans effacer une année noire.',
-   fig:['+11,8 %','pour le bitcoin sur sept jours, le 25 décembre'],
-   b:['Le jour de Noël, le bitcoin s\'échangeait autour de 50 084 $, en hausse de 11,8 % sur sept jours, selon BBN Times. Les fonds indiciels de bitcoin américains ont attiré 281,7 millions de dollars le 24 décembre.',
-      'Selon Crypto Briefing, il valait environ 43,5 % de moins qu\'à Noël 2025 (87 235 $). C\'est la deuxième année d\'affilée avec un Noël en baisse, une première depuis 2013.'],
-   y:'Un fort rebond sur une semaine ne change pas la tendance d\'une année. Pour juger un placement, il faut regarder plusieurs horizons de temps.',
-   w:['Short squeeze','une hausse rapide provoquée par des investisseurs qui avaient parié sur la baisse et doivent racheter en urgence.']},
-  {id:'majors',rub:'entreprises',r:'Énergie',th:'bars',h:'Les géants du pétrole profitent des tensions',
-   ch:'ExxonMobil et Chevron ont fini la semaine en hausse.',
-   fig:['+0,88 %','pour le fonds sectoriel de l\'énergie américaine (XLE) jeudi'],
-   b:['Jeudi, ExxonMobil a gagné 0,62 %, à 160,16 $, et Chevron 0,59 %, à 209,73 $, selon Stockcircle. Le fonds XLE, qui regroupe les grandes valeurs de l\'énergie américaine, a pris 0,88 %.'],
-   y:'Quand le pétrole est cher, les compagnies pétrolières gagnent plus. Leurs actions servent parfois de protection contre les chocs pétroliers.',
-   w:['Fonds sectoriel','un fonds qui investit dans toutes les entreprises d\'un même secteur, comme l\'énergie ou la santé.']},
-  {id:'asie1997',rub:'culture',r:'Culture et histoire',th:'book',h:'1997 : la crise financière asiatique',
-   ch:'Comment la chute d\'une monnaie thaïlandaise a fait tomber les « tigres » asiatiques.',
-   fig:['2 juil.','1997 : la Thaïlande laisse flotter le baht'],
-   b:['Dans les années 1990, la Thaïlande, l\'Indonésie, la Corée du Sud ou la Malaisie connaissent une croissance spectaculaire : on les appelle les « tigres » ou « dragons » asiatiques. Leurs entreprises et leurs banques empruntent beaucoup en dollars, car leurs monnaies sont liées au dollar.',
-      'Le 2 juillet 1997, attaquée par des spéculateurs et à court de réserves, la Thaïlande renonce à défendre le baht et le laisse flotter. Il s\'effondre. La panique gagne les pays voisins : les investisseurs étrangers retirent leur argent, les monnaies chutent, et les dettes en dollars deviennent impossibles à rembourser.',
-      'Le Fonds monétaire international (FMI) organise des plans de sauvetage, notamment pour la Corée du Sud fin 1997, en échange de réformes douloureuses. La crise touchera ensuite la Russie en 1998.'],
-   y:'S\'endetter dans une monnaie étrangère est dangereux : si sa propre monnaie chute, la dette grossit d\'un coup. C\'est une leçon que les pays émergents ont retenue.',
-   w:['FMI','le Fonds monétaire international, une institution qui prête aux pays en crise en échange de réformes économiques.']}
+  {id:'iran-talks',rub:'monde',r:'États-Unis · Iran',th:'globe',h:'Washington propose à l\'Iran des négociations directes, le pétrole recule',
+   ch:'Un message signé de JD Vance et Scott Bessent attend une réponse de Téhéran. Le Brent perd 0,6 %.',
+   fig:['90,25 $','le baril de Brent (contrat de février) lundi matin, −0,61 %'],
+   b:['Selon un haut responsable iranien interrogé par Reuters, le vice-président américain JD Vance a proposé ce mois-ci des négociations directes à l\'Iran. Le message, également signé par le secrétaire au Trésor Scott Bessent selon Axios, indique que Washington a un plan et est prêt à le présenter sans intermédiaire. Téhéran n\'a pas encore répondu.',
+      'Lundi matin, le Brent recule de 0,61 %, à 90,25 $, et le WTI de 0,62 %, à 80,43 $. Pour l\'analyste Priyanka Sachdeva (Phillip Nova), l\'espoir d\'une percée diplomatique pèse sur les prix, mais les nouvelles attaques de pétroliers près d\'Oman ce week-end limitent la baisse.'],
+   y:'Le prix du pétrole contient une « prime de risque » liée au conflit. Une vraie négociation pourrait la faire fondre, et avec elle une partie de l\'inflation mondiale.',
+   w:['Négociation directe','des discussions entre deux pays sans passer par un médiateur, signe d\'une volonté plus forte d\'aboutir.']},
+  {id:'iran-conditions',rub:'monde',r:'Iran · Diplomatie',th:'globe',h:'Les sept conditions de Téhéran pour rouvrir Ormuz',
+   ch:'L\'Iran exige notamment la levée du blocus de ses ports et des sanctions sur son pétrole.',
+   fig:['7','conditions posées par l\'Iran avant de lever ses restrictions à Ormuz'],
+   b:['Selon Reuters, l\'Iran affirme qu\'il ne lèvera pas ses restrictions dans le détroit d\'Ormuz et ne reprendra pas les discussions tant que sept conditions ne seront pas remplies. Parmi elles : la fin des hostilités sur tous les fronts, la levée du blocus naval américain des ports iraniens, la levée des sanctions sur ses exportations de pétrole et le déblocage de ses avoirs gelés.',
+      'Dimanche, le ministre iranien des Affaires étrangères avait déjà déclaré que Téhéran ne menait pas de négociations sérieuses de cessez-le-feu.'],
+   y:'Entre une offre de dialogue et des conditions très exigeantes, la paix reste lointaine. Les marchés pétroliers vont osciller au gré des déclarations.',
+   w:['Avoirs gelés','de l\'argent appartenant à un pays, bloqué à l\'étranger par des sanctions et qu\'il ne peut pas utiliser.']},
+  {id:'puces7',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces : Trump exclut le veto, l\'Asie de l\'IA recule',
+   ch:'« Je vais la signer », répète le président. Séoul perd 1,6 %.',
+   fig:['−1,6 %','pour le Kospi à Séoul lundi'],
+   b:['Selon AP, les valeurs liées à l\'IA reculent lundi en Asie après l\'adoption par le Congrès de la loi qui limite l\'accès de la Chine aux technologies de puces avancées. Le Kospi perd 1,6 %, Hong Kong 1 %, Taïwan 0,4 % et le Nikkei 0,4 %, à 60 031 points.',
+      'Donald Trump a répété qu\'il signerait le texte : « Je pense que c\'est une loi qui peut causer beaucoup de problèmes, mais je vais la signer », a-t-il dit à NBC. Il a balayé la menace de représailles chinoises en évoquant sa « bonne relation » avec la Chine.'],
+   y:'Séoul et Taïwan sont les places les plus exposées aux puces. Leurs réactions servent de baromètre de l\'inquiétude sur ce sujet.',
+   w:['Représailles','des mesures prises par un pays pour répondre à une décision jugée hostile.']},
+  {id:'yen3',rub:'monde',r:'Japon · Devises',th:'bank',h:'Le yen passe au-delà de 162 pour un dollar',
+   ch:'Malgré une banque centrale qui monte ses taux, la monnaie japonaise continue de s\'affaiblir.',
+   fig:['162,24','yens pour un dollar lundi matin'],
+   b:['Lundi, le dollar s\'échange à 162,24 yens, contre 161,86 vendredi, selon AP. L\'euro recule légèrement, à 1,0684 $. La Banque du Japon a pourtant porté son taux à 1,5 % le 18 décembre, un plus haut depuis 31 ans.'],
+   y:'Quand une monnaie s\'affaiblit trop vite, le gouvernement peut intervenir en vendant des dollars pour la soutenir. Les investisseurs surveillent ce risque.',
+   w:['Intervention de change','l\'achat ou la vente de devises par un État ou sa banque centrale pour influencer le cours de sa monnaie.']},
+  {id:'asie4',rub:'marches-r',r:'Asie',th:'globe',h:'L\'Asie démarre la dernière semaine de l\'année en baisse',
+   ch:'Toutes les grandes places reculent, l\'Australie est fermée.',
+   fig:['60 031','points pour le Nikkei lundi, −0,4 %'],
+   b:['Lundi, le Nikkei recule de 0,4 %, à 60 031 points. Le Kospi perd 1,6 %, à 5 160 points, le Hang Seng 1 %, à 22 462 points, et Shanghai 0,1 %. La Bourse australienne est fermée pour un jour férié.'],
+   y:'Les fins d\'année sont souvent calmes en volume, mais la nouvelle loi américaine sur les puces pèse sur les places les plus technologiques.',
+   w:['Jour férié','un jour où la Bourse d\'un pays est fermée, comme le 28 décembre en Australie cette année.']},
+  {id:'futures',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street attendue en légère baisse pour sa dernière semaine',
+   ch:'Le S&P 500 est à moins de 5 % de son record, après une année « tumultueuse ».',
+   fig:['−0,3 %','pour les contrats à terme sur le S&P 500 lundi matin'],
+   b:['Lundi matin, les contrats à terme sur le S&P 500 reculent de 0,3 % et ceux du Dow Jones de 0,2 %, selon AP. Jeudi, avant Noël, le S&P 500 avait gagné 0,7 %, à 7 431 points.',
+      'Selon AP, l\'indice était tombé près de 12 % sous son record ce mois-ci, à cause de la peur de taux élevés et de régulations plus dures. Il est remonté à moins de 5 % de ce record. Depuis le début de l\'année, il gagne 8,6 % au 24 décembre, selon MarketReview.'],
+   y:'Les contrats à terme s\'échangent presque en continu : ils donnent une idée de l\'humeur de Wall Street avant son ouverture.',
+   w:['Contrats à terme sur indice','des contrats qui parient sur le niveau futur d\'un indice. Ils s\'échangent avant l\'ouverture de la Bourse.']},
+  {id:'semaine-fin2',rub:'marches-r',r:'Agenda',th:'up',h:'Dernière semaine de 2026 : le programme',
+   ch:'Quatre séances, les minutes de la Fed mercredi, puis le Nouvel An.',
+   fig:['4','séances avant le Nouvel An'],
+   b:['Paris et Wall Street rouvrent aujourd\'hui. Mercredi 30 décembre, à 20 h, heure de Paris, la Fed publie les minutes de sa réunion des 8 et 9 décembre. Jeudi 31, le marché obligataire américain ferme plus tôt. Vendredi 1er janvier, les Bourses sont fermées. Elles reprennent lundi 4 janvier.'],
+   y:'Les dernières séances fixent la performance annuelle de chaque indice : elles sont scrutées par les gérants de fonds.',
+   w:['Performance annuelle','la variation d\'un indice ou d\'un placement entre le 1er janvier et le 31 décembre.']},
+  {id:'applied',rub:'entreprises',r:'Tech · Puces',th:'bars',h:'Ce que les fabricants de machines à puces risquent en Chine',
+   ch:'Applied Materials réalise plus d\'un quart de son chiffre d\'affaires en Chine.',
+   fig:['27 %','du chiffre d\'affaires d\'Applied Materials réalisé en Chine en 2026'],
+   b:['Selon StockAnalysis, Applied Materials, l\'un des grands fabricants de machines pour produire des puces, a réalisé 9,33 milliards de dollars de ventes en Chine sur son exercice 2026, soit 27 % de son chiffre d\'affaires. La nouvelle loi américaine impose aussi aux fabricants d\'équipements de s\'aligner sur les restrictions.',
+      'Donald Trump estime que le texte laisse de la place pour protéger les puces les plus avancées tout en vendant des puces plus standards à l\'étranger.'],
+   y:'Quand un client représente plus d\'un quart des ventes, le perdre peut faire chuter les bénéfices. C\'est le risque de dépendance à un seul marché.',
+   w:['Chiffre d\'affaires','le total des ventes d\'une entreprise sur une période, avant de retirer les coûts.']},
+  {id:'krach1987',rub:'culture',r:'Culture et histoire',th:'book',h:'1987 : le Lundi noir, −22,6 % en une seule séance',
+   ch:'Le 19 octobre 1987, Wall Street connaît la pire journée de son histoire.',
+   fig:['−22,6 %','la chute du Dow Jones le 19 octobre 1987'],
+   b:['Au milieu des années 1980, Wall Street monte fortement. En 1987, les inquiétudes grandissent : hausse des taux, déficit commercial américain, dollar fragile. La semaine précédente, la Bourse a déjà nettement reculé.',
+      'Le lundi 19 octobre 1987, la panique se propage d\'Asie à l\'Europe puis à New York. Le Dow Jones perd 22,6 % en une journée, soit 508 points. Des programmes informatiques de « l\'assurance de portefeuille », qui vendent automatiquement quand les prix baissent, accélèrent la chute.',
+      'Le lendemain, la Fed, dirigée depuis peu par Alan Greenspan, annonce qu\'elle fournira toutes les liquidités nécessaires au système financier. La panique se calme. Contrairement à 1929, l\'économie n\'entre pas en récession.'],
+   y:'Le Lundi noir a montré que des ventes automatiques peuvent amplifier une chute, et qu\'une réaction rapide de la banque centrale peut éviter le pire.',
+   w:['Coupe-circuit','une pause automatique des échanges quand une Bourse chute trop vite, mise en place après 1987 pour éviter la panique.']}
 ];
-const UNE=['ormuz2','bilan2026b','petrole8','asie1997','bitcoin5','semaine-fin','puces6','fedminutes','majors'];
-const ESSENTIEL=['Ormuz : l\'Iran parle de pétroliers touchés par des mines, Washington dénonce un mensonge.','Bilan provisoire de 2026 : S&P 500 +8,6 %, Nasdaq +8,4 %, Dow Jones +5,2 %.','Dernière semaine de l\'année : minutes de la Fed mercredi, Bourses fermées le 1er janvier.'];
-const FIGDAY=['+8,6 %','La hausse du S&P 500 depuis le début de 2026, malgré une année de guerre et de choc pétrolier.'];
+const UNE=['iran-talks','puces7','futures','krach1987','iran-conditions','asie4','applied','yen3','semaine-fin2'];
+const ESSENTIEL=['Washington propose des négociations directes à l\'Iran ; le Brent recule à 90,25 $.','La loi sur les puces pèse sur l\'Asie : Séoul −1,6 %, Tokyo −0,4 %. Trump exclut le veto.','Dernière semaine de 2026 : minutes de la Fed mercredi, Bourses fermées le 1er janvier.'];
+const FIGDAY=['7','Les conditions posées par l\'Iran avant de lever ses restrictions dans le détroit d\'Ormuz.'];
 const AGENDA=[
-  ['Ce soir','Réouverture du marché pétrolier','Réaction aux annonces iraniennes'],
-  ['Lun. 28','Reprise de Paris et de Wall Street','9 h et 15 h 30'],
+  ['9 h','Reprise de la Bourse de Paris','Après six hausses d\'affilée'],
+  ['15 h 30','Reprise de Wall Street','Contrats à terme en baisse de 0,3 %'],
   ['Merc. 30','Minutes de la Fed','À 20 h, heure de Paris'],
   ['Jeu. 31','Dernière séance de 2026','Fermeture anticipée du marché obligataire américain'],
   ['Ven. 1er','Nouvel An : Bourses fermées','Date limite pour la loi sur les puces']
 ];
-const LESSON={t:'Le bitcoin et ses cycles de quatre ans',steps:[
-  ['Le halving','Environ tous les quatre ans, la quantité de bitcoins créés à chaque bloc est divisée par deux. Le dernier a eu lieu en avril 2024.'],
-  ['Une offre qui ralentit','Moins de bitcoins nouveaux arrivent sur le marché. Historiquement, de fortes hausses ont suivi.'],
-  ['Puis la chute','Les années 2018 et 2022, deuxièmes années après un halving, ont été marquées par de fortes baisses. 2026 suit le même schéma.'],
-  ['Le passé ne garantit rien','Ces cycles sont observés, pas garantis. Ils ne permettent pas de prévoir l\'avenir avec certitude.']],
-  chart:{t:'Le prix du bitcoin le jour de Noël',max:100000,rows:[['Noël 2024','',99299,'99 299 $'],['Noël 2025','',87235,'87 235 $'],['Noël 2026','',49300,'≈ 49 300 $',1]],note:'Source : Crypto Briefing, qui cite The Crypto Basic.'}};
+const LESSON={t:'La prime de risque géopolitique sur le pétrole',steps:[
+  ['Le prix « normal »','Sans crise, le prix du pétrole dépend surtout de l\'offre et de la demande mondiales.'],
+  ['La peur fait monter le prix','Quand une guerre menace un grand producteur ou une route maritime, les acheteurs paient plus pour se protéger d\'une pénurie.'],
+  ['La prime peut fondre vite','Une négociation, un cessez-le-feu ou une simple déclaration peuvent faire baisser le prix en quelques heures.'],
+  ['Comment l\'estimer','On compare le prix actuel au niveau d\'avant la crise. L\'écart donne une idée de la prime.']],
+  chart:{t:'Prix du Brent en 2026',max:130,rows:[['Fin février','avant les frappes contre l\'Iran',72,'≈ 72 $'],['Octobre','moyenne, au pic du choc',124,'124 $',1],['18 déc.','clôture',90.01,'90,01 $'],['28 déc.','lundi matin',90.25,'90,25 $']],note:'Sources : AP, Sud Radio, EnergyNow, Reuters via Business Recorder.'}};
 const GLOSS=[
-  ['Contrat à terme','Un accord pour acheter ou vendre à un prix fixé aujourd\'hui, pour une livraison future.'],
-  ['Halving','La division par deux, tous les quatre ans environ, de la création de nouveaux bitcoins.'],
-  ['Minutes','Le compte rendu d\'une réunion de banque centrale.'],
-  ['YTD','La performance depuis le 1er janvier.'],
-  ['Window dressing','L\'embellissement des portefeuilles en fin d\'année.']
+  ['Prime de risque géopolitique','La part d\'un prix due à la peur d\'un conflit.'],
+  ['Avoirs gelés','De l\'argent d\'un pays bloqué à l\'étranger par des sanctions.'],
+  ['Intervention de change','L\'achat ou la vente de devises par un État pour soutenir sa monnaie.'],
+  ['Contrats à terme sur indice','Des contrats qui parient sur le niveau futur d\'un indice.'],
+  ['Coupe-circuit','Une pause automatique des échanges en cas de chute brutale.']
 ];
 const QUIZ=[
-  {q:'Selon les organisations maritimes, qu\'est-ce qui touche les pétroliers à Ormuz ?',o:['Des mines','Des drones et des missiles','Des tempêtes'],a:1,e:'L\'Iran parle de mines, mais BIMCO et Intertanko évoquent des drones et des missiles.'},
-  {q:'De combien le S&P 500 a-t-il progressé en 2026 au 24 décembre ?',o:['−12 %','+8,6 %','+25 %'],a:1,e:'Malgré une chute de près de 12 % cet automne.'},
-  {q:'Pourquoi deux prix du Brent peuvent-ils être différents ?',o:['Ils correspondent à des échéances de livraison différentes','L\'un est faux','Le Brent change de nom chaque mois'],a:0,e:'Le pétrole s\'échange par contrats à terme : février, mars, etc.'},
-  {q:'Qu\'est-ce que le halving du bitcoin ?',o:['La division par deux du prix','La division par deux de la création de nouveaux bitcoins','Une loi qui interdit le bitcoin'],a:1,e:'Il a lieu environ tous les quatre ans. Le dernier date d\'avril 2024.'},
-  {q:'Quel pays a déclenché la crise asiatique de 1997 en laissant flotter sa monnaie ?',o:['Le Japon','La Thaïlande','La Chine'],a:1,e:'Le 2 juillet 1997, le baht thaïlandais s\'est effondré.'}
+  {q:'Qui a proposé des négociations directes à l\'Iran, selon Reuters ?',o:['Le vice-président JD Vance','Le président de la Fed','Le secrétaire général de l\'ONU'],a:0,e:'Le message était aussi signé par Scott Bessent, selon Axios.'},
+  {q:'Combien de conditions l\'Iran pose-t-il pour lever ses restrictions à Ormuz ?',o:['Deux','Sept','Douze'],a:1,e:'Dont la levée du blocus naval de ses ports et des sanctions sur son pétrole.'},
+  {q:'Quelle part de son chiffre d\'affaires Applied Materials réalise-t-il en Chine ?',o:['5 %','27 %','60 %'],a:1,e:'9,33 milliards de dollars sur l\'exercice 2026.'},
+  {q:'De combien le Dow Jones a-t-il chuté le 19 octobre 1987 ?',o:['−2,6 %','−22,6 %','−52,6 %'],a:1,e:'La pire séance de son histoire, soit 508 points.'},
+  {q:'Comment estimer la prime de risque sur le pétrole ?',o:['En comparant le prix actuel à celui d\'avant la crise','En regardant le prix de l\'or','En lisant les minutes de la Fed'],a:0,e:'Le Brent valait environ 72 $ avant les frappes contre l\'Iran, contre environ 90 $ aujourd\'hui.'}
 ];
 const ARCHIVES=[
+  ['28 déc. 2026','Washington propose de négocier avec l\'Iran, les puces pèsent sur l\'Asie, le Lundi noir de 1987'],
   ['27 déc. 2026','Ormuz et la guerre des versions, le bilan 2026 en Bourse, le bitcoin à Noël, la crise asiatique de 1997'],
   ['26 déc. 2026','Récap de Noël : la loi sur les puces, S&P 500 +1,8 %, CAC 40 +2,79 %, la bulle Internet de 2000'],
   ['25 déc. 2026','Noël en Bourse : le S&P 500 à 7 431, six hausses pour le CAC 40, l\'inflation à Tokyo, la faillite de Lehman Brothers'],
@@ -339,12 +340,11 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['Stockcircle, l\'Iran, les mines et la réponse américaine','https://stockcircle.com/feed/iran-claims-new-tanker-mine-blasts-in-the-strait-of-hormuz-us-calls-it-a-lie-as-4657bee0'],
-  ['Business Standard, les explosions annoncées par l\'Iran','https://www.business-standard.com/world-news/iran-reports-4-tanker-explosions-near-strait-of-hormuz-blames-naval-mines-126122600041_1.html'],
-  ['MarketReview, la dernière semaine de 2026 et le bilan de l\'année','https://www.marketreview.com/news/us-markets-christmas-2026/'],
-  ['BBN Times, le bitcoin à Noël','https://www.bbntimes.com/financial/financial-bitcoin-price-today-btc-50000-christmas-day'],
-  ['Crypto Briefing, deux Noëls en baisse','https://cryptobriefing.com/bitcoin-back-to-back-christmas-declines-2013/'],
-  ['Al Jazeera, la loi sur les puces','https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know']
+  ['Business Recorder (Reuters), le pétrole et les négociations avec l\'Iran','https://www.brecorder.com/news/40455589/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions'],
+  ['AP via ClickOnDetroit, l\'Asie lundi','https://www.clickondetroit.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/'],
+  ['StockAnalysis, Trump exclut le veto','https://stockanalysis.com/news/trump-will-sign-chip-export-bill/'],
+  ['MarketReview, la dernière semaine de 2026','https://www.marketreview.com/news/us-markets-christmas-2026/'],
+  ['Stockcircle, Ormuz et la réponse américaine','https://stockcircle.com/feed/iran-claims-new-tanker-mine-blasts-in-the-strait-of-hormuz-us-calls-it-a-lie-as-4657bee0']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
