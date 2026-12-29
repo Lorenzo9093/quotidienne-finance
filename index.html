@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Lun. 28 déc.</div>
+      <div class="d" id="dt">Mar. 29 déc.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,120 +213,134 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2026-12-28';
-const EDITION_LABEL='Lundi 28 décembre 2026';
+const EDITION='2026-12-29';
+const EDITION_LABEL='Mardi 29 décembre 2026';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture jeudi',nm:'S&P 500',v:'7 431',c:'+0,71 %',u:1,w:'Les contrats à terme reculent de 0,3 % ce matin. Wall Street rouvre à 15 h 30.'},
-  {f:'France · clôture jeudi',nm:'CAC 40',v:'8 382',c:'+0,32 %',u:1,w:'Reprise à 9 h après six hausses d\'affilée. Dernière semaine de l\'année.'},
-  {f:'Japon · lundi, en séance',nm:'Nikkei 225',v:'60 031',c:'−0,4 %',u:0,w:'Les valeurs liées à l\'IA reculent après le vote de la loi américaine sur les puces.'}
+  {f:'États-Unis · clôture lundi',nm:'S&P 500',v:'7 419',c:'−0,16 %',u:0,w:'Léger repli après la frappe américaine sur Cuba et le revirement de Trump sur les puces.'},
+  {f:'France · clôture lundi',nm:'CAC 40',v:'8 401',c:'+0,23 %',u:1,w:'Septième hausse d\'affilée, au-dessus de 8 400 points.'},
+  {f:'Japon · clôture mardi',nm:'Nikkei 225',v:'60 391',c:'+0,74 %',u:1,w:'Rebond : les marchés craignent moins une escalade après Cuba.'}
 ];
 const MK=[
-  {n:'Contrats S&P 500',s:'Lundi matin',v:'—',c:'−0,3 %',u:0},
-  {n:'Kospi (Séoul)',s:'Lundi, en séance',v:'5 160',c:'−1,6 %',u:0},
-  {n:'Hang Seng (Hong Kong)',s:'Lundi, en séance',v:'22 462',c:'−1 %',u:0},
-  {n:'Pétrole Brent',s:'Contrat de février, lundi matin',v:'90,25 $',c:'−0,61 %',u:0},
-  {n:'Pétrole WTI',s:'Lundi matin',v:'80,43 $',c:'−0,62 %',u:0},
-  {n:'Euro / dollar',s:'Lundi matin',v:'1,068',c:'−0,1 %',u:0},
-  {n:'Dollar / yen',s:'Le yen faiblit encore',v:'162,2',c:'+0,2 %',u:1},
-  {n:'Bitcoin',s:'Jour de Noël',v:'≈ 50 084 $',c:'+4 %',u:1}
+  {n:'Nasdaq',s:'Clôture lundi',v:'25 091',c:'−0,38 %',u:0},
+  {n:'Dow Jones',s:'Clôture lundi',v:'50 482',c:'−0,11 %',u:0},
+  {n:'Kospi (Séoul)',s:'Clôture mardi',v:'5 207',c:'+1,33 %',u:1},
+  {n:'Pétrole Brent',s:'Contrat de février, mardi matin',v:'90,88 $',c:'+0,81 %',u:1},
+  {n:'Pétrole WTI',s:'Mardi matin',v:'80,53 $',c:'+0,80 %',u:1},
+  {n:'VIX (indice de la peur)',s:'Clôture lundi',v:'15,43',c:'+4,12 %',u:1},
+  {n:'Or',s:'Clôture lundi, −17 % sur l\'année',v:'3 607 $',c:'−1,1 %',u:0},
+  {n:'Taux à 10 ans américain',s:'Clôture lundi',v:'5,04 %',c:'+0,01 pt',u:1},
+  {n:'Bitcoin',s:'Lundi',v:'48 719 $',c:'−1,8 %',u:0}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'iran-talks',rub:'monde',r:'États-Unis · Iran',th:'globe',h:'Washington propose à l\'Iran des négociations directes, le pétrole recule',
-   ch:'Un message signé de JD Vance et Scott Bessent attend une réponse de Téhéran. Le Brent perd 0,6 %.',
-   fig:['90,25 $','le baril de Brent (contrat de février) lundi matin, −0,61 %'],
-   b:['Selon un haut responsable iranien interrogé par Reuters, le vice-président américain JD Vance a proposé ce mois-ci des négociations directes à l\'Iran. Le message, également signé par le secrétaire au Trésor Scott Bessent selon Axios, indique que Washington a un plan et est prêt à le présenter sans intermédiaire. Téhéran n\'a pas encore répondu.',
-      'Lundi matin, le Brent recule de 0,61 %, à 90,25 $, et le WTI de 0,62 %, à 80,43 $. Pour l\'analyste Priyanka Sachdeva (Phillip Nova), l\'espoir d\'une percée diplomatique pèse sur les prix, mais les nouvelles attaques de pétroliers près d\'Oman ce week-end limitent la baisse.'],
-   y:'Le prix du pétrole contient une « prime de risque » liée au conflit. Une vraie négociation pourrait la faire fondre, et avec elle une partie de l\'inflation mondiale.',
-   w:['Négociation directe','des discussions entre deux pays sans passer par un médiateur, signe d\'une volonté plus forte d\'aboutir.']},
-  {id:'iran-conditions',rub:'monde',r:'Iran · Diplomatie',th:'globe',h:'Les sept conditions de Téhéran pour rouvrir Ormuz',
-   ch:'L\'Iran exige notamment la levée du blocus de ses ports et des sanctions sur son pétrole.',
-   fig:['7','conditions posées par l\'Iran avant de lever ses restrictions à Ormuz'],
-   b:['Selon Reuters, l\'Iran affirme qu\'il ne lèvera pas ses restrictions dans le détroit d\'Ormuz et ne reprendra pas les discussions tant que sept conditions ne seront pas remplies. Parmi elles : la fin des hostilités sur tous les fronts, la levée du blocus naval américain des ports iraniens, la levée des sanctions sur ses exportations de pétrole et le déblocage de ses avoirs gelés.',
-      'Dimanche, le ministre iranien des Affaires étrangères avait déjà déclaré que Téhéran ne menait pas de négociations sérieuses de cessez-le-feu.'],
-   y:'Entre une offre de dialogue et des conditions très exigeantes, la paix reste lointaine. Les marchés pétroliers vont osciller au gré des déclarations.',
-   w:['Avoirs gelés','de l\'argent appartenant à un pays, bloqué à l\'étranger par des sanctions et qu\'il ne peut pas utiliser.']},
-  {id:'puces7',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Puces : Trump exclut le veto, l\'Asie de l\'IA recule',
-   ch:'« Je vais la signer », répète le président. Séoul perd 1,6 %.',
-   fig:['−1,6 %','pour le Kospi à Séoul lundi'],
-   b:['Selon AP, les valeurs liées à l\'IA reculent lundi en Asie après l\'adoption par le Congrès de la loi qui limite l\'accès de la Chine aux technologies de puces avancées. Le Kospi perd 1,6 %, Hong Kong 1 %, Taïwan 0,4 % et le Nikkei 0,4 %, à 60 031 points.',
-      'Donald Trump a répété qu\'il signerait le texte : « Je pense que c\'est une loi qui peut causer beaucoup de problèmes, mais je vais la signer », a-t-il dit à NBC. Il a balayé la menace de représailles chinoises en évoquant sa « bonne relation » avec la Chine.'],
-   y:'Séoul et Taïwan sont les places les plus exposées aux puces. Leurs réactions servent de baromètre de l\'inquiétude sur ce sujet.',
-   w:['Représailles','des mesures prises par un pays pour répondre à une décision jugée hostile.']},
-  {id:'yen3',rub:'monde',r:'Japon · Devises',th:'bank',h:'Le yen passe au-delà de 162 pour un dollar',
-   ch:'Malgré une banque centrale qui monte ses taux, la monnaie japonaise continue de s\'affaiblir.',
-   fig:['162,24','yens pour un dollar lundi matin'],
-   b:['Lundi, le dollar s\'échange à 162,24 yens, contre 161,86 vendredi, selon AP. L\'euro recule légèrement, à 1,0684 $. La Banque du Japon a pourtant porté son taux à 1,5 % le 18 décembre, un plus haut depuis 31 ans.'],
-   y:'Quand une monnaie s\'affaiblit trop vite, le gouvernement peut intervenir en vendant des dollars pour la soutenir. Les investisseurs surveillent ce risque.',
-   w:['Intervention de change','l\'achat ou la vente de devises par un État ou sa banque centrale pour influencer le cours de sa monnaie.']},
-  {id:'asie4',rub:'marches-r',r:'Asie',th:'globe',h:'L\'Asie démarre la dernière semaine de l\'année en baisse',
-   ch:'Toutes les grandes places reculent, l\'Australie est fermée.',
-   fig:['60 031','points pour le Nikkei lundi, −0,4 %'],
-   b:['Lundi, le Nikkei recule de 0,4 %, à 60 031 points. Le Kospi perd 1,6 %, à 5 160 points, le Hang Seng 1 %, à 22 462 points, et Shanghai 0,1 %. La Bourse australienne est fermée pour un jour férié.'],
-   y:'Les fins d\'année sont souvent calmes en volume, mais la nouvelle loi américaine sur les puces pèse sur les places les plus technologiques.',
-   w:['Jour férié','un jour où la Bourse d\'un pays est fermée, comme le 28 décembre en Australie cette année.']},
-  {id:'futures',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street attendue en légère baisse pour sa dernière semaine',
-   ch:'Le S&P 500 est à moins de 5 % de son record, après une année « tumultueuse ».',
-   fig:['−0,3 %','pour les contrats à terme sur le S&P 500 lundi matin'],
-   b:['Lundi matin, les contrats à terme sur le S&P 500 reculent de 0,3 % et ceux du Dow Jones de 0,2 %, selon AP. Jeudi, avant Noël, le S&P 500 avait gagné 0,7 %, à 7 431 points.',
-      'Selon AP, l\'indice était tombé près de 12 % sous son record ce mois-ci, à cause de la peur de taux élevés et de régulations plus dures. Il est remonté à moins de 5 % de ce record. Depuis le début de l\'année, il gagne 8,6 % au 24 décembre, selon MarketReview.'],
-   y:'Les contrats à terme s\'échangent presque en continu : ils donnent une idée de l\'humeur de Wall Street avant son ouverture.',
-   w:['Contrats à terme sur indice','des contrats qui parient sur le niveau futur d\'un indice. Ils s\'échangent avant l\'ouverture de la Bourse.']},
-  {id:'semaine-fin2',rub:'marches-r',r:'Agenda',th:'up',h:'Dernière semaine de 2026 : le programme',
-   ch:'Quatre séances, les minutes de la Fed mercredi, puis le Nouvel An.',
-   fig:['4','séances avant le Nouvel An'],
-   b:['Paris et Wall Street rouvrent aujourd\'hui. Mercredi 30 décembre, à 20 h, heure de Paris, la Fed publie les minutes de sa réunion des 8 et 9 décembre. Jeudi 31, le marché obligataire américain ferme plus tôt. Vendredi 1er janvier, les Bourses sont fermées. Elles reprennent lundi 4 janvier.'],
-   y:'Les dernières séances fixent la performance annuelle de chaque indice : elles sont scrutées par les gérants de fonds.',
-   w:['Performance annuelle','la variation d\'un indice ou d\'un placement entre le 1er janvier et le 31 décembre.']},
-  {id:'applied',rub:'entreprises',r:'Tech · Puces',th:'bars',h:'Ce que les fabricants de machines à puces risquent en Chine',
-   ch:'Applied Materials réalise plus d\'un quart de son chiffre d\'affaires en Chine.',
-   fig:['27 %','du chiffre d\'affaires d\'Applied Materials réalisé en Chine en 2026'],
-   b:['Selon StockAnalysis, Applied Materials, l\'un des grands fabricants de machines pour produire des puces, a réalisé 9,33 milliards de dollars de ventes en Chine sur son exercice 2026, soit 27 % de son chiffre d\'affaires. La nouvelle loi américaine impose aussi aux fabricants d\'équipements de s\'aligner sur les restrictions.',
-      'Donald Trump estime que le texte laisse de la place pour protéger les puces les plus avancées tout en vendant des puces plus standards à l\'étranger.'],
-   y:'Quand un client représente plus d\'un quart des ventes, le perdre peut faire chuter les bénéfices. C\'est le risque de dépendance à un seul marché.',
-   w:['Chiffre d\'affaires','le total des ventes d\'une entreprise sur une période, avant de retirer les coûts.']},
-  {id:'krach1987',rub:'culture',r:'Culture et histoire',th:'book',h:'1987 : le Lundi noir, −22,6 % en une seule séance',
-   ch:'Le 19 octobre 1987, Wall Street connaît la pire journée de son histoire.',
-   fig:['−22,6 %','la chute du Dow Jones le 19 octobre 1987'],
-   b:['Au milieu des années 1980, Wall Street monte fortement. En 1987, les inquiétudes grandissent : hausse des taux, déficit commercial américain, dollar fragile. La semaine précédente, la Bourse a déjà nettement reculé.',
-      'Le lundi 19 octobre 1987, la panique se propage d\'Asie à l\'Europe puis à New York. Le Dow Jones perd 22,6 % en une journée, soit 508 points. Des programmes informatiques de « l\'assurance de portefeuille », qui vendent automatiquement quand les prix baissent, accélèrent la chute.',
-      'Le lendemain, la Fed, dirigée depuis peu par Alan Greenspan, annonce qu\'elle fournira toutes les liquidités nécessaires au système financier. La panique se calme. Contrairement à 1929, l\'économie n\'entre pas en récession.'],
-   y:'Le Lundi noir a montré que des ventes automatiques peuvent amplifier une chute, et qu\'une réaction rapide de la banque centrale peut éviter le pire.',
-   w:['Coupe-circuit','une pause automatique des échanges quand une Bourse chute trop vite, mise en place après 1987 pour éviter la panique.']}
+  {id:'cuba',rub:'monde',r:'États-Unis · Cuba',th:'globe',h:'Les États-Unis frappent Cuba, les marchés restent calmes',
+   ch:'Washington a visé des installations militaires à La Havane. Les investisseurs parient sur un conflit limité.',
+   fig:['15,43','l\'indice de la peur (VIX) lundi soir, +4,12 %, un niveau encore calme'],
+   b:['Tôt lundi, les forces américaines ont frappé des installations militaires à La Havane. Donald Trump a parlé d\'une « frappe de précision » contre le programme de drones et de missiles cubain, une menace « directe » selon lui, tout en reconnaissant qu\'il n\'avait pas de preuve d\'une attaque imminente, selon Vista Partners. Il a dit ne pas prévoir d\'autres frappes pour l\'instant, sauf si Cuba ripostait.',
+      'Le président cubain Miguel Díaz-Canel a écarté toute attaque contre Washington, tout en affirmant le droit de Cuba à se défendre. Pour le stratège Marko Papic (BCA Research), cité par Pollar, l\'opération vise à détourner l\'attention de la guerre impopulaire avec l\'Iran.',
+      'Réaction des marchés : modeste. L\'or a reculé, le dollar s\'est raffermi et les compagnies de croisière et aériennes ont baissé. Mardi, l\'Asie rebondit, faute de riposte immédiate.'],
+   y:'Les marchés ne réagissent pas à la gravité morale d\'un événement, mais à son effet attendu sur l\'économie. Une frappe jugée limitée bouge peu les prix.',
+   w:['Escalade','l\'enchaînement de représailles qui transforme un incident en conflit plus large. C\'est ce que redoutent les marchés.']},
+  {id:'puces8',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'Volte-face : Trump ne signera pas la loi sur les puces, mais la laisse passer',
+   ch:'Le président la juge « inutile » et dangereuse pour les relations avec Pékin. Elle deviendra quand même loi.',
+   fig:['331-0','le vote de la Chambre des représentants sur la loi'],
+   b:['Dimanche, Donald Trump a écrit qu\'il ne signerait pas l\'Export Controls Modernization Act, « parce qu\'il n\'est pas nécessaire », mais qu\'il laisserait « cette loi malavisée » avancer, selon ABC News. Quelques jours plus tôt, il avait dit qu\'il la signerait.',
+      'Il estime qu\'elle nuira aux relations avec la Chine, poussera Pékin à accélérer sa propre production de puces et pénalisera les agriculteurs américains. Le texte classe les puces en catégories « restreintes », comme les Blackwell de Nvidia, et « couvertes », comme l\'ancienne H200. Lundi, Micron a perdu près de 3 % et AMD plus de 2 %.'],
+   y:'Aux États-Unis, une loi peut entrer en vigueur sans la signature du président s\'il ne la signe pas et n\'y oppose pas son veto dans un délai de dix jours. Ici, Trump marque son désaccord sans bloquer le Congrès.',
+   w:['Veto','le pouvoir du président de refuser une loi. Le Congrès peut passer outre avec une majorité des deux tiers.']},
+  {id:'petrole10',rub:'monde',r:'Énergie',th:'globe',h:'Le pétrole entre Cuba et l\'Iran',
+   ch:'Le Brent a brièvement grimpé après la frappe, avant de revenir à son niveau.',
+   fig:['90,88 $','le Brent (contrat de février) mardi matin, +0,81 %'],
+   b:['Lundi, le Brent pour février a fini à 90,15 $ (−0,72 %), et le WTI à 79,89 $ (−1,29 %), selon Kaohoon. Le pétrole a brièvement monté après les frappes sur Cuba, puis a rendu ses gains, les opérateurs misant sur la diplomatie entre Washington et Téhéran. Mardi matin, le Brent remonte de 0,81 %, à 90,88 $.'],
+   y:'Cuba n\'est pas un grand producteur de pétrole : la frappe compte moins pour le baril que les négociations avec l\'Iran.',
+   w:['Contrat de février','le contrat à terme pour une livraison de pétrole en février. C\'est le prix de référence en ce moment.']},
+  {id:'fed5',rub:'monde',r:'États-Unis · Fed',th:'bank',h:'Demain, les minutes de la Fed',
+   ch:'Les marchés y chercheront le rythme des hausses de taux en 2027.',
+   fig:['5,04 %','le taux à 10 ans américain lundi'],
+   b:['Mercredi, la Fed publie le compte rendu de sa réunion de décembre. Ses taux directeurs sont aujourd\'hui entre 4 % et 4,25 %, selon MoneyVox. Les investisseurs attendent des indices sur le rythme des hausses de taux en 2027, selon Kaohoon. Le taux à 10 ans est monté à 5,04 % lundi.'],
+   y:'Si les minutes montrent une Fed prête à monter vite ses taux, les actions et les obligations pourraient reculer.',
+   w:['Taux directeur','le taux auquel la banque centrale prête aux banques. Il oriente tous les autres taux.']},
+  {id:'wallst6',rub:'marches-r',r:'Wall Street',th:'up',h:'Wall Street recule légèrement, les puces pèsent',
+   ch:'Le Nasdaq perd 0,38 %, les valeurs défensives résistent.',
+   fig:['7 419','points pour le S&P 500 lundi, −0,16 %'],
+   b:['Lundi, le S&P 500 a reculé de 0,16 %, à 7 419 points, le Dow Jones de 0,11 %, à 50 482 points, et le Nasdaq de 0,38 %, à 25 091 points. Les fabricants de puces ont souffert du revirement de Trump sur la loi anti-Chine.',
+      'Les valeurs défensives ont tenu : Dollar Tree, une chaîne de magasins à petits prix, a gagné 4,3 %, la meilleure performance du S&P 500. Le VIX a monté de 4,12 %, à 15,43.'],
+   y:'En période d\'incertitude, les investisseurs se tournent vers des entreprises dont l\'activité dépend peu de la conjoncture : alimentation, petits prix, santé.',
+   w:['Valeur défensive','une action d\'entreprise dont les ventes restent stables même quand l\'économie ralentit.']},
+  {id:'cac7',rub:'marches-r',r:'Bourse de Paris',th:'up',h:'Le CAC 40 franchit 8 400 points, septième hausse d\'affilée',
+   ch:'TotalEnergies profite des tensions, STMicro souffre des puces.',
+   fig:['8 401','points pour le CAC 40 lundi, +0,23 %'],
+   b:['Lundi, le CAC 40 a gagné 0,23 %, à 8 401 points, sa septième séance de hausse d\'affilée, avec de faibles volumes, selon MoneyVox. TotalEnergies a pris 0,98 %, à 79,66 €, porté par les tensions géopolitiques.',
+      'STMicroelectronics a reculé de 1,17 %, à 41,98 €, pénalisé par les restrictions américaines sur les puces. L\'action gagne malgré tout 87 % depuis janvier.'],
+   y:'Sept hausses d\'affilée, c\'est une série rare. Mais avec peu d\'échanges, elle reflète surtout l\'absence de vendeurs pendant les fêtes.',
+   w:['Volumes faibles','peu d\'actions échangées. Les prix bougent alors plus facilement, dans un sens ou dans l\'autre.']},
+  {id:'asie5',rub:'marches-r',r:'Asie',th:'globe',h:'L\'Asie rebondit, Séoul en tête',
+   ch:'Sans riposte cubaine, les investisseurs reprennent confiance.',
+   fig:['+1,33 %','pour le Kospi à Séoul mardi'],
+   b:['Mardi, le Nikkei a gagné 0,74 %, à 60 391 points, le Kospi 1,33 %, à 5 207 points, et Hong Kong 0,69 %. Selon Kaohoon, les investisseurs craignent moins que les frappes sur Cuba mènent à une confrontation plus large.'],
+   y:'L\'absence de mauvaise nouvelle est parfois une bonne nouvelle pour la Bourse.',
+   w:['Appétit pour le risque','l\'envie des investisseurs d\'acheter des actifs risqués, comme les actions. Il baisse quand l\'inquiétude monte.']},
+  {id:'refuges2',rub:'marches-r',r:'Or et crypto',th:'up',h:'L\'or ne joue pas son rôle de refuge',
+   ch:'Malgré la frappe sur Cuba, le métal jaune a perdu plus de 1 %.',
+   fig:['−17 %','environ, pour l\'or depuis janvier, selon MoneyVox'],
+   b:['Lundi, l\'or a reculé d\'environ 1,1 %, à 3 606,60 $ l\'once, selon Vista Partners. Il perd environ 17 % depuis janvier, selon MoneyVox. Le bitcoin a cédé environ 1,8 %, à 48 719 $. Mardi matin, l\'or remonte de 0,59 %, selon Kaohoon.'],
+   y:'Avec des taux à plus de 5 %, garder de l\'or, qui ne rapporte rien, coûte cher. C\'est pourquoi il réagit moins aux crises cette année.',
+   w:['Valeur refuge','un placement vers lequel les investisseurs se tournent en cas de crise, comme l\'or, le dollar ou les obligations d\'État.']},
+  {id:'casino',rub:'entreprises',r:'Distribution',th:'bars',h:'Plesio, l\'ex-Casino, bondit de 43 % grâce à sa restructuration',
+   ch:'Un accord avec les créanciers efface plus d\'un milliard d\'euros de dette.',
+   fig:['1,14 Md€','environ de dette en moins pour Plesio'],
+   b:['Lundi, Plesio, l\'ancien groupe Casino, a bondi de 43,08 %, à 0,13 €, après un accord de restructuration financière : 390 millions d\'euros de fonds propres et environ 1,14 milliard d\'euros de dette en moins, selon MoneyVox. Une sortie de la cote reste possible.'],
+   y:'Une action à 0,13 € qui bondit de 43 % reste une action à très haut risque. Pour les anciens actionnaires, une restructuration se traduit souvent par une forte dilution.',
+   w:['Restructuration financière','un accord entre une entreprise en difficulté et ses créanciers pour réduire sa dette, souvent en échange d\'une partie du capital.']},
+  {id:'moderna',rub:'entreprises',r:'Santé',th:'bars',h:'Moderna recule de 8 %, mais reste la star de l\'année',
+   ch:'Les investisseurs encaissent leurs gains après une hausse spectaculaire.',
+   fig:['+682 %','la hausse de Moderna depuis janvier, selon Vista Partners'],
+   b:['Lundi, Moderna a perdu environ 8 %, les investisseurs prenant leurs bénéfices. L\'action gagne malgré tout 682 % sur l\'année, selon Vista Partners.'],
+   y:'En fin d\'année, certains investisseurs vendent leurs plus belles réussites pour sécuriser leurs gains. On appelle cela des prises de bénéfices.',
+   w:['Prise de bénéfices','la vente d\'une action qui a beaucoup monté, pour transformer un gain potentiel en gain réel.']},
+  {id:'cuba1962',rub:'culture',r:'Culture et histoire',th:'book',h:'Octobre 1962 : la crise des missiles de Cuba et les marchés',
+   ch:'Treize jours où le monde a frôlé la guerre nucléaire, et une leçon sur la réaction des Bourses aux crises.',
+   fig:['13','jours de crise, du 16 au 28 octobre 1962'],
+   b:['En octobre 1962, des avions espions américains découvrent que l\'Union soviétique installe des missiles nucléaires à Cuba, à moins de 200 kilomètres de la Floride. Le président John F. Kennedy décide un blocus naval de l\'île. Pendant treize jours, le monde retient son souffle.',
+      'Le 28 octobre, le dirigeant soviétique Nikita Khrouchtchev accepte de retirer les missiles, en échange de la promesse américaine de ne pas envahir Cuba et, secrètement, du retrait de missiles américains en Turquie.',
+      'À Wall Street, la crise s\'ajoute à une année déjà difficile, marquée par un krach au printemps 1962. Mais dès la fin de la crise, la Bourse repart. Pour beaucoup d\'historiens des marchés, c\'est un exemple classique : les chocs géopolitiques font peur, mais leurs effets en Bourse sont souvent de courte durée.'],
+   y:'Soixante-quatre ans plus tard, Cuba revient dans l\'actualité. L\'histoire montre que les Bourses réagissent surtout à ce qu\'une crise change pour l\'économie.',
+   w:['Blocus','l\'encerclement d\'un pays ou d\'un port pour empêcher les navires d\'entrer ou de sortir.']}
 ];
-const UNE=['iran-talks','puces7','futures','krach1987','iran-conditions','asie4','applied','yen3','semaine-fin2'];
-const ESSENTIEL=['Washington propose des négociations directes à l\'Iran ; le Brent recule à 90,25 $.','La loi sur les puces pèse sur l\'Asie : Séoul −1,6 %, Tokyo −0,4 %. Trump exclut le veto.','Dernière semaine de 2026 : minutes de la Fed mercredi, Bourses fermées le 1er janvier.'];
-const FIGDAY=['7','Les conditions posées par l\'Iran avant de lever ses restrictions dans le détroit d\'Ormuz.'];
+const UNE=['cuba','puces8','wallst6','cac7','cuba1962','petrole10','asie5','fed5','refuges2','casino','moderna'];
+const ESSENTIEL=['Les États-Unis frappent des installations militaires à Cuba ; les marchés parient sur un conflit limité.','Volte-face de Trump : il ne signera pas la loi sur les puces, mais la laisse devenir loi.','Le CAC 40 aligne sept hausses d\'affilée (8 401 points) ; Wall Street recule légèrement.'];
+const FIGDAY=['7','Le nombre de séances de hausse d\'affilée du CAC 40, qui a franchi 8 400 points lundi.'];
 const AGENDA=[
-  ['9 h','Reprise de la Bourse de Paris','Après six hausses d\'affilée'],
-  ['15 h 30','Reprise de Wall Street','Contrats à terme en baisse de 0,3 %'],
+  ['9 h','Ouverture de la Bourse de Paris','Huitième hausse en vue ?'],
+  ['Aujourd\'hui','Indice Case-Shiller des prix immobiliers américains',''],
   ['Merc. 30','Minutes de la Fed','À 20 h, heure de Paris'],
-  ['Jeu. 31','Dernière séance de 2026','Fermeture anticipée du marché obligataire américain'],
-  ['Ven. 1er','Nouvel An : Bourses fermées','Date limite pour la loi sur les puces']
+  ['Jeu. 31','Dernière séance de 2026, écourtée à Paris','Inscriptions au chômage aux États-Unis, activité en Chine'],
+  ['Ven. 1er','Nouvel An : Bourses fermées','']
 ];
-const LESSON={t:'La prime de risque géopolitique sur le pétrole',steps:[
-  ['Le prix « normal »','Sans crise, le prix du pétrole dépend surtout de l\'offre et de la demande mondiales.'],
-  ['La peur fait monter le prix','Quand une guerre menace un grand producteur ou une route maritime, les acheteurs paient plus pour se protéger d\'une pénurie.'],
-  ['La prime peut fondre vite','Une négociation, un cessez-le-feu ou une simple déclaration peuvent faire baisser le prix en quelques heures.'],
-  ['Comment l\'estimer','On compare le prix actuel au niveau d\'avant la crise. L\'écart donne une idée de la prime.']],
-  chart:{t:'Prix du Brent en 2026',max:130,rows:[['Fin février','avant les frappes contre l\'Iran',72,'≈ 72 $'],['Octobre','moyenne, au pic du choc',124,'124 $',1],['18 déc.','clôture',90.01,'90,01 $'],['28 déc.','lundi matin',90.25,'90,25 $']],note:'Sources : AP, Sud Radio, EnergyNow, Reuters via Business Recorder.'}};
+const LESSON={t:'Les valeurs refuges, et pourquoi elles ne marchent pas toujours',steps:[
+  ['Le principe','En cas de crise, les investisseurs vendent les actifs risqués et achètent des placements jugés sûrs : or, dollar, obligations d\'État.'],
+  ['L\'or','Il ne dépend d\'aucun État ni d\'aucune entreprise. Mais il ne verse aucun intérêt.'],
+  ['Le coût des taux élevés','Quand une obligation sans risque rapporte 5 %, garder de l\'or a un coût. Il attire alors moins.'],
+  ['Une leçon de 2026','Malgré les guerres, l\'or a reculé d\'environ 17 % cette année, alors que le S&P 500 a monté.']],
+  chart:{t:'Performance depuis janvier 2026',max:90,rows:[['STMicro','action française',87,'+87 %'],['TotalEnergies','action française',43,'+43 %'],['S&P 500','indice, au 24 déc.',8.6,'+8,6 %'],['Or','valeur refuge',0.5,'≈ −17 %',1],['Bitcoin','',0.5,'≈ −45 %']],note:'Les baisses sont affichées sans longueur de barre : lire la valeur. Sources : MoneyVox, MarketReview, BBN Times.'}};
 const GLOSS=[
-  ['Prime de risque géopolitique','La part d\'un prix due à la peur d\'un conflit.'],
-  ['Avoirs gelés','De l\'argent d\'un pays bloqué à l\'étranger par des sanctions.'],
-  ['Intervention de change','L\'achat ou la vente de devises par un État pour soutenir sa monnaie.'],
-  ['Contrats à terme sur indice','Des contrats qui parient sur le niveau futur d\'un indice.'],
-  ['Coupe-circuit','Une pause automatique des échanges en cas de chute brutale.']
+  ['Escalade','L\'enchaînement de représailles qui élargit un conflit.'],
+  ['Valeur défensive','Une action dont les ventes restent stables quand l\'économie ralentit.'],
+  ['Valeur refuge','Un placement recherché en cas de crise, comme l\'or ou le dollar.'],
+  ['Restructuration financière','Un accord pour réduire la dette d\'une entreprise en difficulté.'],
+  ['Prise de bénéfices','La vente d\'une action qui a beaucoup monté, pour sécuriser le gain.']
 ];
 const QUIZ=[
-  {q:'Qui a proposé des négociations directes à l\'Iran, selon Reuters ?',o:['Le vice-président JD Vance','Le président de la Fed','Le secrétaire général de l\'ONU'],a:0,e:'Le message était aussi signé par Scott Bessent, selon Axios.'},
-  {q:'Combien de conditions l\'Iran pose-t-il pour lever ses restrictions à Ormuz ?',o:['Deux','Sept','Douze'],a:1,e:'Dont la levée du blocus naval de ses ports et des sanctions sur son pétrole.'},
-  {q:'Quelle part de son chiffre d\'affaires Applied Materials réalise-t-il en Chine ?',o:['5 %','27 %','60 %'],a:1,e:'9,33 milliards de dollars sur l\'exercice 2026.'},
-  {q:'De combien le Dow Jones a-t-il chuté le 19 octobre 1987 ?',o:['−2,6 %','−22,6 %','−52,6 %'],a:1,e:'La pire séance de son histoire, soit 508 points.'},
-  {q:'Comment estimer la prime de risque sur le pétrole ?',o:['En comparant le prix actuel à celui d\'avant la crise','En regardant le prix de l\'or','En lisant les minutes de la Fed'],a:0,e:'Le Brent valait environ 72 $ avant les frappes contre l\'Iran, contre environ 90 $ aujourd\'hui.'}
+  {q:'Qu\'a décidé Trump pour la loi sur les puces ?',o:['Il y a opposé son veto','Il ne la signe pas, mais la laisse devenir loi','Il l\'a signée en direct'],a:1,e:'Il la juge « inutile » mais laisse le Congrès l\'emporter.'},
+  {q:'Comment l\'or a-t-il réagi à la frappe sur Cuba ?',o:['Il a bondi de 10 %','Il a reculé d\'environ 1 %','Il n\'a pas coté'],a:1,e:'Avec des taux élevés, l\'or joue moins son rôle de refuge cette année.'},
+  {q:'Combien de séances de hausse d\'affilée pour le CAC 40 lundi ?',o:['Trois','Cinq','Sept'],a:2,e:'Il a fini à 8 401 points, avec de faibles volumes.'},
+  {q:'Qu\'est-ce qu\'une valeur défensive ?',o:['Une entreprise d\'armement','Une action dont les ventes restent stables quand l\'économie ralentit','Une obligation d\'État'],a:1,e:'Lundi, Dollar Tree a été la meilleure performance du S&P 500 (+4,3 %).'},
+  {q:'Comment s\'est terminée la crise des missiles de Cuba en 1962 ?',o:['Par une guerre','Par le retrait des missiles soviétiques','Par l\'invasion de Cuba'],a:1,e:'Le 28 octobre 1962, Khrouchtchev a accepté de retirer les missiles.'}
 ];
 const ARCHIVES=[
+  ['29 déc. 2026','Frappe américaine sur Cuba, volte-face de Trump sur les puces, le CAC 40 à 8 401, la crise des missiles de 1962'],
   ['28 déc. 2026','Washington propose de négocier avec l\'Iran, les puces pèsent sur l\'Asie, le Lundi noir de 1987'],
   ['27 déc. 2026','Ormuz et la guerre des versions, le bilan 2026 en Bourse, le bitcoin à Noël, la crise asiatique de 1997'],
   ['26 déc. 2026','Récap de Noël : la loi sur les puces, S&P 500 +1,8 %, CAC 40 +2,79 %, la bulle Internet de 2000'],
@@ -340,11 +354,12 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['Business Recorder (Reuters), le pétrole et les négociations avec l\'Iran','https://www.brecorder.com/news/40455589/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions'],
-  ['AP via ClickOnDetroit, l\'Asie lundi','https://www.clickondetroit.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/'],
-  ['StockAnalysis, Trump exclut le veto','https://stockanalysis.com/news/trump-will-sign-chip-export-bill/'],
-  ['MarketReview, la dernière semaine de 2026','https://www.marketreview.com/news/us-markets-christmas-2026/'],
-  ['Stockcircle, Ormuz et la réponse américaine','https://stockcircle.com/feed/iran-claims-new-tanker-mine-blasts-in-the-strait-of-hormuz-us-calls-it-a-lie-as-4657bee0']
+  ['Vista Partners, Wall Street le 28 décembre','https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/'],
+  ['Pollar, la frappe sur Cuba','https://pollar.news/en/event/stocks-slip-after-cuba-strike'],
+  ['ABC News, Trump ne signera pas la loi sur les puces','https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507'],
+  ['Kaohoon, l\'Asie mardi et le pétrole','https://www.kaohooninternational.com/markets/597358'],
+  ['MoneyVox, le journal de la Bourse du 28 décembre','https://www.moneyvox.fr/bourse/actualites/111912/7e-seance-de-hausse-pour-le-cac-40-le-journal-de-la-bourse-du-lundi-28-decembre-2026'],
+  ['Quartz, la frappe et les marchés','https://qz.com/stocks-slip-trump-china-chip-curbs-cuba-strike-122826']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
