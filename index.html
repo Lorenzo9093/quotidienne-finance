@@ -184,7 +184,7 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
     <div class="pad ab">
       <button class="back" id="back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Retour</button>
       <div class="brand">Ma quotidienne <b>finance</b></div>
-      <div class="d" id="dt">Ven. 1er janv.</div>
+      <div class="d" id="dt">Sam. 2 janv.</div>
     </div>
     <div class="pad chips" id="chips"></div>
     <div class="prog"><i id="prog"></i></div>
@@ -213,134 +213,140 @@ nav.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EDITION='2027-01-01';
-const EDITION_LABEL='Vendredi 1er janvier 2027';
+const EDITION='2027-01-02';
+const EDITION_LABEL='Samedi 2 janvier 2027';
 
 /* ---------- edition content ---------- */
 const IDX=[
-  {f:'États-Unis · clôture du 31 déc.',nm:'S&P 500',v:'7 266',c:'−0,9 %',u:0,w:'Quatrième baisse d\'affilée. +6,1 % sur 2026.'},
-  {f:'France · clôture du 31 déc.',nm:'CAC 40',v:'8 378',c:'−0,32 %',u:0,w:'+2,80 % sur 2026 (+6,15 % dividendes réinvestis), loin derrière l\'Europe.'},
-  {f:'Japon · clôture annuelle (30 déc.)',nm:'Nikkei 225',v:'61 060',c:'+21,3 % sur 2026',u:1,w:'Tokyo rouvre le lundi 4 janvier.'}
+  {f:'États-Unis · semaine',nm:'S&P 500',v:'7 266',c:'−2,2 %',u:0,w:'Quatre baisses d\'affilée pour finir 2026. Reprise lundi 4 janvier.'},
+  {f:'France · semaine',nm:'CAC 40',v:'8 378',c:'−0,05 %',u:0,w:'Quasi stable sur la semaine (calcul sur les clôtures du 24 et du 31 décembre).'},
+  {f:'Japon · semaine',nm:'Nikkei 225',v:'61 060',c:'+1,35 %',u:1,w:'Calcul sur les clôtures du 25 et du 30 décembre. Tokyo rouvre lundi.'}
 ];
 const MK=[
-  {n:'Nasdaq',s:'Clôture du 31 déc. · +5,4 % sur 2026',v:'24 493',c:'−1 %',u:0},
-  {n:'Dow Jones',s:'Clôture du 31 déc. · +3 % sur 2026',v:'49 521',c:'−0,9 %',u:0},
-  {n:'Pétrole Brent',s:'Contrat de mars · +48 % sur 2026',v:'90,33 $',c:'+7,13 %',u:1},
-  {n:'Pétrole WTI',s:'Contrat de février',v:'80,87 $',c:'+5,91 %',u:1},
-  {n:'Taux à 10 ans américain',s:'4,18 % fin 2025',v:'5,21 %',c:'+0,15 pt',u:1},
-  {n:'Or',s:'−36 % depuis son record de janvier',v:'3 576 $',c:'+1,45 %',u:1},
-  {n:'Argent (métal)',s:'31 déc.',v:'42,15 $',c:'+4,41 %',u:1},
-  {n:'Euro/dollar',s:'30 déc. · −9,6 % sur 2026',v:'1,061',c:'—',u:0},
-  {n:'Bitcoin',s:'31 déc., 13 h à New York',v:'≈ 49 040 $',c:'—',u:1}
+  {n:'Nasdaq',s:'Sur la semaine',v:'24 493',c:'−2,8 %',u:0},
+  {n:'Dow Jones',s:'Sur la semaine',v:'49 521',c:'−2 %',u:0},
+  {n:'Pétrole Brent',s:'Contrat de mars, clôture du 31 déc.',v:'90,33 $',c:'+7,13 %',u:1},
+  {n:'Taux à 10 ans américain',s:'31 déc.',v:'5,20 %',c:'+0,14 pt',u:1},
+  {n:'Taux à 2 ans américain',s:'31 déc.',v:'4,96 %',c:'+0,12 pt',u:1},
+  {n:'Or',s:'31 déc.',v:'3 576 $',c:'+1,45 %',u:1},
+  {n:'Euro/dollar',s:'30 déc. · plus bas en 22 mois',v:'1,061',c:'—',u:0},
+  {n:'Bitcoin',s:'1er janv., après les frappes',v:'47 279 $',c:'≈ −5 %',u:0},
+  {n:'Ether',s:'1er janv.',v:'1 549 $',c:'−3 %',u:0}
 ];
 const RUBS=[['une','À la une'],['marches-r','Marchés'],['monde','Monde'],['entreprises','Entreprises'],['culture','Culture']];
 const ARTS=[
-  {id:'iran7',rub:'monde',r:'Moyen-Orient',th:'globe',h:'Washington envisage de nouvelles frappes contre l\'Iran, le pétrole s\'envole',
-   ch:'La dernière séance de 2026 a été dominée par la peur d\'une reprise de la guerre. Téhéran se dit « prêt ».',
-   fig:['+7,13 %','la hausse du Brent (contrat de mars) jeudi, à 90,33 $'],
-   b:['Selon le New York Times, cité par Boursorama et Kitco, l\'administration Trump envisage une nouvelle série de frappes contre l\'Iran. Le ministre iranien des Affaires étrangères, Abbas Araghchi, a répondu sur Telegram : « Ne nous menacez pas », en affirmant que son pays était prêt à la guerre, selon StockTitan.',
-      'L\'armée iranienne affirme que sept navires ont heurté des mines près du détroit d\'Ormuz dans la nuit. Le Centre conjoint d\'information maritime juge ces récits non confirmés, mais compte 22 navires touchés dans le détroit en décembre. Kitco signale aussi de nouvelles attaques des Houthis en Arabie saoudite.'],
-   y:'Il y a deux jours, Washington proposait encore de négocier. Ce revirement montre que la prime de risque géopolitique sur le pétrole peut revenir en une séance.',
-   w:['Mine navale','un explosif placé dans l\'eau, qui se déclenche au passage d\'un navire. Elle sert à bloquer un passage maritime.']},
-  {id:'wallst9',rub:'marches-r',r:'Wall Street · Bilan',th:'up',h:'Wall Street finit 2026 sur quatre baisses d\'affilée, mais en hausse de 6 %',
-   ch:'Le S&P 500 recule de 2,2 % sur la semaine et de 1 % en décembre, son quatrième mois de baisse.',
-   fig:['+6,1 %','la hausse du S&P 500 en 2026'],
-   b:['Jeudi, le S&P 500 a perdu 0,9 %, à 7 266 points, le Dow Jones 0,9 %, à 49 521 points, et le Nasdaq 1 %, à 24 493 points, selon AP. Sur la semaine, le S&P 500 cède 2,2 % et le Nasdaq 2,8 %.',
-      'Sur l\'année, le S&P 500 gagne 6,1 %, le Nasdaq 5,4 % et le Dow Jones 3 %. Selon StockTitan, décembre est le quatrième mois de baisse d\'affilée pour le S&P 500.'],
-   y:'Une année positive peut cacher une fin difficile. Les investisseurs abordent 2027 avec un pétrole cher et une Fed qui pourrait encore monter ses taux.',
-   w:['Série de baisses','plusieurs séances de recul consécutives. Elle renseigne sur l\'humeur du marché, pas sur la suite.']},
-  {id:'cac2026b',rub:'marches-r',r:'Paris · Bilan',th:'up',h:'Le CAC 40 boucle 2026 à +2,80 %, à la traîne de l\'Europe',
-   ch:'Le luxe et l\'automobile ont pesé. L\'indice avait pourtant battu son record en août.',
-   fig:['8 378','points pour le CAC 40 à la clôture du 31 décembre'],
-   b:['Jeudi, pour une demi-séance, le CAC 40 a reculé de 0,32 %, à 8 377,92 points, selon MoneyVox. Sur l\'année, il gagne 2,80 % hors dividendes et 6,15 % dividendes bruts réinvestis, selon FranceTransactions. Son record de clôture, 8 726 points, date du 10 août.',
-      'Le luxe (Kering, Hermès, LVMH) et l\'automobile (Stellantis, Renault) ont freiné l\'indice. Pour 2027, Boursorama cite trois risques : l\'élection présidentielle française, le conflit au Moyen-Orient et la politique des banques centrales.'],
-   y:'Le CAC 40 est très exposé au luxe. Quand ce secteur souffre, Paris fait moins bien que les autres places européennes.',
-   w:['Demi-séance','une séance de Bourse raccourcie, par exemple la veille du Nouvel An, quand Paris ferme à 14 h.']},
-  {id:'europe26',rub:'marches-r',r:'Europe · Bilan',th:'bars',h:'Bruxelles, Amsterdam et Milan, grands gagnants européens de 2026',
-   ch:'Le BEL 20 bondit de près de 23 %, le Stoxx 600 de 11,9 %.',
-   fig:['+22,87 %','la hausse du BEL 20 belge en 2026'],
-   b:['Selon FranceTransactions, le BEL 20 de Bruxelles a gagné 22,87 % en 2026, l\'AEX d\'Amsterdam 20,56 %, le FTSE MIB de Milan 16,31 % et l\'IBEX 35 de Madrid 12,40 %. L\'indice européen Stoxx 600 progresse de 11,9 %, le FTSE 100 de Londres de 10,3 % et le DAX de Francfort de 5,76 %.'],
-   y:'Chaque indice reflète les secteurs de son pays. Les banques et l\'énergie ont porté le sud de l\'Europe, le luxe a pénalisé Paris.',
-   w:['Stoxx 600','un indice qui réunit 600 grandes, moyennes et petites entreprises de 17 pays européens.']},
-  {id:'petrole13',rub:'monde',r:'Énergie',th:'globe',h:'Le pétrole termine 2026 en hausse de près de 50 %',
-   ch:'Le Brent repasse au-dessus de 90 $ le dernier jour de l\'année.',
-   fig:['+48 %','la hausse du Brent (contrat de mars) en 2026'],
-   b:['Jeudi, le Brent pour livraison en mars a bondi de 7,13 %, à 90,33 $, et le WTI pour février de 5,91 %, à 80,87 $, selon StockTitan. Sur l\'année, le Brent gagne 48 % et le WTI près de 41 %.',
-      'La veille, les cours avaient chuté après une hausse de 8,5 millions de barils des stocks américains, selon MoneyVox. La peur de nouvelles frappes contre l\'Iran a tout effacé.'],
-   y:'Le pétrole est l\'actif qui a le plus réagi à la géopolitique en 2026. Sa hausse nourrit l\'inflation, et donc les hausses de taux.',
-   w:['Échéance','la date de livraison d\'un contrat pétrolier. Le prix du contrat de mars peut différer de celui de février.']},
-  {id:'cuivre',rub:'monde',r:'Commerce',th:'globe',h:'Droits de douane de 15 % sur le cuivre américain dès aujourd\'hui',
-   ch:'Donald Trump taxe le cuivre raffiné importé. Le taux doit passer à 30 % en 2028.',
-   fig:['15 %','les droits de douane sur le cuivre raffiné importé aux États-Unis, dès le 1er janvier'],
-   b:['Selon Kitco, Donald Trump a annoncé des droits de douane de 15 % sur les importations de cuivre raffiné à partir du 1er janvier 2027, puis de 30 % en 2028. Jeudi, les contrats à terme sur le cuivre à New York ont grimpé jusqu\'à 18 % en séance.',
-      'Les producteurs installés aux États-Unis en profitent : Freeport-McMoRan a bondi de 12,53 %, Hudbay Minerals de 13,05 %, selon StockTitan.'],
-   y:'Un droit de douane renchérit le produit importé. Les producteurs locaux peuvent alors vendre plus cher, mais les industriels qui utilisent le cuivre paient plus.',
-   w:['Cuivre raffiné','du cuivre purifié, prêt à servir pour les câbles électriques, les moteurs ou les centres de données.']},
-  {id:'taux11',rub:'monde',r:'États-Unis · Taux',th:'bank',h:'Le taux à 10 ans américain grimpe à 5,21 %',
-   ch:'Un bond d\'un point en un an, qui rend l\'argent plus cher pour les ménages et les entreprises.',
-   fig:['5,21 %','le taux à 10 ans américain jeudi, contre 4,18 % fin 2025'],
-   b:['Jeudi, le rendement de l\'emprunt d\'État américain à 10 ans est monté à 5,21 %, contre 5,06 % mercredi et 4,18 % fin 2025, selon StockTitan. Selon Boursorama, la Fed devrait encore relever ses taux, et deux responsables n\'excluent pas des hausses de plus de 25 points de base.'],
-   y:'Le taux à 10 ans sert de référence aux crédits immobiliers. Quand il monte, les actions deviennent moins attirantes que les obligations.',
-   w:['Rendement','le revenu annuel rapporté par une obligation, en pourcentage de son prix.']},
-  {id:'euro2026',rub:'monde',r:'Devises',th:'bank',h:'L\'euro signe sa pire année face au dollar depuis 2015',
-   ch:'La monnaie unique perd près de 10 % et tombe à son plus bas en 22 mois.',
-   fig:['−9,6 %','la baisse de l\'euro face au dollar en 2026'],
-   b:['Mercredi, l\'euro est tombé à 1,0606 $, son plus bas en environ 22 mois, selon Demócrata. Il perd environ 9,6 % sur l\'année et plus de 12 % depuis son plus haut de 2026, 1,2075 $, atteint le 27 janvier.',
-      'Les analystes d\'Ebury expliquent ce recul par la solidité de l\'économie américaine et par des politiques monétaires qui divergent : la BCE aurait fini de monter ses taux, la Fed non.'],
-   y:'Un euro faible rend les voyages aux États-Unis plus chers pour un Français, mais aide les entreprises européennes qui exportent.',
-   w:['Divergence monétaire','quand deux banques centrales mènent des politiques différentes. L\'argent va vers la monnaie qui rapporte le plus.']},
-  {id:'or3',rub:'marches-r',r:'Métaux précieux',th:'up',h:'L\'or rebondit le dernier jour, mais finit sa pire année depuis 2013',
-   ch:'Le métal jaune reste 36 % sous son record de janvier.',
-   fig:['3 576 $','l\'once d\'or jeudi, +1,45 %'],
-   b:['Jeudi, l\'or a gagné 1,45 %, à 3 576 $ l\'once, et l\'argent 4,41 %, à 42,15 $, selon Kitco. Mais l\'or reste environ 36 % sous son record de 5 594,82 $ atteint en janvier, et se dirige vers sa plus forte baisse annuelle depuis 2013. L\'argent et le palladium perdent environ 43 % sur l\'année.'],
-   y:'L\'or ne rapporte aucun intérêt. Quand les taux montent aussi fort qu\'en 2026, il devient moins attirant, même en pleine crise géopolitique.',
-   w:['Once','l\'unité de mesure de l\'or, environ 31,1 grammes.']},
-  {id:'aerien',rub:'entreprises',r:'Transport aérien',th:'bars',h:'Les compagnies aériennes chutent avec le pétrole',
-   ch:'JetBlue perd 13 % et Frontier 10 % le dernier jour de l\'année.',
-   fig:['−13,13 %','la baisse de JetBlue jeudi'],
-   b:['Jeudi, JetBlue a chuté de 13,13 % et Frontier de 10,29 %, selon StockTitan, le jour où le pétrole bondissait de plus de 7 %. Le carburant est l\'une des plus grosses dépenses des compagnies aériennes.'],
-   y:'Chaque secteur réagit différemment au pétrole : les pétroliers gagnent, les compagnies aériennes et les transporteurs perdent.',
-   w:['Kérosène','le carburant des avions, tiré du pétrole. Son prix suit celui du brut.']},
-  {id:'blackwed',rub:'culture',r:'Culture et histoire',th:'book',h:'1992 : le Mercredi noir, quand George Soros a fait plier la livre sterling',
-   ch:'En une journée, un spéculateur force le Royaume-Uni à abandonner la défense de sa monnaie.',
-   fig:['15 %','le taux directeur annoncé par Londres le 16 septembre 1992 pour défendre la livre'],
-   b:['En 1990, le Royaume-Uni rejoint le mécanisme de change européen, l\'ancêtre de l\'euro : la livre doit rester dans une fourchette fixe face au mark allemand. Mais l\'économie britannique est faible, et ses taux trop hauts pour elle.',
-      'Le fonds de George Soros parie massivement contre la livre. Le 16 septembre 1992, la Banque d\'Angleterre achète des livres en masse et le gouvernement annonce une hausse des taux de 10 % à 12 %, puis à 15 %. Rien n\'y fait : le soir même, Londres sort du mécanisme et laisse chuter sa monnaie.',
-      'Soros y aurait gagné environ un milliard de livres. Le Royaume-Uni n\'adoptera jamais l\'euro.'],
-   y:'Une banque centrale ne peut pas défendre éternellement un taux de change contre les marchés. La chute de l\'euro en 2026 rappelle à quel point les devises bougent avec les taux.',
-   w:['Taux de change fixe','un système où un pays s\'engage à garder sa monnaie à un prix donné face à une autre.']}
+  {id:'iranguerre',rub:'monde',r:'Moyen-Orient',th:'globe',h:'La guerre avec l\'Iran reprend dès le jour de l\'An',
+   ch:'Les États-Unis et Israël frappent l\'Iran, qui riposte par des missiles sur Israël. Les marchés rouvrent lundi.',
+   fig:['12','villes iraniennes où des explosions ont été signalées, selon le Middle East Forum'],
+   b:['Vendredi, les États-Unis et Israël ont lancé de nouvelles frappes contre l\'Iran, selon NPR. Donald Trump a évoqué « une attaque par missiles, avions et drones » et l\'a justifiée par la « conduite de plus en plus effrontée » de l\'Iran. L\'armée israélienne dit avoir « repris les frappes pour affaiblir le programme nucléaire ».',
+      'Des explosions ont été signalées à Téhéran, à Mashhad et dans d\'autres villes. Selon CBS, cité par le Middle East Forum, le Guide suprême Mojtaba Khamenei était visé ; son sort est inconnu. L\'Iran a répliqué par une salve de missiles sur Israël, qui a suspendu les vols civils et interdit les rassemblements jusqu\'au 3 janvier au soir.',
+      'Donald Trump menace : si l\'Iran attaque les installations énergétiques de la région, les siennes seront « anéanties ».'],
+   y:'C\'est le premier grand choc de 2027. Les Bourses étaient fermées : l\'essentiel de la réaction des marchés viendra lundi.',
+   w:['Frappe de décapitation','une attaque qui vise les dirigeants d\'un pays ou d\'une organisation pour la désorganiser.']},
+  {id:'petrolelundi',rub:'monde',r:'Énergie',th:'globe',h:'Pétrole : les analystes s\'attendent à une flambée à la réouverture',
+   ch:'Le Brent pourrait approcher 95 $, et dépasser 100 $ si l\'Iran s\'en prend aux pétroliers.',
+   fig:['≈ 95 $','le niveau que pourrait approcher le Brent dans les prochains jours, selon Umud Shokri'],
+   b:['Jeudi, avant les frappes, le Brent avait déjà bondi de 7,1 %, à 90,33 $. Selon The National, Vandana Hari, de Vanda Insights, s\'attend à une hausse à la réouverture, et à « un début 2027 en montagnes russes ». Umud Shokri, de l\'université George Mason, voit le Brent approcher 95 $ ; au-delà de 100 $, tout dépendra de la riposte iranienne.',
+      'Le détroit d\'Ormuz laisse passer environ 10,9 millions de barils par jour, soit deux tiers de son niveau d\'avant-guerre (17,1 millions), selon Kpler. En avril, le baril avait dépassé 126 $.'],
+   y:'Les contrats à terme sur le pétrole rouvrent dimanche soir. Leur réaction donnera le ton de la première séance de l\'année.',
+   w:['Contrat à terme','un engagement à acheter ou vendre une marchandise à un prix fixé, à une date future.']},
+  {id:'congres',rub:'monde',r:'États-Unis · Politique',th:'globe',h:'Le nouveau Congrès veut limiter la guerre',
+   ch:'Les démocrates, majoritaires à partir du 3 janvier, promettent une loi pour arrêter les frappes.',
+   fig:['3 janv.','l\'entrée en fonction du nouveau Congrès américain'],
+   b:['Selon NPR, le futur chef de la majorité au Sénat, Chuck Schumer, a qualifié le conflit de « guerre désastreuse » qui « doit cesser immédiatement ». Le chef des démocrates à la Chambre, Hakeem Jeffries, promet une loi contraignante pour mettre fin à la guerre « tôt la semaine prochaine ».'],
+   y:'Depuis les élections de mi-mandat, Donald Trump ne contrôle plus le Congrès. Un bras de fer s\'ouvre sur la guerre, qui peut peser sur les marchés.',
+   w:['Cohabitation','quand le président et la majorité du Parlement viennent de partis différents.']},
+  {id:'puces11',rub:'monde',r:'États-Unis · Chine',th:'globe',h:'La loi sur les puces est entrée en vigueur, Pékin pèse sa riposte',
+   ch:'Les puces Blackwell de Nvidia sont interdites en Chine. Les terres rares restent la grande menace.',
+   fig:['331 à 0','le vote de la Chambre des représentants sur la loi'],
+   b:['Selon Storm Media, qui cite Bloomberg et AP, la loi interdit la vente des puces Blackwell de Nvidia à la Chine, impose des systèmes de localisation sur les puces exportées et durcit les sanctions. Elle pourrait aussi forcer ASML à arrêter de vendre et d\'entretenir certaines machines de lithographie en Chine.',
+      'Des conseillers de Pékin s\'attendent à une riposte d\'abord mesurée. Selon Reuters, la Chine envisagerait de nouvelles restrictions sur les terres rares, dont elle assure environ 90 % du raffinage. La trêve commerciale court jusqu\'au 10 juillet 2027.'],
+   y:'Les terres rares sont indispensables aux aimants des voitures électriques et des armes. C\'est l\'arme la plus puissante de Pékin.',
+   w:['Lithographie','la technique qui grave les circuits sur les puces. ASML domine les machines les plus avancées.']},
+  {id:'obligations',rub:'monde',r:'Taux',th:'bank',h:'Le « massacre du réveillon » sur le marché obligataire',
+   ch:'Le taux à 10 ans américain a bondi de 14 points de base le 31 décembre.',
+   fig:['5,20 %','le taux à 10 ans américain, son plus haut depuis mi-octobre'],
+   b:['Le 31 décembre, le rendement de l\'emprunt d\'État à 10 ans a grimpé de 14 points de base, à 5,20 %, et celui à 2 ans de 12 points, à 4,96 %, selon CoinDesk. Un vétéran du marché, Ed Bradford, a parlé de « massacre du réveillon ». En cause : les droits de douane sur le cuivre et la flambée du pétrole, qui font craindre plus d\'inflation.'],
+   y:'Quand l\'inflation menace, les investisseurs exigent des taux plus élevés pour prêter. Cela renchérit tous les crédits.',
+   w:['Obligation','un titre de dette : l\'acheteur prête de l\'argent à un État ou une entreprise, qui lui verse des intérêts.']},
+  {id:'recapus',rub:'marches-r',r:'Récap de la semaine · Wall Street',th:'up',h:'Semaine : Wall Street perd 2,2 %, sans rallye du Père Noël',
+   ch:'Minutes de la Fed, taux en hausse et pétrole en flambée ont fait reculer les indices quatre jours de suite.',
+   fig:['−2,2 %','la baisse du S&P 500 sur la semaine'],
+   b:['Sur la dernière semaine de 2026, le S&P 500 a perdu 2,2 %, à 7 266 points, le Dow Jones 2 % et le Nasdaq 2,8 %, selon AP. Sur l\'année, le S&P 500 gagne tout de même 6,1 %.',
+      'Mercredi, les minutes de la Fed ont montré que presque tous ses responsables voient l\'inflation monter. Jeudi, pétrole et taux ont bondi. Lundi, Wall Street rouvrira après la reprise de la guerre avec l\'Iran.'],
+   y:'La première séance de 2027 sera un test : les marchés devront digérer une guerre et une Fed prête à monter ses taux.',
+   w:['Rallye du Père Noël','la tendance des actions à monter entre Noël et les premiers jours de janvier. Elle n\'a pas eu lieu cette année.']},
+  {id:'recapparis',rub:'marches-r',r:'Récap de la semaine · Paris et Tokyo',th:'up',h:'Paris stable, Tokyo en hausse sur la semaine',
+   ch:'Le CAC 40 finit 2026 à 8 378 points, le Nikkei à 61 060.',
+   fig:['+1,35 %','la hausse du Nikkei sur la semaine (calcul)'],
+   b:['Le CAC 40 a fini la semaine à 8 378 points, quasi stable par rapport au 24 décembre (8 382). Kering a chuté après une vidéo polémique de son patron, et Stellantis a vendu sa part dans une usine de batteries. Sur l\'année, Paris gagne 2,80 %.',
+      'Le Nikkei a fini sa dernière séance, le 30 décembre, à 61 060 points, contre 60 245 le 25 décembre. Il gagne 21,3 % sur l\'année, selon Nation Thailand.'],
+   y:'Tokyo et Paris ont fini l\'année avant la reprise de la guerre. Lundi, elles réagiront à leur tour.',
+   w:['Semaine boursière','les séances du lundi au vendredi. Cette semaine n\'en comptait que quatre, à cause du Nouvel An.']},
+  {id:'btc-iran',rub:'marches-r',r:'Crypto',th:'up',h:'Le bitcoin, seul marché ouvert, chute de 5 % après les frappes',
+   ch:'Il tombe vers 47 300 $, et 305 millions de dollars de positions sont liquidés.',
+   fig:['305 M$','les positions liquidées sur les plateformes de crypto le 1er janvier'],
+   b:['Le bitcoin approchait 49 600 $ vendredi matin. Après l\'annonce des frappes, il est tombé à 47 279 $, selon BeInCrypto, repris par Yahoo Finance. L\'ether a perdu 3 %, à 1 549 $.',
+      'En 24 heures, 305 millions de dollars de positions ont été liquidées sur 17 plateformes, dont environ 265 millions de paris à la hausse.'],
+   y:'Les cryptos s\'échangent jour et nuit, même à Noël. Elles sont souvent les premières à réagir à un choc, avant la réouverture des Bourses.',
+   w:['Liquidation','la fermeture forcée d\'une position achetée à crédit, quand les pertes dépassent la mise de départ.']},
+  {id:'asml',rub:'entreprises',r:'Semi-conducteurs',th:'bars',h:'Nvidia et ASML, premiers concernés par la loi sur les puces',
+   ch:'L\'américain perd le marché chinois pour ses puces Blackwell, le néerlandais pourrait devoir arrêter d\'entretenir ses machines en Chine.',
+   fig:['150 jours','le délai donné aux États-Unis pour convaincre leurs alliés avant les restrictions sur les machines'],
+   b:['Selon Storm Media, la loi laisse 150 jours aux autorités américaines pour obtenir l\'accord de leurs alliés avant d\'appliquer les restrictions sur les équipements, avec une dérogation possible de 90 jours. ASML pourrait alors devoir cesser de vendre et d\'entretenir ses machines de lithographie DUV en Chine, même celles déjà installées.',
+      'Nvidia, de son côté, ne pourra pas vendre ses puces Blackwell en Chine. Le 30 décembre, son action avait perdu 2,5 %.'],
+   y:'La Chine est un gros client de ces entreprises. Pour un investisseur, la géopolitique devient un risque direct sur leurs bénéfices.',
+   w:['DUV','« ultraviolet profond » : une technologie de lithographie plus ancienne que l\'EUV, mais très utilisée par les usines chinoises.']},
+  {id:'semaineentr',rub:'entreprises',r:'Récap de la semaine · Entreprises',th:'bars',h:'Kering, Stellantis, cuivre : les entreprises de la semaine',
+   ch:'Une vidéo polémique, une cession et des droits de douane ont marqué la fin d\'année.',
+   fig:['+12,53 %','la hausse de Freeport-McMoRan le 31 décembre'],
+   b:['Kering a perdu 2,08 % mercredi après une vidéo où son directeur général, Luca de Meo, comparait ses clients les plus riches à des « vaches que l\'on trait », selon MoneyVox. Stellantis a vendu à Samsung SDI sa part de 49 % dans StarPlus Energy pour 812 millions de dollars.',
+      'Jeudi, le producteur de cuivre Freeport-McMoRan a bondi de 12,53 % après l\'annonce de droits de douane de 15 % sur le cuivre raffiné importé, tandis que JetBlue chutait de 13,13 % avec le pétrole, selon StockTitan.'],
+   y:'Une même nouvelle fait des gagnants et des perdants : les droits de douane aident les producteurs locaux et pénalisent les acheteurs.',
+   w:['Cession','la vente d\'une activité ou d\'une participation par une entreprise.']},
+  {id:'choc73',rub:'culture',r:'Culture et histoire',th:'book',h:'1973 : le premier choc pétrolier',
+   ch:'Une guerre au Moyen-Orient, un embargo, et le prix du baril quadruple. L\'Occident découvre sa dépendance au pétrole.',
+   fig:['× 4','le prix du baril entre octobre 1973 et début 1974'],
+   b:['En octobre 1973 éclate la guerre du Kippour entre Israël et une coalition menée par l\'Égypte et la Syrie. En réaction au soutien occidental à Israël, les pays arabes producteurs de pétrole réduisent leur production et décrètent un embargo contre les États-Unis et les Pays-Bas.',
+      'Le prix du baril est multiplié par quatre en quelques mois. En Europe, on rationne l\'essence et on interdit la circulation le dimanche dans certains pays. L\'inflation explose et la croissance s\'arrête : c\'est la « stagflation ».',
+      'En France, le choc lance le programme nucléaire civil et la chasse au gaspillage.'],
+   y:'Cinquante ans plus tard, la guerre avec l\'Iran rappelle qu\'un conflit au Moyen-Orient peut toujours faire flamber le pétrole et l\'inflation.',
+   w:['Stagflation','la combinaison d\'une croissance faible (stagnation) et d\'une forte inflation.']}
 ];
-const UNE=['iran7','wallst9','cac2026b','petrole13','cuivre','blackwed','taux11','euro2026','europe26','or3','aerien'];
-const ESSENTIEL=['Washington envisagerait de nouvelles frappes contre l\'Iran : le Brent bondit de 7 %, à 90 $.','Bilan 2026 : S&P 500 +6,1 %, CAC 40 +2,80 %, Nikkei +21,3 %. L\'euro perd 9,6 %.','Aujourd\'hui : Bourses fermées. La loi sur les puces et les droits de douane sur le cuivre entrent en vigueur.'];
-const FIGDAY=['+48 %','La hausse du Brent en 2026 : l\'actif qui a le plus réagi à la guerre avec l\'Iran.'];
+const UNE=['iranguerre','petrolelundi','recapus','btc-iran','puces11','choc73','recapparis','obligations','congres','asml','semaineentr'];
+const ESSENTIEL=['La guerre avec l\'Iran reprend : frappes américaines et israéliennes, missiles iraniens sur Israël.','Semaine : S&P 500 −2,2 %, CAC 40 stable, Nikkei +1,35 %. Le bitcoin perd 5 % après les frappes.','Lundi 4 : reprise des marchés. Les analystes s\'attendent à une hausse du pétrole.'];
+const FIGDAY=['10,9 Mb/j','Le pétrole qui passe par Ormuz, deux tiers du niveau d\'avant-guerre (Kpler).'];
 const AGENDA=[
-  ['Aujourd\'hui','Nouvel An : Bourses fermées','Entrée en vigueur de la loi américaine sur les puces et des droits de douane sur le cuivre'],
-  ['Lun. 4','Reprise des marchés','Indices d\'activité manufacturière'],
+  ['Dim. 3','Entrée en fonction du nouveau Congrès américain','Réouverture des contrats à terme sur le pétrole le soir'],
+  ['Lun. 4','Reprise des Bourses','Indices d\'activité manufacturière'],
   ['Mar. 5','Inflation en France et en Allemagne',''],
-  ['Mer. 6','Inflation de la zone euro','Ouverture du CES de Las Vegas (jusqu\'au 9)'],
-  ['Ven. 8','Rapport sur l\'emploi américain','Clé pour la prochaine décision de la Fed']
+  ['Mer. 6','Inflation de la zone euro','Ouverture du CES de Las Vegas'],
+  ['Ven. 8','Rapport sur l\'emploi américain',''],
+  ['10 janv.','Fin de la suspension des règles chinoises de 2025 sur les terres rares','']
 ];
-const LESSON={t:'Pourquoi le CAC 40 a fait moins bien que l\'Europe',steps:[
-  ['Un indice reflète ses secteurs','Le CAC 40 compte beaucoup de groupes de luxe. Quand ce secteur chute, tout l\'indice recule.'],
-  ['2026, une année contre le luxe','Kering (environ −50 %), Hermès (−43 %) et LVMH (−42 %) ont pesé lourd.'],
-  ['Les autres places avaient d\'autres moteurs','Banques, énergie et industrie ont porté Bruxelles, Amsterdam ou Milan.'],
-  ['À retenir','Pour investir en Europe, un indice large comme le Stoxx 600 dépend moins d\'un seul secteur.']],
-  chart:{t:'Performance des indices européens en 2026 (hors dividendes)',max:25,rows:[['BEL 20','Bruxelles',22.87,'+22,87 %'],['AEX','Amsterdam',20.56,'+20,56 %'],['FTSE MIB','Milan',16.31,'+16,31 %'],['IBEX 35','Madrid',12.4,'+12,40 %'],['Stoxx 600','Europe',11.9,'+11,9 %'],['DAX','Francfort',5.76,'+5,76 %'],['CAC 40','Paris',2.8,'+2,80 %',1]],note:'Source : FranceTransactions.'}};
+const LESSON={t:'Effet de levier et liquidations : pourquoi le bitcoin chute si vite',steps:[
+  ['Acheter à crédit','Sur les plateformes de crypto, on peut parier avec plus d\'argent qu\'on n\'en a : c\'est l\'effet de levier.'],
+  ['Le piège','Avec un levier de 10, une baisse de 10 % suffit à perdre toute sa mise.'],
+  ['La liquidation','La plateforme ferme alors de force la position, en vendant. Ces ventes font encore baisser le prix.'],
+  ['L\'effet domino','Chaque liquidation en déclenche d\'autres. Vendredi, 305 M$ ont été liquidés, surtout des paris à la hausse.']],
+  chart:{t:'Positions liquidées le 1er janvier (en millions de dollars)',max:300,rows:[['Paris à la hausse','positions acheteuses',265,'≈ 265 M$',1],['Paris à la baisse','positions vendeuses (calcul)',40,'≈ 40 M$']],note:'Source : BeInCrypto via Yahoo Finance (305 M$ au total, dont environ 265 M$ acheteuses).'}};
 const GLOSS=[
-  ['Mine navale','Un explosif placé dans l\'eau pour bloquer un passage maritime.'],
-  ['Demi-séance','Une séance de Bourse raccourcie, comme le 31 décembre à Paris.'],
-  ['Stoxx 600','Un indice de 600 entreprises de 17 pays européens.'],
-  ['Divergence monétaire','Deux banques centrales qui mènent des politiques différentes.'],
-  ['Taux de change fixe','Un pays s\'engage à garder sa monnaie à un prix donné.']
+  ['Frappe de décapitation','Une attaque qui vise les dirigeants d\'un pays.'],
+  ['Contrat à terme','Un engagement à acheter ou vendre à un prix fixé, à une date future.'],
+  ['Liquidation','La fermeture forcée d\'une position achetée à crédit.'],
+  ['Lithographie','La technique qui grave les circuits sur les puces.'],
+  ['Stagflation','Une croissance faible avec une forte inflation.']
 ];
 const QUIZ=[
-  {q:'De combien le S&P 500 a-t-il progressé en 2026 ?',o:['+2,80 %','+6,1 %','+21,3 %'],a:1,e:'+2,80 % est le CAC 40, +21,3 % le Nikkei.'},
-  {q:'Pourquoi le pétrole a-t-il bondi de 7 % jeudi ?',o:['Une baisse des stocks','La crainte de nouvelles frappes contre l\'Iran','Une décision de l\'OPEP'],a:1,e:'Selon le New York Times, Washington envisage une nouvelle série de frappes.'},
-  {q:'Quel indice européen a fait le mieux en 2026 ?',o:['Le DAX','Le CAC 40','Le BEL 20'],a:2,e:'+22,87 % pour Bruxelles, contre +2,80 % pour Paris.'},
-  {q:'Pourquoi l\'euro a-t-il reculé face au dollar en 2026 ?',o:['La Fed monte encore ses taux, la BCE non','La BCE a baissé ses taux à zéro','Les États-Unis sont en récession'],a:0,e:'L\'argent va vers la monnaie qui rapporte le plus.'},
-  {q:'Qu\'a dû faire le Royaume-Uni le 16 septembre 1992 ?',o:['Adopter l\'euro','Sortir du mécanisme de change européen','Fermer sa Bourse'],a:1,e:'Malgré des taux annoncés à 15 %, Londres n\'a pas pu défendre la livre face à Soros.'}
+  {q:'Que s\'est-il passé le 1er janvier 2027 ?',o:['Un accord de paix avec l\'Iran','De nouvelles frappes américaines et israéliennes contre l\'Iran','La fermeture d\'Ormuz par l\'OPEP'],a:1,e:'L\'Iran a riposté par des missiles sur Israël.'},
+  {q:'Pourquoi le bitcoin a-t-il réagi avant les actions ?',o:['Il s\'échange tous les jours, même fériés','Il est garanti par la Fed','Il est coté à Tokyo'],a:0,e:'Les Bourses étaient fermées pour le Nouvel An.'},
+  {q:'Qu\'est-ce qu\'une liquidation ?',o:['Un dividende exceptionnel','La fermeture forcée d\'une position à crédit','Une baisse des taux'],a:1,e:'Vendredi, 305 M$ de positions ont été liquidées.'},
+  {q:'Quelle entreprise ne peut plus vendre ses puces Blackwell en Chine ?',o:['ASML','Nvidia','Kering'],a:1,e:'C\'est l\'un des effets de la loi entrée en vigueur le 1er janvier.'},
+  {q:'Qu\'a provoqué le premier choc pétrolier de 1973 ?',o:['Un prix du baril multiplié par quatre','La création de l\'euro','La chute du bitcoin'],a:0,e:'Il a entraîné la « stagflation » en Occident.'}
 ];
 const ARCHIVES=[
+  ['2 janv. 2027','Récap : la guerre avec l\'Iran reprend, S&P 500 −2,2 % sur la semaine, le bitcoin −5 %, le choc pétrolier de 1973'],
+
   ['1er janv. 2027','Menace de frappes contre l\'Iran, bilan 2026 : S&P 500 +6,1 %, CAC 40 +2,80 %, l\'euro −9,6 %, le Mercredi noir de 1992'],
 
   ['31 déc. 2026','Minutes de la Fed, bilan 2026 : Nikkei +21,3 %, CAC 40 +3,1 %, la VOC et la naissance de la Bourse'],
@@ -359,15 +365,18 @@ const ARCHIVES=[
   ['18 déc. 2026','Rebond de la tech, BCE et BoJ montent leurs taux, attaques de pétroliers, la bulle japonaise de 1989']
 ];
 const SOURCES=[
-  ['StockTitan, la séance du 31 décembre 2026','https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026'],
+  ['NPR via KPBS, nouvelles frappes contre l\'Iran','https://www.kpbs.org/news/international/2027/01/01/the-u-s-and-israel-have-launched-new-strikes-against-iran'],
+  ['Middle East Forum, note sur les frappes du 1er janvier','https://www.meforum.org/mef-reports/flash-brief-u-s-and-israeli-strikes-on-iran-january-1-2027'],
+  ['The National, le pétrole attendu en hausse','https://www.thenationalnews.com/business/energy/2027/01/02/oil-prices-expected-to-surge-further-after-latest-strikes-on-iran/'],
+  ['Storm Media, la loi sur les puces et la riposte chinoise','https://world.storm.mg/articles/1196227'],
+  ['CoinDesk, le « massacre du réveillon » obligataire','https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes'],
+  ['BeInCrypto via Yahoo Finance, le bitcoin après les frappes','https://finance.yahoo.com/markets/crypto/articles/us-israel-strikes-iran-wipe-233623931.html'],
+  ['Matrix News, le bitcoin perd 5 %','https://web.matrixnews.in/news/fogefvtzkoryw/bitcoin-falls-5-percent-after-us-and-israel-resume-attacks-on-iran'],
   ['AP via Yahoo Finance, les indices américains le 31 décembre','https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html'],
+  ['StockTitan, la séance du 31 décembre','https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026'],
   ['MoneyVox, le journal de la Bourse du 31 décembre','https://www.moneyvox.fr/bourse/actualites/111948/cac-40-en-baisse-ce-qui-est-attendu-en-2027-le-journal-de-la-bourse-du-jeudi-31-decembre-2026'],
-  ['FranceTransactions, bilan Bourse 2026','https://www.francetransactions.com/actus/news-bourse/marches/bilan-bourse-2026.html'],
-  ['Boursorama, une année 2026 mitigée pour le CAC 40','https://www.boursorama.com/bourse/actualites/une-annee-2026-mitigee-pour-le-cac-40-des-risques-pour-2027-7a7b06cf0c02f60c51e2a9148eb516ff'],
-  ['Kitco, l\'or, l\'argent et le cuivre le 31 décembre','http://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and'],
-  ['Demócrata, le dollar au plus haut depuis 22 mois face à l\'euro','https://www.democrata.es/en/economy/the-dollar-reaches-its-highest-level-in-22-months-against-the-euro-at-the-close-of-2026/'],
-  ['Wikipédia, le Mercredi noir (1992)','https://fr.wikipedia.org/wiki/Mercredi_noir'],
-  ['Nation Thailand, le Nikkei finit 2026 à +21,3 %','https://www.nationthailand.com/news/world/40075252']
+  ['Nation Thailand, le Nikkei finit 2026 à +21,3 %','https://www.nationthailand.com/news/world/40075252'],
+  ['Wikipédia, le premier choc pétrolier','https://fr.wikipedia.org/wiki/Premier_choc_p%C3%A9trolier']
 ];
 /* ---------- illustrations by theme ---------- */
 const TH={
